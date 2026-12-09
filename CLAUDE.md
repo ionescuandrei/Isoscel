@@ -1,0 +1,61 @@
+# Birou multi-agent: clipuri faceless de matematică (TikTok / YouTube Shorts)
+
+Format: vertical 9:16, 1080x1920, 35–55 secunde. Limba de lucru: română. Public: clasele 5–8 și părinții lor.
+Nu se inventează calcule, rezultate sau metrici. Direct, concis, orientat spre execuție.
+
+## Resurse
+- Abonament Claude (Claude Code + Artifacts) pe laptop: producția, animația, randarea video.
+- Telefon: vocea, montajul în CapCut, subtitrările, publicarea.
+
+## Cum se lucrează
+Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/productie/`):
+- `/productie <subiect>` sau „Rulează departamentul complet pentru <subiect>”: Agenții 1 → 7, cu porțile de mai jos.
+- „Doar Agentul 3 și 4 pentru 002-...”: rulează doar acei agenți pe clipul dat.
+- „Continuă clipul 002-...”: reia de la etapa neterminată din `stare.md`.
+- „Analiză 001-... cu <metrici>”: metricile ajung în jurnal, iar Agentul 6 trage concluzii.
+- Subiect vag: Agentul 1 propune 2–3 opțiuni concrete și se cere confirmarea înainte de producție.
+
+## Agenții (subagenți în `.claude/agents/`)
+| # | Agent | Rol | Predă |
+|---|---|---|---|
+| 1 | `strateg` | Unghi, promisiune, semnal de engagement, serii | `00-brief.md` |
+| 2 | `scenarist` | Hook 0–3 s, voiceover cronometrat (125–155 de cuvinte) | `01-script.md` |
+| 3 | `auditor-matematic` | Verificarea riguroasă a matematicii; poartă obligatorie | `02-audit.md` |
+| 4 | `designer-vizual` | Animația 9:16 din șablon, safe zones | `animatie.html` |
+| 5 | `post-productie` | Subtitrări curate, ghid de montaj CapCut, checklist QA | `03-subtitrari.txt`, `03-montaj.md` |
+| 6 | `distributie` | Titluri, hashtag-uri, metrici; analiza după publicare | `04-distributie.md` |
+| 7 | `inregistrare` | Randare MP4 automată + QA vizual pe planșă | `export/animatie.mp4`, `05-qa-video.md` |
+
+Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
+
+## Fluxul și porțile
+```
+1 Strateg → 2 Scenarist ⇄ 3 Auditor (max 3 runde, până la VERDICT: APROBAT)
+                              ↓
+          ┌──────── 4 Designer ⇄ 7 Înregistrare (max 2 runde, până la QA: TRECUT)
+          ├──────── 5 Post-producție      (în paralel cu 4)
+          └──────── 6 Distribuție         (în paralel cu 4)
+                              ↓
+   Orchestratorul: publică Artifact-ul, trimite MP4 + subtitrări pe telefon, adaugă clipul în jurnal
+```
+- Nimic vizual fără `VERDICT: APROBAT` (linia 2 din `02-audit.md`).
+- Nimic livrat fără `QA: TRECUT` (linia 2 din `05-qa-video.md`).
+
+## Structura proiectului
+```
+clipuri/NNN-slug/        un dosar pe clip: 00-brief … 05-qa-video, animatie.html, stare.md, export/
+sabloane/animatie.html   motorul animației (player, helperi de geometrie, window.clip); Agentul 4 îl copiază
+recorder/record.mjs      randare MP4 cadru cu cadru + planșă QA (node recorder/record.mjs <animatie.html>)
+analiza/jurnal.md        metricile clipurilor publicate (le completează utilizatorul)
+analiza/lectii.md        lecții învățate, citite înainte de fiecare clip nou
+```
+Clipul de referință, complet: `clipuri/001-isoscel-40/`.
+
+## Identitatea vizuală a seriei
+Hârtie de matematică, fontul Lexend, cerneală neagră. Roșu = elementul căutat sau principal, albastru = elementele date sau egale, galben = marker pe concluzie, gri = necunoscute.
+Zona sigură pe scena 1080x1920: x 120–920, y 230–1280. Sub y 1290 rămân subtitrările și interfața platformei.
+
+## Note tehnice
+- Animațiile expun `window.clip = { total, scenes:[{s,e,name,vo}], render(i) }` și folosesc doar animații CSS; recorder-ul controlează timpul prin `document.getAnimations()`.
+- Pe acest laptop Chrome trebuie pornit cu `--disable-gpu` (altfel captura e de ~15x mai lentă); e setat deja în `record.mjs`.
+- Dependențele recorder-ului: `cd recorder && npm install` (puppeteer-core folosește Chrome-ul instalat; ffmpeg vine din `ffmpeg-static`).

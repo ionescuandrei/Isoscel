@@ -2,3 +2,5 @@ node_modules/
 # Video și cadre QA: se regenerează cu node recorder/record.mjs <animatie.html>
 clipuri/*/export/
 .claude/settings.local.json
+# Chei API
+.env

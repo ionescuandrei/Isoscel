@@ -5,11 +5,12 @@ Nu se inventează calcule, rezultate sau metrici. Direct, concis, orientat spre 
 
 ## Resurse
 - Abonament Claude (Claude Code + Artifacts) pe laptop: producția, animația, randarea video.
-- Telefon: vocea, montajul în CapCut, subtitrările, publicarea.
+- ElevenLabs (plan Starter, 30.000 de credite pe lună, licență comercială): vocea. Cheia stă doar în `.env`, pe care niciun agent nu îl citește și nu îl afișează.
+- Telefon: montajul în CapCut, subtitrările, publicarea.
 
 ## Cum se lucrează
 Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/productie/`):
-- `/productie <subiect>` sau „Rulează departamentul complet pentru <subiect>”: Agenții 1 → 7, cu porțile de mai jos.
+- `/productie <subiect>` sau „Rulează departamentul complet pentru <subiect>”: Agenții 1 → 8, cu porțile de mai jos.
 - „Doar Agentul 3 și 4 pentru 002-...”: rulează doar acei agenți pe clipul dat.
 - „Continuă clipul 002-...”: reia de la etapa neterminată din `stare.md`.
 - „Analiză 001-... cu <metrici>”: metricile ajung în jurnal, iar Agentul 6 trage concluzii.
@@ -24,7 +25,8 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 | 4 | `designer-vizual` | Animația 9:16 din șablon, safe zones | `animatie.html` |
 | 5 | `post-productie` | Subtitrări curate, ghid de montaj CapCut, checklist QA | `03-subtitrari.txt`, `03-montaj.md` |
 | 6 | `distributie` | Titluri, hashtag-uri, metrici; analiza după publicare | `04-distributie.md` |
-| 7 | `inregistrare` | Randare MP4 automată + QA vizual pe planșă | `export/animatie.mp4`, `05-qa-video.md` |
+| 8 | `voce` | Voiceover ElevenLabs, timpii scenelor după voce; rulează între 4 și 7 | `export/voce/`, `voce-text.json` (corecturi) |
+| 7 | `inregistrare` | Randare MP4 automată + QA vizual pe planșă | `export/video-cu-voce.mp4`, `05-qa-video.md` |
 
 Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 
@@ -32,7 +34,7 @@ Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 ```
 1 Strateg → 2 Scenarist ⇄ 3 Auditor (max 3 runde, până la VERDICT: APROBAT)
                               ↓
-          ┌──────── 4 Designer ⇄ 7 Înregistrare (max 2 runde, până la QA: TRECUT)
+          ┌──────── 4 Designer → 8 Voce → 7 Înregistrare (QA PICAT → înapoi la 4, max 2 runde)
           ├──────── 5 Post-producție      (în paralel cu 4)
           └──────── 6 Distribuție         (în paralel cu 4)
                               ↓
@@ -46,6 +48,7 @@ Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 clipuri/NNN-slug/        un dosar pe clip: 00-brief … 05-qa-video, animatie.html, stare.md, export/
 sabloane/animatie.html   motorul animației (player, helperi de geometrie, window.clip); Agentul 4 îl copiază
 recorder/record.mjs      randare MP4 cadru cu cadru + planșă QA (node recorder/record.mjs <animatie.html>)
+recorder/voce.mjs         voce ElevenLabs (--voci, --text, --scena N, --simulare), apoi record.mjs <animatie.html> --voce
 analiza/jurnal.md        metricile clipurilor publicate (le completează utilizatorul)
 analiza/lectii.md        lecții învățate, citite înainte de fiecare clip nou
 ```

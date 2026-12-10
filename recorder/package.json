@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "record": "node record.mjs"
+    "record": "node record.mjs",
+    "voce": "node voce.mjs"
   },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",

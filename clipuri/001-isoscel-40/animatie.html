@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isoscel: capcana 40°</title>
-<meta name="claude:search" content="Animated vertical 9:16 math explainer for a short video about an isosceles triangle with one 40 degree angle and its two possible solutions. A graph-paper stage plays nine timed scenes with accurate triangles and coloured angle wedges, beside a teleprompter panel with the Romanian voiceover. Includes play, scene jumping, a safe-zone overlay for TikTok and Shorts, and a recording mode for screen capture.">
+<meta name="claude:search" content="Animated vertical 9:16 math explainer for a short video about an isosceles triangle with one 40 degree angle and its two possible solutions. A graph-paper stage plays eight timed scenes with accurate triangles and coloured angle wedges, beside a teleprompter panel with the Romanian voiceover. Includes play, scene jumping, a safe-zone overlay for TikTok and Shorts, and a recording mode for screen capture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@ body.noanim #stage *{animation:none!important}
   <aside class="panel">
     <header>
       <h1>Triunghiul isoscel: capcana de 40°</h1>
-      <p class="sub">Clip vertical de 55 de secunde în 9 scene. Pornește Mod înregistrare și filmează ecranul.</p>
+      <p class="sub">Clip vertical de sub un minut în 8 scene. Pornește Mod înregistrare și filmează ecranul.</p>
     </header>
     <div class="ctrl">
       <button id="play">Redă</button>
@@ -98,7 +98,7 @@ body.noanim #stage *{animation:none!important}
       <button id="restart">De la capăt</button>
     </div>
     <div class="bar"><div id="fill"></div></div>
-    <div class="time"><span id="tm">0,0</span> din 55 s</div>
+    <div class="time"><span id="tm">0,0</span> din <span id="tot"></span> s</div>
     <div class="now"><span>Voiceover acum</span><p id="vo"></p></div>
     <div class="tog">
       <label><input type="checkbox" id="safeT"> Safe zones</label>
@@ -140,65 +140,59 @@ const cross=(x,y,s,d)=>line([x-s,y-s],[x+s,y+s],d,{c:C.red,sw:18})+line([x+s,y-s
 const all=(t,o)=>ang(t.A,t.B,t.C,o.A)+ang(t.B,t.C,t.A,o.B)+ang(t.C,t.A,t.B,o.C);
 
 const S=[
- {e:5,name:'Hook',vo:'Un triunghi isoscel are un unghi de 40 de grade. Cât sunt celelalte două?',draw(){
+ {e:5.3,name:'Hook',vo:'Un triunghi isoscel are un unghi de 40 de grade. Cât sunt celelalte două?',draw(){
    const t=tri(X,1060,540,64),q={color:C.soft,label:'?',size:64};
    return pill('Problemă',C.ink)+head('Un unghi are '+sp('40°',C.red))+poly(t,.3)
     +all(t,{A:{...q,d:1.1,r:80,dist:190},B:{...q,d:1.4,dist:150},C:{...q,d:1.7,dist:150}})
-    +eq(1200,'Cât sunt celelalte două?',2.2,{size:62});}},
- {e:8,name:'Răsturnarea',vo:'Atenție: răspunsul nu e unic.',draw(){
+    +eq(1200,'Cât sunt celelalte două?',3.3,{size:62});}},
+ {e:7.9,name:'Răsturnarea',vo:'Atenție: răspunsul nu e unic.',draw(){
    const a=tri(340,1270,170,70),b=tri(720,1270,300,40),g={stroke:C.soft,sw:7,fill:'none'};
-   return txt(X,800,'Răspunsul',{size:130,w:800})+txt(X,960,sp('NU',C.red)+' e unic',{size:150,w:800,d:.35})
+   return txt(X,800,'Răspunsul',{size:130,w:800})+txt(X,960,sp('NU',C.red)+' e unic',{size:150,w:800,d:1})
     +poly(a,.8,g)+poly(b,1,g)+txt(340,1225,'?',{size:70,fill:C.soft,d:1.4})+txt(720,1250,'?',{size:60,fill:C.soft,d:1.6});}},
- {e:15,name:'Regula',vo:'Regula: două laturi egale, deci și unghiurile de la bază sunt egale. Suma unghiurilor e 180 de grade.',draw(){
+ {e:14.7,name:'Regula',vo:'Două laturi egale, deci unghiurile de la bază sunt egale. Suma unghiurilor e 180 de grade.',draw(){
    const t=tri(X,990,460,65);
    return pill('Regula',C.ink)+head('Două laturi egale')+poly(t,.2)+tick(t.A,t.B,.9)+tick(t.A,t.C,1.05)
-    +ang(t.B,t.C,t.A,{color:C.blue,d:2})+ang(t.C,t.A,t.B,{color:C.blue,d:2})
-    +txt(X,1062,'unghiurile de la bază sunt egale',{size:42,fill:C.blue,d:2.4,w:800})
-    +ang(t.A,t.B,t.C,{color:C.red,r:80,d:3.6})+txt(t.A[0]+40,t.A[1]+64,'vârf',{size:48,fill:C.red,a:'start',d:3.8})
-    +eq(1190,sp('vârf',C.red)+' + '+sp('bază',C.blue)+' + '+sp('bază',C.blue)+' = 180°',4.3,{size:58});}},
- {e:22,name:'Cazul 1',vo:'Cazul unu: 40 de grade e unghiul din vârf. Rămân 140 de grade, împărțite egal. Deci 70 și 70.',draw(){
+    +ang(t.B,t.C,t.A,{color:C.blue,d:1.5})+ang(t.C,t.A,t.B,{color:C.blue,d:1.5})
+    +txt(X,1062,'unghiurile de la bază sunt egale',{size:42,fill:C.blue,d:1.9,w:800})
+    +ang(t.A,t.B,t.C,{color:C.red,r:80,d:3.2})+txt(t.A[0]+40,t.A[1]+64,'vârf',{size:48,fill:C.red,a:'start',d:3.4})
+    +eq(1190,sp('vârf',C.red)+' + '+sp('bază',C.blue)+' + '+sp('bază',C.blue)+' = 180°',3.9,{size:58});}},
+ {e:22.4,name:'Cazul 1',vo:'Cazul unu: 40 de grade în vârf. Rămân 140, împărțite egal: 70 și 70.',draw(){
    const t=tri(X,1050,400,70);
    return pill('Cazul 1',C.red)+head(sp('40°',C.red)+' e în vârf')+poly(t,.1)
-    +ang(t.A,t.B,t.C,{color:C.red,label:'40°',r:80,dist:250,d:.7})
-    +eq(1155,'180° − 40° = 140°',2)+eq(1240,'140° : 2 = '+sp('70°',C.blue),3.6)
-    +ang(t.B,t.C,t.A,{color:C.blue,label:'70°',dist:135,d:4.4})+ang(t.C,t.A,t.B,{color:C.blue,label:'70°',dist:135,d:4.6});}},
- {e:32,name:'Cazul 2',vo:'Cazul doi: 40 de grade e unghi de la bază. Atunci și celălalt unghi de la bază are 40. Vârful are 180 minus 80, adică 100 de grade.',draw(){
+    +ang(t.A,t.B,t.C,{color:C.red,label:'40°',r:80,dist:250,d:1.1})
+    +eq(1155,'180° − 40° = 140°',3.2)+eq(1240,'140° : 2 = '+sp('70°',C.blue),5)
+    +ang(t.B,t.C,t.A,{color:C.blue,label:'70°',dist:135,d:5.7})+ang(t.C,t.A,t.B,{color:C.blue,label:'70°',dist:135,d:6.1});}},
+ {e:32.2,name:'Cazul 2',vo:'Cazul doi: 40 de grade la bază, deci 40 și 40. Vârful are 180 minus 80, adică 100.',draw(){
    const t=tri(X,960,720,40);
    return pill('Cazul 2',C.blue)+head(sp('40°',C.blue)+' e la bază')+poly(t,.1)
-    +ang(t.B,t.C,t.A,{color:C.blue,label:'40°',r:90,dist:190,size:50,d:.8})
-    +ang(t.C,t.A,t.B,{color:C.blue,label:'40°',r:90,dist:190,size:50,d:3})
-    +eq(1100,'40° + 40° = 80°',4.6)+eq(1190,'180° − 80° = '+sp('100°',C.red),6.2)
-    +ang(t.A,t.B,t.C,{color:C.red,label:'100°',dist:150,size:50,d:7.4});}},
- {e:37,name:'Două răspunsuri',vo:'Deci avem două triunghiuri corecte: 40, 70, 70 și 40, 40, 100.',draw(){
+    +ang(t.B,t.C,t.A,{color:C.blue,label:'40°',r:90,dist:190,size:50,d:1})
+    +ang(t.C,t.A,t.B,{color:C.blue,label:'40°',r:90,dist:190,size:50,d:3.2})
+    +eq(1100,'40° + 40° = 80°',4)+eq(1190,'180° − 80° = '+sp('100°',C.red),7)
+    +ang(t.A,t.B,t.C,{color:C.red,label:'100°',dist:150,size:50,d:8});}},
+ {e:39.3,name:'Două răspunsuri',vo:'Deci două triunghiuri corecte: 40, 70, 70 și 40, 40, 100.',draw(){
    const a=tri(320,880,230,70),b=tri(720,880,340,40),k={r:42};
    return pill('Concluzie',C.ink)+head('Două răspunsuri')+poly(a,.2,{sw:8})+poly(b,.4,{sw:8})
     +all(a,{A:{...k,color:C.red,r:50,d:.7},B:{...k,color:C.blue,d:.7},C:{...k,color:C.blue,d:.7}})
     +all(b,{A:{...k,color:C.red,d:.9},B:{...k,color:C.blue,d:.9},C:{...k,color:C.blue,d:.9}})
-    +txt(320,990,sp('40°',C.red)+' '+sp('70°',C.blue)+' '+sp('70°',C.blue),{size:48,w:360,d:1.1})
-    +txt(720,990,sp('40°',C.blue)+' '+sp('40°',C.blue)+' '+sp('100°',C.red),{size:48,w:360,d:2})
-    +check(320,1100,1.6)+check(720,1100,2.5)+eq(1235,'Ambele sunt corecte',3.2,{size:54,hl:1});}},
- {e:46,name:'Capcana 100°',vo:'Dar dacă unghiul dat ar fi 100 de grade? Două unghiuri de 100 ar depăși deja 180. Deci 100 poate fi doar în vârf: un singur răspuns.',draw(){
+    +txt(320,990,sp('40°',C.red)+' '+sp('70°',C.blue)+' '+sp('70°',C.blue),{size:48,w:360,d:1.8})
+    +txt(720,990,sp('40°',C.blue)+' '+sp('40°',C.blue)+' '+sp('100°',C.red),{size:48,w:360,d:4.4})
+    +check(320,1100,3.6)+check(720,1100,5.6)+eq(1235,'Ambele sunt corecte',5.8,{size:54,hl:1});}},
+ {e:49.3,name:'Capcana 100°',vo:'Dar dacă unghiul dat e de 100? Două unghiuri de 100 depășesc 180. Deci 100 e doar în vârf: un singur răspuns.',draw(){
    const B=[300,780],Cc=[740,780],u=[Math.cos(100*R)*240,-Math.sin(100*R)*240],Bt=[B[0]+u[0],B[1]+u[1]],Ct=[Cc[0]-u[0],Cc[1]+u[1]];
    const t=tri(X,1130,520,40);
    return pill('Capcană',C.red)+head('Și dacă e 100°?')
-    +line(B,Cc,.3)+line(B,Bt,.7)+line(Cc,Ct,.7)
-    +ang(B,Cc,Bt,{color:C.blue,label:'100°',r:60,dist:125,size:44,d:1.2})+ang(Cc,Ct,B,{color:C.blue,label:'100°',r:60,dist:125,size:44,d:1.2})
-    +cross(X,560,46,2.6)+eq(865,'100° + 100° > 180°',2.9,{size:50,fill:C.red})
-    +poly(t,4.4)+ang(t.A,t.B,t.C,{color:C.red,label:'100°',r:60,dist:120,size:44,d:5})
-    +ang(t.B,t.C,t.A,{color:C.blue,label:'40°',dist:160,size:44,d:5.4})+ang(t.C,t.A,t.B,{color:C.blue,label:'40°',dist:160,size:44,d:5.4})
-    +eq(1238,'Un singur răspuns',6.6,{size:56,hl:1});}},
- {e:50,name:'Caz special 60°',vo:'Iar la 60 de grade, ambele cazuri dau triunghiul echilateral.',draw(){
-   const t=tri(X,1000,520,60),o={dist:140,size:46,d:.5};
-   return pill('Caz special',C.ink)+head('Și la 60°?')+poly(t,.1)
-    +all(t,{A:{...o,color:C.red,label:'60°'},B:{...o,color:C.blue,label:'60°'},C:{...o,color:C.blue,label:'60°'}})
-    +tick(t.A,t.B,.9)+tick(t.A,t.C,1)+tick(t.B,t.C,1.1)
-    +eq(1125,'ambele cazuri dau același triunghi',1.6,{size:44,fill:C.soft})+eq(1232,'echilateral',2.2,{size:76,hl:1});}},
+    +line(B,Cc,.8)+line(B,Bt,1.2)+line(Cc,Ct,1.2)
+    +ang(B,Cc,Bt,{color:C.blue,label:'100°',r:60,dist:125,size:44,d:2.4})+ang(Cc,Ct,B,{color:C.blue,label:'100°',r:60,dist:125,size:44,d:2.4})
+    +cross(X,560,46,4)+eq(865,'100° + 100° > 180°',4.2,{size:50,fill:C.red})
+    +poly(t,6.2)+ang(t.A,t.B,t.C,{color:C.red,label:'100°',r:60,dist:120,size:44,d:6.8})
+    +ang(t.B,t.C,t.A,{color:C.blue,label:'40°',dist:160,size:44,d:7.3})+ang(t.C,t.A,t.B,{color:C.blue,label:'40°',dist:160,size:44,d:7.3})
+    +eq(1238,'Un singur răspuns',8.2,{size:56,hl:1});}},
  {e:55,name:'Întrebarea finală',vo:'Tu ce zici: la 90 de grade, câte răspunsuri sunt? Scrie în comentarii.',draw(){
    return pill('Testul tău',C.blue)+txt(X,660,'Dar la 90°?',{size:124,w:800,d:.1})
     +line([420,760],[420,1000],.5)+line([420,1000],[680,1000],.7)
     +`<path class="draw" pathLength="1" style="--d:1s" d="M420 940 H480 V1000" fill="none" stroke="${C.red}" stroke-width="8"/>`
     +txt(520,930,'90°',{size:56,fill:C.red,d:1.1})
-    +eq(1120,'Un răspuns sau două?',1.6,{size:64})+eq(1215,'Scrie în comentarii',2.4,{size:54,fill:C.blue});}}
+    +eq(1120,'Un răspuns sau două?',2.3,{size:64})+eq(1215,'Scrie în comentarii',3.7,{size:54,fill:C.blue});}}
 ];
 S.forEach((s,i)=>s.s=i?S[i-1].e:0);
 const TOTAL=S[S.length-1].e;
@@ -207,6 +201,7 @@ const $=q=>document.querySelector(q);
 const stage=$('#stage'),G=$('#scene'),list=$('#list'),vo=$('#vo'),tm=$('#tm'),fill=$('#fill'),playB=$('#play'),animT=$('#animT'),safeT=$('#safeT'),hint=$('#hint');
 const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 list.innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><span class="ts">${mm(s.s)}</span><b>${s.name}</b><span class="v">${s.vo}</span></button></li>`).join('');
+$('#tot').textContent=f(TOTAL).toString().replace('.',',');
 let cur=-1,t=0,playing=false,last=performance.now();
 
 function post(){

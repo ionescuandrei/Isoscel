@@ -3,34 +3,29 @@ are un unghi de 40 de grade.
 Cât sunt celelalte două?
 Atenție:
 răspunsul nu e unic.
-Regula: două laturi egale,
-deci și unghiurile de la bază
+Două laturi egale,
+deci unghiurile de la bază
 sunt egale.
 Suma unghiurilor
 e 180 de grade.
 Cazul unu:
-40 de grade e unghiul din vârf.
-Rămân 140 de grade,
-împărțite egal.
-Deci 70 și 70.
+40 de grade în vârf.
+Rămân 140,
+împărțite egal: 70 și 70.
 Cazul doi:
-40 de grade e unghi de la bază.
-Atunci și celălalt unghi de la bază
-are 40.
+40 de grade la bază,
+deci 40 și 40.
 Vârful are 180 minus 80,
-adică 100 de grade.
-Deci avem două triunghiuri corecte:
+adică 100.
+Deci două triunghiuri corecte:
 40, 70, 70
 și 40, 40, 100.
 Dar dacă unghiul dat
-ar fi 100 de grade?
+e de 100?
 Două unghiuri de 100
-ar depăși deja 180.
-Deci 100 poate fi doar în vârf:
+depășesc 180.
+Deci 100 e doar în vârf:
 un singur răspuns.
-Iar la 60 de grade,
-ambele cazuri dau
-triunghiul echilateral.
 Tu ce zici: la 90 de grade,
 câte răspunsuri sunt?
 Scrie în comentarii.

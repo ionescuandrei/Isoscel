@@ -20,7 +20,7 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 | # | Agent | Rol | Predă |
 |---|---|---|---|
 | 1 | `strateg` | Unghi, promisiune, semnal de engagement, serii | `00-brief.md` |
-| 2 | `scenarist` | Hook 0–3 s, voiceover cronometrat (125–155 de cuvinte) | `01-script.md` |
+| 2 | `scenarist` | Hook 0–3 s, voiceover cronometrat (105–115 cuvinte) | `01-script.md` |
 | 3 | `auditor-matematic` | Verificarea riguroasă a matematicii; poartă obligatorie | `02-audit.md` |
 | 4 | `designer-vizual` | Animația 9:16 din șablon, safe zones | `animatie.html` |
 | 5 | `post-productie` | Subtitrări curate, ghid de montaj CapCut, checklist QA | `03-subtitrari.txt`, `03-montaj.md` |

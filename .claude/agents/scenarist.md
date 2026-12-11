@@ -31,7 +31,7 @@ Pe ecran: <textul sau imaginea care apare din prima secundă>
 ```
 
 ## Reguli
-- **125–155 de cuvinte** în total. Numără-le efectiv și scrie numărul. Numerele rostite („o sută patruzeci”) durează mai mult: calculează cu ~2,6 cuvinte pe secundă. Ținta e ≤ 55 s.
+- **105–115 cuvinte** în total. Numără-le efectiv și scrie numărul. Durata o dă textul rostit, nu cel scris: „140” înseamnă „o sută patruzeci”. Textul cu numerele în litere trebuie să aibă **cel mult 720 de caractere**, la ~14 caractere pe secundă (vocea seriei, viteza 1,15). Ținta e ≤ 55 s.
 - Hook-ul pune problema în primele 3 secunde. Fără „Bună, azi vorbim despre...”.
 - O scenă = o idee = 3–10 secunde. Între 7 și 10 scene.
 - Fiecare pas logic se sprijină pe cel dinainte. Nu sari peste un calcul pe care spectatorul nu-l poate face singur în cap.

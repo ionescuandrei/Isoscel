@@ -26,7 +26,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const env = process.env;
 const API = env.ELEVENLABS_BASE_URL || 'https://api.elevenlabs.io';
 const MODEL = env.ELEVENLABS_MODEL || 'eleven_multilingual_v2';
-const VITEZA = Number(env.ELEVENLABS_SPEED || 1);
+const VITEZA = Number(env.ELEVENLABS_SPEED || 1.15);
 
 try { await main(); } catch (e) { console.error(e.message); process.exitCode = e.cod || 1; }
 
@@ -87,7 +87,7 @@ async function main() {
   console.log('\nScenă  desenată  cu voce');
   timpi.forEach((x, i) => console.log(`${String(i + 1).padStart(4)}   ${(scene[i].e - scene[i].s).toFixed(1).padStart(5)} s  ${(x.e - x.s).toFixed(1).padStart(5)} s`));
   console.log(`Total: ${total.toFixed(1)} s. Caractere generate acum: ${noi}${simulare ? ' (simulare)' : ''}\nVoce: ${join(outDir, 'voce.wav')}`);
-  if (total > MAX_TOTAL) console.log(`ATENȚIE: peste ${MAX_TOTAL} s. Scurtează scriptul sau mărește puțin ELEVENLABS_SPEED (de exemplu 1.08).`);
+  if (total > MAX_TOTAL) console.log(`ATENȚIE: peste ${MAX_TOTAL} s. Scurtează scriptul.`);
 }
 
 function cheie(siVocea) {

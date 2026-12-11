@@ -2,17 +2,17 @@
 
 ## Înregistrarea vocii
 - Telefonul la 15–20 cm, cameră fără ecou. La o greșeală: pauză, reiei doar fraza.
-- Accent pe „**nu** e unic” (secunda 5) și pe „**un singur** răspuns” (secunda 44).
-- Numerele lungi („o sută patruzeci”, „o sută optzeci”) se spun clar, fără grabă. Dacă ieși peste 55 s, scoți scena 8 (60°).
+- Accent pe „**nu** e unic” (secunda 6) și pe „**un singur** răspuns” (secunda 48).
+- Numerele lungi („o sută patruzeci”, „o sută optzeci”) se spun clar, fără grabă.
 
 ## Repere de montaj
 | Timp | Ce se întâmplă | Acțiune în CapCut |
 |---|---|---|
 | 0:00 | Triunghiul se desenează | Clipul începe direct, fără intro |
-| 0:05 | „NU e unic” | Efect sonor scurt (pop) |
+| 0:06 | „NU e unic” | Efect sonor scurt (pop) |
 | 0:22 | Începe cazul 2 | Dacă vocea e mai lungă, Freeze pe ultimul cadru al scenei 4 |
-| 0:37 | Capcana 100° | Efect sonor (whoosh) la apariția ✗ |
-| 0:50 | Întrebarea finală | Fără muzică în ultimele 2 secunde, ca să se audă întrebarea |
+| 0:43 | Capcana 100° | Efect sonor (whoosh) la apariția ✗ |
+| 0:49 | Întrebarea finală | Fără muzică în ultimele 2 secunde, ca să se audă întrebarea |
 
 Regula generală: Split la fiecare schimbare de scenă; vocea mai scurtă → tai coada scenei; vocea mai lungă → Freeze pe ultimul cadru.
 

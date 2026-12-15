@@ -123,12 +123,19 @@ function ffmpeg(args, input) {
   return r.stdout;
 }
 
-// Scoate liniștea de la capete (sub ~-42 dB), lăsând 40 ms margine.
+// Scoate liniștea de la capete (sub ~-42 dB), lăsând 40 ms margine. Un zgomot scurt (sub 80 ms), despărțit de voce
+// prin peste 250 ms de liniște, nu e voce: îl tăiem și pe el (ElevenLabs lasă uneori un clic la sfârșitul fișierului).
 function taieLinistea(b, nr) {
-  const n = b.length >> 1, prag = 260, m = Math.round(0.04 * RATE);
-  let a = 0, z = n - 1;
-  while (a < n && Math.abs(b.readInt16LE(a * 2)) < prag) a++;
-  while (z > a && Math.abs(b.readInt16LE(z * 2)) < prag) z--;
-  if (a >= n) throw new Error(`Scena ${nr}: fișierul audio e gol sau mut.`);
+  const n = b.length >> 1, prag = 260, m = Math.round(0.04 * RATE), w = Math.round(0.01 * RATE);
+  const sunet = [];
+  for (let i = 0; i < n; i += w) { let v = 0; for (let j = i; j < Math.min(n, i + w); j++) v = Math.max(v, Math.abs(b.readInt16LE(j * 2))); sunet.push(v >= prag); }
+  // Bucățile de sunet, în cadre de 10 ms.
+  const buc = [];
+  sunet.forEach((v, k) => { if (!v) return; const u = buc.at(-1); if (u && k === u[1] + 1) u[1] = k; else buc.push([k, k]); });
+  if (!buc.length) throw new Error(`Scena ${nr}: fișierul audio e gol sau mut.`);
+  const scurt = x => x[1] - x[0] + 1 < 8;
+  while (buc.length > 1 && scurt(buc[0]) && buc[1][0] - buc[0][1] > 25) buc.shift();
+  while (buc.length > 1 && scurt(buc.at(-1)) && buc.at(-1)[0] - buc.at(-2)[1] > 25) buc.pop();
+  const a = buc[0][0] * w, z = Math.min(n, (buc.at(-1)[1] + 1) * w);
   return b.subarray(Math.max(0, a - m) * 2, Math.min(n, z + m) * 2);
 }

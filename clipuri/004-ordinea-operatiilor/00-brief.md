@@ -1,0 +1,15 @@
+# Brief: Cât face 8 − 3 + 2?
+- Seria: Capcane de aritmetică (episodul 1); aceeași identitate vizuală ca la „Capcane de geometrie” (hârtie de matematică, Lexend, codul de culori)
+- Subiect matematic: ordinea efectuării operațiilor de același ordin. Adunările și scăderile scrise una după alta, fără paranteze, se efectuează în ordinea în care apar, de la stânga la dreapta. La fel înmulțirile și împărțirile. Exemplul din clip: 8 − 3 + 2, calculat corect (stânga → dreapta) față de calculul greșit (întâi 3 + 2).
+- Unghiul: mulți cred că adunarea se face înaintea scăderii (sau citesc „3 + 2” ca pe un bloc) și obțin alt rezultat. Expresia pare banală, iar greșeala e foarte frecventă. Vizual: expresia pe ecran, apoi cele două drumuri puse alături: greșit (gri, tăiat) și corect (roșu, cu săgeată stânga → dreapta), apoi regula scurtă, marcată cu galben. Subtitrările se ard automat în banda de jos, așa că textul din animație nu repetă vocea: pe ecran apar doar expresia, pașii de calcul și regula, toate în zona sigură (y 230–1280).
+- Promisiunea (ce câștigă spectatorul în <55 s): afli regula după care se calculează adunările și scăderile (sau înmulțirile și împărțirile) puse una după alta și nu mai pierzi puncte la teste pe o greșeală de ordine.
+- Semnal principal: comentarii, provocate de întrebarea de final „Cât face 12 : 3 · 2? Scrie rezultatul în comentarii.” Se aplică aceeași regulă pentru înmulțire și împărțire, iar vocea și ecranul nu dau rezultatul. Semnal secundar: salvări, pentru regula care rămâne ca text pe ecran în ultimele secunde.
+- Public: clasa a 5-a (ordinea efectuării operațiilor cu numere naturale) și părinții care ajută la teme
+- Ce trebuie să fie corect neapărat (pentru Agentul 3):
+  - rezultatul corect al expresiei 8 − 3 + 2 și rezultatul greșit care apare pe drumul „întâi 3 + 2”, ambele verificate;
+  - formularea exactă a regulii, conform manualelor românești de clasa a 5-a: operațiile de ordinul I (adunare, scădere) și cele de ordinul II (înmulțire, împărțire), ordinul II înaintea ordinului I, iar operațiile de același ordin în ordinea în care sunt scrise (de la stânga la dreapta);
+  - notația: „:” pentru împărțire și „·” pentru înmulțire, „−” pentru scădere; fără „÷”, „×”, „*” sau „/”; fără înmulțire implicită (de tipul 2(1 + 2)) și fără paranteze în expresiile din clip;
+  - rezultatul corect al expresiei 12 : 3 · 2 (pentru întrebarea de final), ca vocea și textul să nu sugereze un răspuns greșit și ca expresia să nu fie ambiguă în convenția școlară;
+  - să nu se afirme că „adunarea are prioritate” sau că „scăderea are prioritate”; regula e ordinea de la stânga la dreapta, nu o ierarhie între cele două;
+  - eventual: explicația de ce drumul greșit dă alt rezultat (scăderea nu e asociativă: 8 − (3 + 2) nu e același lucru cu (8 − 3) + 2), formulată pe înțelesul clasei a 5-a, fără termenul „asociativ” dacă nu e necesar.
+- Idei pentru episoadele următoare: „Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel?” (capcana procentelor, clasele 6–7, bună pentru distribuiri de la părinți); „Cât face 2 + 3 · 4?” (ordinul II înaintea ordinului I, continuarea directă a acestui episod).

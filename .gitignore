@@ -4,3 +4,10 @@ clipuri/*/export/
 .claude/settings.local.json
 # Chei API
 .env
+# Tokenul canalului YouTube (Agentul 9)
+.youtube-token.json
+.youtube-client.json
+client_secret_*.json
+# Aplicația Meta și tokenurile paginii (Agentul 10)
+.meta-client.json
+.meta-token.json

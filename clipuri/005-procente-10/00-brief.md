@@ -1,0 +1,17 @@
+# Brief: Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel?
+- Seria: Capcane de aritmetică (episodul 2); aceeași identitate vizuală ca episodul 1 și „Capcane de geometrie” (hârtie de matematică, Lexend, codul de culori)
+- Subiect matematic: procente succesive. Un preț inițial (exemplu propus: 100 de lei) se mărește cu 10%, apoi noul preț se micșorează cu 10%. Al doilea procent se calculează din prețul de după scumpire, nu din prețul inițial, deci prețul final nu e egal cu cel inițial. Se arată prețul după scumpire, prețul final și diferența față de prețul inițial.
+- Unghiul: răspunsul intuitiv („+10% și −10% se anulează, revine la 100”) e greșit și foarte sigur pe el. Vizual: o etichetă de preț care urcă (pasul 1), apoi coboară sub nivelul inițial (pasul 2). Linia prețului inițial e albastră (dat), prețul final și diferența cu roșu (elementul căutat), regula „procentul se ia din prețul de acum” marcată cu galben la final. Subtitrările se ard automat în banda de jos, deci pe ecran apar doar eticheta de preț, cele două calcule scurte (10% din 100, 10% din prețul nou), diferența și regula, toate în zona sigură (x 120–920, y 230–1280); textul din animație nu repetă vocea.
+- Promisiunea (ce câștigă spectatorul în <55 s): înțelegi de ce o scumpire și o ieftinire cu același procent nu se anulează și știi din ce preț se calculează fiecare procent.
+- Semnal principal: comentarii, provocate de întrebarea de final „Și dacă întâi ieftinești cu 10% și apoi scumpești cu 10%? Ajungi la același preț? Scrie în comentarii.” Vocea și ecranul nu dau răspunsul și nu introduc numere noi. Semnal secundar: distribuiri de la părinți (subiect de zi cu zi: reduceri, scumpiri) și salvări pentru regula rămasă pe ecran în ultimele secunde.
+- Public: clasa a 6-a (procente; aflarea a p% dintr-un număr), util și la clasele 7–8; părinții care ajută la teme
+- Ce trebuie să fie corect neapărat (pentru Agentul 3):
+  - prețul după scumpirea cu 10% a prețului inițial ales (100 de lei sau alt număr, dacă scenaristul propune altul), verificat;
+  - 10% din prețul după scumpire și prețul final după ieftinire, verificate;
+  - diferența dintre prețul final și cel inițial (valoare și sens: mai mic sau mai mare), verificată;
+  - că răspunsul corect al întrebării de final (ordinea inversă: întâi −10%, apoi +10%) este consecvent cu ce sugerează clipul; clipul nu dă rezultatul, dar nici nu trebuie să inducă un răspuns greșit (de exemplu, să nu afirme că ordinea „schimbă totul” dacă nu e așa);
+  - formularea regulii: fiecare procent se calculează din valoarea de la momentul respectiv; fără afirmații generale neverificate (de tipul „pierzi mereu exact 1%”) dacă nu sunt valabile pentru orice preț inițial; dacă se generalizează, Agentul 3 confirmă că afirmația e adevărată pentru orice preț;
+  - notația conformă manualelor de clasa a 6-a: „10% din 100”, „·” pentru înmulțire, „:” pentru împărțire, fără „×”, „÷”, „*” sau „/” în calculele de pe ecran; procentele scrise ca „10%” sau „10/100”, conform convenției școlare;
+  - numerele rostite în litere și puține la număr (buget ~720 de caractere rostite, ~55 s, la ~14 caractere/s);
+  - fără exagerări: clipul nu afirmă că magazinele „păcălesc” sau că „nimeni nu știe asta”.
+- Idei pentru episoadele următoare: „Cât face 2 + 3 · 4?” (ordinul II înaintea ordinului I, continuarea episodului 1); „1/2 + 1/3 = 2/5?” (capcana adunării fracțiilor, cu argument vizual că rezultatul e mai mic decât o jumătate).

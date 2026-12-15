@@ -1,0 +1,9 @@
+# Brief: Triunghiul 3, 4, 8 nu există
+- Seria: Capcane de geometrie (episodul 2)
+- Subiect matematic: cu segmentele de 3 cm, 4 cm și 8 cm nu se poate construi un triunghi. Inegalitatea triunghiului: trei lungimi formează un triunghi doar dacă suma celor două mai mici este strict mai mare decât cea mai mare. Aici suma celor două laturi mici este mai mică decât 8, așa că laturile de 3 și 4, rotite din capetele laturii de 8, nu se întâlnesc niciodată.
+- Unghiul: problema pare banală („desenează triunghiul cu laturile 3, 4, 8”), dar triunghiul nu există. Vizual: latura de 8 cm este baza, iar segmentele de 3 și 4 se rotesc din capetele ei și nu ajung să se atingă. Apoi apare regula care se verifică în 5 secunde.
+- Promisiunea (ce câștigă spectatorul în <55 s): înveți să verifici în 5 secunde dacă trei lungimi pot forma un triunghi.
+- Semnal principal: comentarii, provocate de întrebarea de final „Dar 3, 4 și 7? Există triunghiul? Scrie DA sau NU.” Cazul la limită împarte publicul și nu se rezolvă în clip, ca să provoace răspunsuri. Semnal secundar: salvări, pentru regula scurtă, utilă la teme (pe ecran, regula rămâne ca text în ultimele secunde).
+- Public: clasele 6–7 și părinții care ajută la teme
+- Ce trebuie să fie corect neapărat (pentru Agentul 3): suma 3 + 4 comparată cu 8; enunțul exact al inegalității triunghiului (inegalitate strictă; e suficient să compari suma celor două laturi mai mici cu cea mai mare); cazul 3, 4, 7 (la egalitate punctele sunt coliniare, deci nu e triunghi nedegenerat), ca să fie formulat corect în întrebarea de final, fără ca vocea să dea răspunsul greșit; corectitudinea animației (segmentele de 3 și 4 rotite din capetele bazei nu trebuie să pară că se ating).
+- Idei pentru episoadele următoare: unghiul exterior al triunghiului isoscel cu 40° (regula unghiului exterior, legătură cu episodul 1); „Pătratul e dreptunghi? Dar romb?” (familia patrulaterelor, cazuri particulare).

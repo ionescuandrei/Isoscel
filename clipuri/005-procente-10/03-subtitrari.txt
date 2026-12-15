@@ -1,0 +1,29 @@
+Un preț de 100 de lei
+crește cu 10%,
+apoi scade cu 10%.
+Cât costă acum?
+Mulți spun, tot 100,
+se anulează.
+Întâi scumpirea,
+10% din 100 sunt 10 lei.
+Prețul urcă la 110.
+Acum ieftinirea.
+Atenție, 10%
+se calculează
+din prețul nou, 110,
+nu din 100.
+10% din 110 sunt 11 lei.
+110 minus 11 fac 99.
+Prețul final e 99 de lei
+cu 1 leu sub cel inițial
+De ce?
+S-au adăugat 10 lei,
+dar s-au scăzut 11.
+Regula, fiecare procent
+se calculează
+din prețul de acum.
+Și dacă întâi
+ieftinești cu 10%,
+apoi scumpești cu 10%?
+Cât costă la final?
+Scrie în comentarii.

@@ -1,0 +1,34 @@
+Pătratul este dreptunghi?
+Primul instinct spune nu.
+Și e greșit.
+Nu te uita
+la cum arată figura.
+Uită-te la definiție.
+La școală, dreptunghiul este
+un paralelogram
+cu un unghi drept.
+Paralelogram înseamnă patrulater
+cu laturile opuse paralele,
+două câte două.
+Acum ia un dreptunghi
+și scurtează-i laturile lungi,
+până devin egale
+cu cele scurte.
+A ieșit un pătrat.
+Verificăm definiția
+laturile opuse, paralele? Da.
+Un unghi drept? Da.
+Deci pătratul este dreptunghi.
+Un caz particular
+dreptunghiul cu două laturi
+consecutive egale.
+Invers nu merge.
+Un dreptunghi lung și îngust
+nu e pătrat.
+Regula
+verifici definiția,
+nu desenul.
+Acum tu
+pătratul e romb?
+Scrie DA sau NU
+în comentarii.

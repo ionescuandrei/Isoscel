@@ -21,6 +21,8 @@ Argumentele primite: `$ARGUMENTS`
 | 6 | `distributie` | `04-distributie.md` | doar după APROBAT |
 | 8 | `voce` | `export/voce/` (rulează între 4 și 7) | răspunsul începe cu `VOCE: GATA` |
 | 7 | `inregistrare` | `export/video-cu-voce.mp4`, `05-qa-video.md` | linia 2: `QA: TRECUT` / `PICAT` |
+| 9 | `publicare-youtube` | `export/youtube.json`, jurnal | doar la cererea utilizatorului; răspunsul începe cu `YOUTUBE: ÎNCĂRCAT` |
+| 10 | `publicare-meta` | `export/meta.json`, jurnal | doar la cererea utilizatorului; răspunsul începe cu `META: PUBLICAT` |
 
 În promptul fiecărui agent dai: calea absolută a dosarului clipului, ce trebuie să facă acum și, la reluări, ce fișier de observații să citească. Agenții pornesc fără contextul conversației, deci promptul trebuie să fie complet.
 
@@ -37,9 +39,15 @@ Argumentele primite: `$ARGUMENTS`
    Dacă QA e `PICAT`, repornești designerul cu indicația să citească `05-qa-video.md`, apoi din nou Agentul 7. Cel mult **2 runde**. Te uiți și tu la `export/qa/plansa.png` înainte de livrare.
 6. **Livrarea** (o faci tu, nu un agent):
    - Publici `animatie.html` ca Artifact. Citește întâi topicul `pages` din guide-ul claude-artifacts, dacă nu l-ai citit în sesiune. Dacă clipul are deja un Artifact, republici pe același slug. Notezi slug-ul și URL-ul în `stare.md`.
-   - Trimiți pe telefon cu SendUserFile: `export/video-cu-voce.mp4` (sau `export/animatie.mp4`, dacă nu există voce) și `03-subtitrari.txt`.
+   - Trimiți pe telefon cu SendUserFile: `export/video-cu-voce.mp4`, care are vocea și subtitrările arse (sau `export/animatie.mp4` și `03-subtitrari.txt`, dacă nu există voce).
    - Adaugi clipul în `analiza/jurnal.md` cu starea „de publicat”.
 7. **Rezumatul final** pentru utilizator, scurt: unghiul, durata, verdictele, linkul Artifact-ului, ce trebuie să facă el (să asculte vocea până la capăt, montajul după `03-montaj.md`, titlul recomandat din `04-distributie.md`). Nu copiezi conținutul fișierelor în chat: dai căile ca linkuri.
+
+## Mod E: publicare pe YouTube („publică 004 pe YouTube”, „programează 003 mâine la 18”)
+Pornești `publicare-youtube` cu dosarul clipului și vizibilitatea cerută (implicit: programat mâine la 18:00; „public acum” doar dacă utilizatorul a spus-o). Nu publici niciodată din proprie inițiativă, nici la finalul modului A. Dacă răspunde `LIPSĂ CONFIGURARE` sau `LIPSĂ AUTORIZARE`, îi spui utilizatorului pașii din `recorder/youtube.mjs` (antetul). Îi dai linkul și îi amintești de comentariul fixat.
+
+## Mod F: publicare pe Instagram și Facebook („publică 006 pe Instagram”, „programează 005 pe Facebook mâine la 18”)
+Pornești `publicare-meta` cu dosarul clipului, platformele și ora cerute (implicit: ambele, programat mâine la 18:00; „acum” doar dacă utilizatorul a spus-o). Aceleași reguli ca la modul E. Dacă răspunde `LIPSĂ CONFIGURARE` sau `LIPSĂ AUTORIZARE`, îi spui pașii din antetul `recorder/meta.mjs`. La Instagram programat îi amintești că laptopul trebuie să fie pornit la ora aleasă.
 
 ## Mod B: doar anumiți agenți („doar 3 și 4 pentru 002-...”)
 Rulezi doar agenții ceruți, pe dosarul indicat (dacă lipsește, îl întrebi pe utilizator sau iei ultimul clip). Respecți porțile. Dacă se cere Agentul 4 fără un audit APROBAT, spui asta și întrebi dacă rulezi întâi Agentul 3. Fără dosar și fără subiect, răspunzi direct din rolul cerut, în chat.

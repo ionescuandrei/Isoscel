@@ -1,0 +1,18 @@
+# Brief: −3² și (−3)²: dau același rezultat?
+- Seria: Capcane de aritmetică (episodul 3); aceeași identitate vizuală ca episoadele anterioare și „Capcane de geometrie” (hârtie de matematică, Lexend, codul de culori)
+- Subiect matematic: puterea unui număr întreg și rolul parantezelor. În (−3)² baza puterii este −3, deci se înmulțește −3 cu el însuși. În −3² baza puterii este doar 3: întâi se calculează 3², apoi se ia opusul rezultatului (ridicarea la putere se face înaintea semnului „−” din față). Se calculează ambele expresii, pas cu pas, și se compară rezultatele.
+- Unghiul: cele două expresii arată aproape la fel și mulți le citesc la fel; singura diferență este o pereche de paranteze, care decide cine este baza puterii. Vizual: cele două expresii una sub alta; baza fiecărei puteri încercuită sau subliniată (în (−3)² cercul cuprinde și semnul minus, în −3² doar cifra 3); calculul pas cu pas; rezultatele cu roșu (elementul căutat), datele (baza, exponentul) cu albastru, regula finală marcată cu galben. Subtitrările se ard automat în banda de jos, deci pe ecran apar doar expresiile, încercuirea bazei, pașii scurți de calcul, rezultatele și regula, toate în zona sigură (x 120–920, y 230–1280); textul din animație nu repetă vocea.
+- Promisiunea (ce câștigă spectatorul în <55 s): știi să recunoști baza unei puteri când apare un minus și nu mai confunzi −3² cu (−3)².
+- Semnal principal: comentarii, provocate de întrebarea de final „Și cât face −2⁴? Scrie în comentarii.” Vocea și ecranul nu dau răspunsul. Semnal secundar: salvări pentru regula rămasă pe ecran în ultimele secunde („exponentul se aplică doar bazei din fața lui; minusul intră în bază doar dacă e în paranteză”) și distribuiri între colegi (capcană de test, de tipul „pune-ți colegul să încerce”).
+- Public: clasa a 6-a (numere întregi, puterea cu exponent natural a unui număr întreg), util la clasele 7–8; părinții care ajută la teme
+- Ce trebuie să fie corect neapărat (pentru Agentul 3):
+  - valoarea lui (−3)² și pașii calculului, verificate;
+  - valoarea lui −3² și pașii calculului (întâi puterea, apoi opusul), verificate;
+  - că cele două rezultate se compară corect (egale sau nu, și semnul fiecăruia);
+  - formularea regulii despre bază: conformă convenției din manualele românești (ridicarea la putere are prioritate față de semnul „−” din fața numărului); fără afirmații generale neverificate (de exemplu despre orice exponent sau orice bază) dacă nu sunt adevărate în toate cazurile; dacă se generalizează (de exemplu „cu exponent par/impar”), Agentul 3 confirmă că afirmația e adevărată;
+  - că întrebarea de final (−2⁴) se rezolvă cu exact regula prezentată în clip și că clipul nu sugerează un răspuns greșit;
+  - fără afirmații despre ce afișează „calculatorul” sau anumite aplicații, pentru că diferă de la un model la altul;
+  - notația conformă manualelor: „·” pentru înmulțire, minusul și parantezele scrise clar, exponentul ca indice superior, fără „×”, „*” sau „^” pe ecran;
+  - numerele rostite în litere și puține la număr (buget ~720 de caractere rostite, ~55 s, la ~14 caractere/s); formularea rostită a celor două expresii trebuie să le distingă clar („minus trei la pătrat” față de „minus trei, totul la pătrat” sau „paranteză minus trei, închis paranteza, la pătrat”); scenaristul alege formularea, Agentul 3 confirmă că nu e ambiguă;
+  - fără exagerări: clipul nu afirmă că „toată lumea greșește” sau că „nimeni nu știe asta”.
+- Idei pentru episoadele următoare: „1/2 + 1/3 = 2/5?” (capcana adunării fracțiilor, cu argument vizual că rezultatul e mai mare decât o jumătate); „Dublezi latura pătratului: se dublează aria?” (Capcane de geometrie, numărarea pătratelor mici în cel mare).

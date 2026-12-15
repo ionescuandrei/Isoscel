@@ -6,7 +6,7 @@ Nu se inventează calcule, rezultate sau metrici. Direct, concis, orientat spre 
 ## Resurse
 - Abonament Claude (Claude Code + Artifacts) pe laptop: producția, animația, randarea video.
 - ElevenLabs (plan Starter, 30.000 de credite pe lună, licență comercială): vocea. Cheia stă doar în `.env`, pe care niciun agent nu îl citește și nu îl afișează.
-- Telefon: montajul în CapCut, subtitrările, publicarea.
+- Telefon: publicarea; opțional muzică și efecte în CapCut. Subtitrările sunt deja arse în video.
 
 ## Cum se lucrează
 Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/productie/`):
@@ -23,10 +23,12 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 | 2 | `scenarist` | Hook 0–3 s, voiceover cronometrat (105–115 cuvinte) | `01-script.md` |
 | 3 | `auditor-matematic` | Verificarea riguroasă a matematicii; poartă obligatorie | `02-audit.md` |
 | 4 | `designer-vizual` | Animația 9:16 din șablon, safe zones | `animatie.html` |
-| 5 | `post-productie` | Subtitrări curate, ghid de montaj CapCut, checklist QA | `03-subtitrari.txt`, `03-montaj.md` |
+| 5 | `post-productie` | Subtitrările (arse automat în video), ghid de montaj, checklist QA | `03-subtitrari.txt`, `03-montaj.md` |
 | 6 | `distributie` | Titluri, hashtag-uri, metrici; analiza după publicare | `04-distributie.md` |
 | 8 | `voce` | Voiceover ElevenLabs, timpii scenelor după voce; rulează între 4 și 7 | `export/voce/`, `voce-text.json` (corecturi) |
 | 7 | `inregistrare` | Randare MP4 automată + QA vizual pe planșă | `export/video-cu-voce.mp4`, `05-qa-video.md` |
+| 9 | `publicare-youtube` | Încărcare pe YouTube Shorts, programată; doar la cererea utilizatorului | `export/youtube.json`, rândul din jurnal |
+| 10 | `publicare-meta` | Reels pe Instagram și pe pagina de Facebook, programate; doar la cererea utilizatorului | `export/meta.json`, rândurile din jurnal |
 
 Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 
@@ -42,6 +44,8 @@ Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 ```
 - Nimic vizual fără `VERDICT: APROBAT` (linia 2 din `02-audit.md`).
 - Nimic livrat fără `QA: TRECUT` (linia 2 din `05-qa-video.md`).
+- Publicarea pe YouTube (Agentul 9) se face doar când utilizatorul o cere, pe clipul și la ora cerute: „publică 004 pe YouTube”, „programează 003 mâine la 18”.
+- La fel pentru Instagram și Facebook (Agentul 10). Instagram nu are programare în API: scriptul creează o sarcină în Task Scheduler, deci laptopul trebuie să fie pornit la ora aleasă.
 
 ## Structura proiectului
 ```
@@ -49,6 +53,9 @@ clipuri/NNN-slug/        un dosar pe clip: 00-brief … 05-qa-video, animatie.ht
 sabloane/animatie.html   motorul animației (player, helperi de geometrie, window.clip); Agentul 4 îl copiază
 recorder/record.mjs      randare MP4 cadru cu cadru + planșă QA (node recorder/record.mjs <animatie.html>)
 recorder/voce.mjs         voce ElevenLabs (--voci, --text, --scena N, --simulare), apoi record.mjs <animatie.html> --voce
+recorder/subtitrari.mjs   subtitrările din 03-subtitrari.txt, sincronizate pe voce și arse în video (+ export/subtitrari.srt)
+recorder/youtube.mjs      publicare YouTube (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --privat | --public)
+recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --acum; --doar instagram|facebook)
 analiza/jurnal.md        metricile clipurilor publicate (le completează utilizatorul)
 analiza/lectii.md        lecții învățate, citite înainte de fiecare clip nou
 ```

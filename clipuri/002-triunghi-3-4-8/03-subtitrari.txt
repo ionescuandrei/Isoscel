@@ -1,0 +1,28 @@
+Desenează un triunghi cu laturile
+de 3, 4 și 8 centimetri.
+Pare simplu, nu?
+Pune latura de 8 jos,
+ca bază.
+E cea mai lungă.
+Din capetele ei,
+rotește laturile de 3 și 4,
+să se întâlnească sus.
+Nu se ating niciodată.
+Oricum le-ai roti,
+rămâne un gol.
+Chiar întinse complet pe bază,
+acoperă doar 7 centimetri din 8.
+Pentru că
+3 plus 4 fac 7,
+iar 7
+e mai mic decât 8.
+Triunghiul nu există.
+Regula de 5 secunde
+adună cele două laturi mai mici.
+Suma trebuie să fie mai mare
+decât latura cea mai mare.
+Acum tu
+3, 4 și 7.
+Există triunghiul?
+Scrie DA sau NU
+în comentarii.

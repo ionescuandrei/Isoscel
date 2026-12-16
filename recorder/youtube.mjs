@@ -20,7 +20,8 @@ const env = process.env;
 const argv = process.argv.slice(2);
 const flag = n => { const i = argv.indexOf('--' + n); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = n => { const i = argv.indexOf('--' + n); return i < 0 ? null : argv.splice(i, 2)[1]; };
-const SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
+// Încărcare + citirea statisticilor (recorder/statistici.mjs).
+const SCOPE = ['youtube.upload', 'youtube.readonly', 'yt-analytics.readonly'].map(s => 'https://www.googleapis.com/auth/' + s).join(' ');
 // Deciziile canalului (utilizatorul, 2026-12-15): nu e „conceput pentru copii”, fără declarație de conținut sintetic realist.
 const PENTRU_COPII = false, CONTINUT_SINTETIC = false, CATEGORIE = '27'; // 27 = Educație
 

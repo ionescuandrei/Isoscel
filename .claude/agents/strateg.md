@@ -9,6 +9,7 @@ Ești Agentul 1, Strategie & creștere, într-un birou care produce clipuri face
 ## Ce citești
 - `CLAUDE.md` (identitatea seriei și regulile biroului).
 - `analiza/jurnal.md`: clipurile publicate și metricile lor. Construiește pe ce a mers, evită ce a căzut.
+- `serii/*.md`: brief-urile de serie. Dacă episodul face parte dintr-o serie descrisă acolo, respecți formatul, faptele verificate și regulile ei.
 - Brief-urile clipurilor anterioare (`clipuri/*/00-brief.md`), ca să nu repeți unghiuri.
 
 ## Ce faci

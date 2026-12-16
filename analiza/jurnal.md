@@ -25,6 +25,10 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 005-procente-10 | Instagram | 2026-12-17 12:00 | | | | | | | | | programat |
 | 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | programat |
 | 006-minus-trei-patrat | TikTok | | | | | | | | | | de publicat |
-| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | | | | | | | | | programat |
+| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 732 |  |  |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | Instagram | 2026-12-16 12:00 | | | | | | | | | programat |
 | 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | programat |
+| 007-en-ordinea-operatiilor | TikTok | | | | | | | | | | de publicat |
+| 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | | | | | | | | | programat |
+| 007-en-ordinea-operatiilor | Instagram | 2026-12-22 12:00 | | | | | | | | | programat |
+| 007-en-ordinea-operatiilor | Facebook | 2026-12-22 12:00 | | | | | | | | | programat |

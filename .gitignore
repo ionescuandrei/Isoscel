@@ -11,3 +11,4 @@ client_secret_*.json
 # Aplicația Meta și tokenurile paginii (Agentul 10)
 .meta-client.json
 .meta-token.json
+.meta-stare.json

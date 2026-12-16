@@ -56,6 +56,7 @@ recorder/voce.mjs         voce ElevenLabs (--voci, --text, --scena N, --simulare
 recorder/subtitrari.mjs   subtitrările din 03-subtitrari.txt, sincronizate pe voce și arse în video (+ export/subtitrari.srt)
 recorder/youtube.mjs      publicare YouTube (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --privat | --public)
 recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --acum; --doar instagram|facebook)
+recorder/statistici.mjs   statisticile YouTube, Instagram, Facebook (fără argumente: tabel; --scrie: în jurnal + analiza/statistici.json; --programeaza: zilnic la 20:00). TikTok: manual
 analiza/jurnal.md        metricile clipurilor publicate (le completează utilizatorul)
 analiza/lectii.md        lecții învățate, citite înainte de fiecare clip nou
 ```

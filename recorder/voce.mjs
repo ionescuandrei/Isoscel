@@ -7,6 +7,7 @@
 //   ... --simulare                                         ton în loc de voce, fără API (test de flux)
 // Apoi: node recorder/record.mjs <animatie.html> --voce
 // Corecturi de pronunție: <dosarul clipului>/voce-text.json, de exemplu { "3": "textul scenei 3, fără cifre" }
+// Pauze în plus după voce (secunde): <dosarul clipului>/voce-pauze.json, de exemplu { "1": 1.5 } (timp de gândire după hook)
 import ffmpegPath from 'ffmpeg-static';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -41,6 +42,7 @@ async function main() {
   try { scene = await (await openClip(browser, input)).evaluate(() => window.clip.scenes); } finally { await browser.close(); }
 
   const fix = existsSync(join(dir, 'voce-text.json')) ? JSON.parse(readFileSync(join(dir, 'voce-text.json'), 'utf8')) : {};
+  const pauze = existsSync(join(dir, 'voce-pauze.json')) ? JSON.parse(readFileSync(join(dir, 'voce-pauze.json'), 'utf8')) : {};
   const texte = scene.map((s, i) => fix[i + 1] || numereInLitere(s.vo));
   const probleme = texte.flatMap((t, i) => simboluriRamase(t).length ? [`  scena ${i + 1}: ${simboluriRamase(t).join(' ')}`] : []);
   if (scena && !texte[scena - 1]) throw new Error(`Clipul are doar ${texte.length} scene.`);
@@ -73,7 +75,7 @@ async function main() {
   let t = 0;
   const timpi = piese.map((p, i) => {
     const voce = p.length / 2 / RATE, o = scene[i];
-    const d = Math.max(voce + (i === piese.length - 1 ? FINAL : PAUZA), (o.e - o.s) * 0.6);
+    const d = Math.max(voce + (i === piese.length - 1 ? FINAL : PAUZA) + Number(pauze[i + 1] || 0), (o.e - o.s) * 0.6);
     const r = { s: Number(t.toFixed(3)), e: Number((t + d).toFixed(3)), voce: Number(voce.toFixed(2)) };
     t += d;
     return r;

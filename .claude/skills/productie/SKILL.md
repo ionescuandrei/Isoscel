@@ -56,6 +56,7 @@ Rulezi doar agenții ceruți, pe dosarul indicat (dacă lipsește, îl întrebi 
 Citești `stare.md` și reiei de la prima etapă neterminată.
 
 ## Mod D: analiză după publicare
+Pentru YouTube, Instagram și Facebook iei întâi cifrele cu `node recorder/statistici.mjs <clip> --scrie` (doar ce dă API-ul; restul rămâne gol). TikTok vine de la utilizator, ca mesaj sau captură de ecran.
 Scrii metricile primite în rândul clipului din `analiza/jurnal.md` (nu inventezi nimic din ce lipsește), apoi pornești `distributie` în modul 2. Le arăți utilizatorului lecțiile noi.
 
 ## stare.md

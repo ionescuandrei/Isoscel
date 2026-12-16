@@ -1,6 +1,7 @@
 // Agent 10: publică un clip ca Reel pe Instagram și pe pagina de Facebook, prin Graph API (Meta).
 // Folosire (din rădăcina proiectului):
 //   node recorder/meta.mjs --autorizare [--pagina "<nume sau id>"]   o singură dată: conectează pagina și contul Instagram legat (se deschide browserul)
+//   node recorder/meta.mjs --autorizare --manual   cu aplicația Live (Meta refuză localhost): apoi --cod "<adresa finală din browser, cu ?code=>"
 //   node recorder/meta.mjs clipuri/<clip> --simulare [opțiuni]        arată ce s-ar publica, fără API
 //   node recorder/meta.mjs clipuri/<clip> [--la "2026-12-16 18:00"] [--doar instagram|facebook] [--acum] [--varianta N]
 // Implicit: ambele platforme, programat (fără --la: următoarea zi la 18:00, ora laptopului).
@@ -20,8 +21,11 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = fileURLToPath(import.meta.url);
 const TOKEN = join(ROOT, '.meta-token.json'), CLIENT = join(ROOT, '.meta-client.json');
 const V = 'v27.0', G = `https://graph.facebook.com/${V}`;
+// Cu aplicația Live, Meta refuză localhost (și adresele facebook.com): --manual folosește o pagină HTTPS publică a proiectului
+// (politica de confidențialitate), adăugată în Valid OAuth Redirect URIs; utilizatorul copiază adresa finală, cu ?code=.
+const MANUAL = process.env.META_REDIRECT_MANUAL || 'https://claude.ai/artifact/N3p8NQ3WsqGpHeoP5PfN2Y', STARE = join(ROOT, '.meta-stare.json');
 const PORT = 8642, REDIRECT = `http://localhost:${PORT}/`; // trebuie adăugat exact așa în Facebook Login > Settings > Valid OAuth Redirect URIs
-const SCOPE = 'pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish,business_management';
+const SCOPE = 'pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish,business_management,read_insights,instagram_manage_insights'; // ultimele două: statistici.mjs
 const argv = process.argv.slice(2);
 const flag = n => { const i = argv.indexOf('--' + n); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = n => { const i = argv.indexOf('--' + n); return i < 0 ? null : argv.splice(i, 2)[1]; };
@@ -30,7 +34,9 @@ const log = s => { console.log(s); if (jurnal) appendFileSync(jurnal, `[${new Da
 
 
 async function main() {
-  if (flag('autorizare')) return autorizare(opt('pagina'), flag('fara-config'));
+  if (flag('autorizare')) return autorizare(opt('pagina'), flag('fara-config'), flag('manual'));
+  const codManual = opt('cod');
+  if (codManual) return finalizareManuala(codManual);
   const simulare = flag('simulare'), acum = flag('acum'), dinNou = flag('din-nou'), dinProgramare = flag('din-programare');
   const la = opt('la'), doar = opt('doar'), varianta = Number(opt('varianta') || 0);
   const dir = argv[0] && resolve(argv[0]);
@@ -195,9 +201,16 @@ function tokenuri() {
 }
 
 // Facebook Login (flux manual): redirect pe http://localhost:8642/, cod → token scurt → token de 60 de zile → token de pagină (fără expirare).
-async function autorizare(paginaCeruta, faraConfig) {
+async function autorizare(paginaCeruta, faraConfig, manual) {
   const { app_id, app_secret, config_id } = client();
   const stare = randomBytes(16).toString('hex');
+  if (manual) {
+    const url = `https://www.facebook.com/${V}/dialog/oauth?` + new URLSearchParams({ client_id: app_id, redirect_uri: MANUAL, state: stare, response_type: 'code', scope: SCOPE, auth_type: 'rerequest' });
+    writeFileSync(STARE, JSON.stringify({ stare, pagina: paginaCeruta || null, creat: Date.now() }));
+    spawn('cmd', ['/c', 'start', '""', url.replace(/&/g, '^&')], { detached: true, stdio: 'ignore' }).unref();
+    console.log('Se deschide browserul. Dacă nu, deschide manual:\n' + url + '\n\nDupă login ajungi pe pagina cu politica de confidențialitate, cu ?code=... în adresă. Copiază adresa din bara browserului și rulează:\n  node recorder/meta.mjs --cod "<adresa copiată>"\nCodul expiră în câteva minute.');
+    return;
+  }
   const srv = createServer();
   await new Promise((ok, bad) => { srv.once('error', bad); srv.listen(PORT, 'localhost', ok); });
   const url = `https://www.facebook.com/${V}/dialog/oauth?` + new URLSearchParams({ client_id: app_id, redirect_uri: REDIRECT, state: stare, response_type: 'code',
@@ -216,8 +229,22 @@ async function autorizare(paginaCeruta, faraConfig) {
   const timp = setTimeout(() => { srv.close(); console.error('Timpul a expirat (5 minute).'); process.exit(1); }, 300000);
   let code;
   try { code = await cod; } finally { clearTimeout(timp); srv.close(); }
+  return tokenuriDinCod(code, REDIRECT, paginaCeruta);
+}
 
-  const scurt = await api(`${G}/oauth/access_token?` + new URLSearchParams({ client_id: app_id, client_secret: app_secret, redirect_uri: REDIRECT, code }));
+async function finalizareManuala(intrare) {
+  if (!existsSync(STARE)) throw new Error('Pornește întâi: node recorder/meta.mjs --autorizare --manual');
+  const s = JSON.parse(readFileSync(STARE, 'utf8'));
+  let code = intrare.trim(), st = null;
+  if (/^https?:/.test(code)) { const u = new URL(code); const q = new URLSearchParams(u.search + '&' + u.hash.slice(1)); code = q.get('code'); st = q.get('state');
+    if (!code) throw new Error('Adresa nu conține codul: ' + (q.get('error_description') || q.get('error') || 'lipsește ?code='));
+    if (st && st !== s.stare) throw new Error('Adresa e de la altă încercare de autorizare. Pornește din nou cu --autorizare --manual.'); }
+  try { await tokenuriDinCod(code.replace(/#_=_$/, ''), MANUAL, s.pagina); } finally { try { writeFileSync(STARE, '{}'); } catch {} }
+}
+
+async function tokenuriDinCod(code, redirect, paginaCeruta) {
+  const { app_id, app_secret } = client();
+  const scurt = await api(`${G}/oauth/access_token?` + new URLSearchParams({ client_id: app_id, client_secret: app_secret, redirect_uri: redirect, code }));
   const lung = await api(`${G}/oauth/access_token?` + new URLSearchParams({ grant_type: 'fb_exchange_token', client_id: app_id, client_secret: app_secret, fb_exchange_token: scurt.access_token }));
   const ut = encodeURIComponent(lung.access_token), CAMPURI = 'id,name,access_token,instagram_business_account{id,username}';
   let pag = (await api(`${G}/me/accounts?fields=${CAMPURI}&limit=100&access_token=${ut}`)).data || [];

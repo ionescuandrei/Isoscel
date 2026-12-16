@@ -25,7 +25,7 @@ const V = 'v27.0', G = `https://graph.facebook.com/${V}`;
 // (politica de confidențialitate), adăugată în Valid OAuth Redirect URIs; utilizatorul copiază adresa finală, cu ?code=.
 const MANUAL = process.env.META_REDIRECT_MANUAL || 'https://claude.ai/artifact/N3p8NQ3WsqGpHeoP5PfN2Y', STARE = join(ROOT, '.meta-stare.json');
 const PORT = 8642, REDIRECT = `http://localhost:${PORT}/`; // trebuie adăugat exact așa în Facebook Login > Settings > Valid OAuth Redirect URIs
-const SCOPE = 'pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish,business_management,read_insights,instagram_manage_insights'; // ultimele două: statistici.mjs
+const SCOPE = 'pages_show_list,pages_read_engagement,pages_manage_posts,instagram_basic,instagram_content_publish,business_management,read_insights,instagram_manage_insights,instagram_manage_comments,pages_read_user_content,pages_manage_engagement'; // statistici.mjs + comentarii.mjs
 const argv = process.argv.slice(2);
 const flag = n => { const i = argv.indexOf('--' + n); if (i < 0) return false; argv.splice(i, 1); return true; };
 const opt = n => { const i = argv.indexOf('--' + n); return i < 0 ? null : argv.splice(i, 2)[1]; };

@@ -12,3 +12,5 @@ client_secret_*.json
 .meta-client.json
 .meta-token.json
 .meta-stare.json
+# comentarii cu nume de utilizatori (recorder/comentarii.mjs)
+analiza/comentarii-*.json

@@ -12,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LINIE_SITE } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TOKEN = join(ROOT, '.youtube-token.json');
@@ -99,7 +100,7 @@ function metadate(md, cerut) {
   const curat = s => s.replace(/[<>]/g, ''); // YouTube nu acceptă < și > în titlu și descriere
   const titlu = curat(v.titlu);
   if (titlu.length > 100) throw new Error(`Titlul are ${titlu.length} de caractere (maximum 100).`);
-  return { titlu, descriere: curat(v.descriere) + '\n\n' + hash.join(' '), taguri: hash.map(h => h.slice(1)).filter(t => t !== 'shorts') };
+  return { titlu, descriere: curat(v.descriere) + '\n\n' + LINIE_SITE + '\n\n' + hash.join(' '), taguri: hash.map(h => h.slice(1)).filter(t => t !== 'shorts') };
 }
 
 function oraLocala(s) {

@@ -16,6 +16,7 @@ import { existsSync, readFileSync, writeFileSync, appendFileSync, statSync } fro
 import { createServer } from 'node:http';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LINIE_SITE } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = fileURLToPath(import.meta.url);
@@ -104,7 +105,7 @@ function textReel(md, cerut) {
   if (!v) throw new Error(`Nu găsesc varianta ${n} de titlu în 04-distributie.md.`);
   const linie = md.match(/^Reels:\s*(.+)$/m)?.[1] || md.match(/^TikTok:\s*(.+)$/m)?.[1] || '';
   const hash = (linie.match(/#[\p{L}\p{N}_]+/gu) || []).filter(h => !/tiktok|fyp|foryou/i.test(h)).slice(0, 30);
-  const text = `${v.titlu}\n\n${v.descriere}${hash.length ? '\n\n' + hash.join(' ') : ''}`;
+  const text = `${v.titlu}\n\n${v.descriere}\n\n${LINIE_SITE}${hash.length ? '\n\n' + hash.join(' ') : ''}`;
   if (text.length > 2200) throw new Error(`Textul are ${text.length} de caractere (Instagram acceptă maximum 2200).`);
   return text;
 }

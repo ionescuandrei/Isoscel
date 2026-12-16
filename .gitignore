@@ -14,3 +14,12 @@ client_secret_*.json
 .meta-stare.json
 # comentarii cu nume de utilizatori (recorder/comentarii.mjs)
 analiza/comentarii-*.json
+# Fișe PDF: previzualizările și PDF-ul intermediar se regenerează cu node recorder/fisa.mjs (PDF-ul aprobat se copiază în site/fise/)
+fise/*/previzualizare/
+fise/*/fisa.pdf
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

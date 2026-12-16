@@ -1,0 +1,8 @@
+// Site-ul isoscel: fișiere statice din site/, fără cod pe server. Publicare: npx wrangler deploy
+{
+  "name": "isoscel",
+  "compatibility_date": "2026-12-07",
+  // Fără jurnale de cereri: politica de confidențialitate promite că nu urmărim vizitatorii.
+  "observability": { "enabled": false },
+  "assets": { "directory": "site" }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Capcane de aritmetică · Fișa 1 · isoscel</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+
+@page{size:A4;margin:0}
+:root{--ink:#15171c;--soft:#555b66;--red:#d7301f;--blue:#1a5cff;--yel:#ffd92e;--grey:#7b818c;--grid:#dde6f2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:11pt/1.5 Lexend,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 16mm 12mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+header{display:flex;align-items:center;gap:4mm;border-bottom:2.5px solid var(--ink);padding-bottom:3mm;margin-bottom:5mm}
+header img{width:14mm;height:14mm;border-radius:50%}
+header .t{flex:1}
+header .t b{display:block;font-size:17pt;font-weight:800;line-height:1.15}
+header .t span{font-size:9.5pt;color:var(--soft)}
+header .nume{font-size:9.5pt;color:var(--soft);text-align:right;line-height:2}
+header .nume i{display:inline-block;width:45mm;border-bottom:1px solid var(--grey)}
+
+h2{font-size:15pt;font-weight:800;margin:0 0 2.5mm;display:flex;align-items:center;gap:3mm}
+h2 .n{display:grid;place-items:center;width:9mm;height:9mm;border-radius:50%;background:var(--yel);font-size:12pt;flex:none}
+.from{font-size:9pt;color:var(--grey);margin:0 0 3mm}
+.rule{border-left:5px solid var(--yel);background:#fffbe3;padding:2.5mm 4mm;margin:0 0 5mm;font-size:10.5pt;border-radius:0 3mm 3mm 0}
+.rule b{font-weight:800}
+
+ol.ex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}
+ol.ex.one{grid-template-columns:1fr}
+.ex li{border:1.5px solid var(--ink);border-radius:3mm;padding:2.5mm 3.5mm 3mm;break-inside:avoid}
+.ex .q{display:flex;gap:2.5mm;align-items:baseline}
+.ex .q .k{font-weight:800;color:var(--red);flex:none}
+.ex .expr{font-weight:600;font-size:12.5pt;letter-spacing:.01em}
+.ex .txt{font-size:10.5pt}
+.ex .txt .expr{white-space:nowrap}
+.work{margin-top:2.5mm;height:22mm;border-radius:2mm;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px;border:1px solid var(--grid)}
+.work.tall{height:19mm}
+.work.short{height:14mm}
+.ans{display:flex;justify-content:flex-end;gap:2mm;font-size:10pt;color:var(--soft);margin-top:1.5mm}
+.ans i{display:inline-block;width:28mm;border-bottom:1px solid var(--grey)}
+.tf{display:flex;gap:4mm;margin-top:2mm;font-size:10pt}
+.tf span{border:1.5px solid var(--grey);border-radius:2mm;padding:0 3mm;color:var(--soft)}
+sup{font-size:.68em;line-height:0}
+
+.foot{margin-top:auto;padding-top:3mm;border-top:1px solid #c9ced8;display:flex;justify-content:space-between;font-size:8pt;color:var(--grey)}
+.sec{margin-bottom:6mm}
+
+/* Rezolvări */
+.sol{columns:2;column-gap:8mm;font-size:9.6pt;line-height:1.45}
+.sol h3{font-size:11pt;font-weight:800;margin:0 0 1.5mm;break-after:avoid}
+.sol .blk{break-inside:avoid;margin-bottom:4mm}
+.sol p{margin:0 0 1.6mm;break-inside:avoid}
+.sol .k{font-weight:800;color:var(--red)}
+.sol .r{font-weight:800;background:linear-gradient(transparent 55%,var(--yel) 55% 92%,transparent 92%)}
+.sol .trap{color:var(--grey)}
+.intro{font-size:10pt;color:var(--soft);margin:0 0 5mm}
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1: ordinea operațiilor -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de aritmetică</b><span>Fișa 1 · clasele 5–7 · fără calculator · rezolvările sunt la final</span></div>
+    <div class="nume">Nume: <i></i><br>Data: <i></i></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">1</span>Ordinea operațiilor</h2>
+    <p class="from">Din clipul „Cât face 8 − 3 + 2?” (Capcane de aritmetică, episodul 1)</p>
+    <p class="rule">Într-un exercițiu fără paranteze, <b>înmulțirile și împărțirile</b> (ordinul II) se fac <b>înaintea adunărilor și scăderilor</b> (ordinul I). Operațiile de <b>același ordin</b> se efectuează în ordinea în care sunt scrise, <b>de la stânga la dreapta</b>.</p>
+    <ol class="ex">
+      <li><div class="q"><span class="k">a)</span><span class="expr">15 − 6 + 4</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">b)</span><span class="expr">20 − 8 − 5</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">c)</span><span class="expr">24 : 4 · 3</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">d)</span><span class="expr">36 : 6 : 2</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">e)</span><span class="expr">10 + 6 · 2</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">f)</span><span class="expr">30 − 18 : 3 · 2 + 1</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+    </ol>
+  </div>
+
+  <ol class="ex">
+    <li><div class="q"><span class="k">g)</span><span class="txt">Adevărat sau fals? <b class="expr">100 − 40 + 10 = 50</b></span></div><div class="tf"><span>A</span><span>F</span></div><div class="work short"></div></li>
+    <li><div class="q"><span class="k">h)</span><span class="txt">Pune o pereche de paranteze în <b class="expr">8 − 3 + 2</b> ca rezultatul să fie 3.</span></div><div class="work short"></div></li>
+  </ol>
+
+  <div class="foot"><span>isoscel · Capcane de aritmetică · Fișa 1</span><span>1 / 4</span></div>
+</section>
+
+<!-- PAGINA 2: procente -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de aritmetică</b><span>Fișa 1 · clasele 5–7</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">2</span>Procente una după alta</h2>
+    <p class="from">Din clipul „Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel?” (Capcane de aritmetică, episodul 2)</p>
+    <p class="rule">Fiecare procent se calculează din <b>prețul de acum</b>, adică din prețul rămas după pasul de dinainte, nu din prețul inițial.</p>
+    <ol class="ex one">
+      <li><div class="q"><span class="k">a)</span><span class="txt">Un tricou costă 200 de lei. Prețul crește cu 10%, apoi noul preț scade cu 10%. Cât costă tricoul la final? Cu cât s-a schimbat față de prețul inițial?</span></div><div class="work tall"></div><div class="ans">Preț final: <i></i></div></li>
+      <li><div class="q"><span class="k">b)</span><span class="txt">O carte costă 50 de lei. Prețul crește cu 20%, apoi noul preț scade cu 20%. Cât costă cartea la final?</span></div><div class="work tall"></div><div class="ans">Preț final: <i></i></div></li>
+      <li><div class="q"><span class="k">c)</span><span class="txt">Un preț de 100 de lei crește cu 10%, apoi noul preț crește încă o dată cu 10%. Ana spune: „A crescut în total cu 20%.” Are dreptate? Calculează prețul final.</span></div><div class="work tall"></div><div class="ans">Preț final: <i></i></div></li>
+      <li><div class="q"><span class="k">d)</span><span class="txt">O jucărie costă 80 de lei. Are o reducere de 50%, apoi, din prețul redus, încă o reducere de 50%. Devine gratuită? Calculează prețul final.</span></div><div class="work tall"></div><div class="ans">Preț final: <i></i></div></li>
+    </ol>
+  </div>
+
+  <div class="foot"><span>isoscel · Capcane de aritmetică · Fișa 1</span><span>2 / 4</span></div>
+</section>
+
+<!-- PAGINA 3: puteri cu minus -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de aritmetică</b><span>Fișa 1 · clasele 6–7</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">3</span>Puteri cu minus</h2>
+    <p class="from">Din clipul „−3² și (−3)²: dau același rezultat?” (Capcane de aritmetică, episodul 3)</p>
+    <p class="rule">Exponentul se aplică <b>doar bazei din fața lui</b>. Minusul intră în bază <b>doar dacă e în paranteză</b>. Într-un exercițiu fără paranteze, întâi se calculează <b>puterile</b> (ordinul III), apoi înmulțirile și împărțirile, apoi adunările și scăderile. Dacă sunt paranteze, ele se calculează primele.</p>
+    <ol class="ex">
+      <li><div class="q"><span class="k">a)</span><span class="expr">(−4)<sup>2</sup></span></div><div class="work short"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">b)</span><span class="expr">−4<sup>2</sup></span></div><div class="work short"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">c)</span><span class="expr">−5<sup>2</sup> + (−5)<sup>2</sup></span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">d)</span><span class="expr">−3<sup>2</sup> · 2</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">e)</span><span class="txt">Calculează <b class="expr">(−1)<sup>100</sup></b> și <b class="expr">−1<sup>100</sup></b>.</span></div><div class="work"></div></li>
+      <li><div class="q"><span class="k">f)</span><span class="txt">Calculează <b class="expr">(−2)<sup>3</sup></b> și <b class="expr">−2<sup>3</sup></b>. Sunt egale? Care e baza în fiecare?</span></div><div class="work"></div></li>
+    </ol>
+  </div>
+
+  <ol class="ex">
+    <li><div class="q"><span class="k">g)</span><span class="txt">Adevărat sau fals? <b class="expr">−6<sup>2</sup> = 36</b></span></div><div class="tf"><span>A</span><span>F</span></div><div class="work short"></div></li>
+    <li><div class="q"><span class="k">★</span><span class="txt">Provocare, cu ordinea operațiilor și puterile cu minus: <b class="expr">2 · (−3)<sup>2</sup> − 10 : 5 · 2</b></span></div><div class="work short"></div><div class="ans">Rezultat: <i></i></div></li>
+  </ol>
+
+  <div class="foot"><span>isoscel · Capcane de aritmetică · Fișa 1</span><span>3 / 4</span></div>
+</section>
+
+<!-- PAGINA 4: rezolvări -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Rezolvări</b><span>Compară după ce ai lucrat. Cu gri e rezultatul greșit la care duce capcana.</span></div>
+  </header>
+
+  <div class="sol">
+    <div class="blk">
+      <h3>1. Ordinea operațiilor</h3>
+      <p><span class="k">a)</span> 15 − 6 = 9, apoi 9 + 4 = <span class="r">13</span>. <span class="trap">Capcana: întâi 6 + 4 = 10, apoi 15 − 10 = 5.</span></p>
+      <p><span class="k">b)</span> 20 − 8 = 12, apoi 12 − 5 = <span class="r">7</span>. <span class="trap">Capcana: întâi 8 − 5 = 3, apoi 20 − 3 = 17.</span></p>
+      <p><span class="k">c)</span> 24 : 4 = 6, apoi 6 · 3 = <span class="r">18</span>. <span class="trap">Capcana: întâi 4 · 3 = 12, apoi 24 : 12 = 2.</span></p>
+      <p><span class="k">d)</span> 36 : 6 = 6, apoi 6 : 2 = <span class="r">3</span>. <span class="trap">Capcana: întâi 6 : 2 = 3, apoi 36 : 3 = 12.</span></p>
+      <p><span class="k">e)</span> Întâi înmulțirea: 6 · 2 = 12, apoi 10 + 12 = <span class="r">22</span>. <span class="trap">Capcana: 10 + 6 = 16, apoi 16 · 2 = 32.</span></p>
+      <p><span class="k">f)</span> Întâi ordinul II, de la stânga la dreapta: 18 : 3 = 6, 6 · 2 = 12. Apoi ordinul I, de la stânga la dreapta: 30 − 12 = 18, 18 + 1 = <span class="r">19</span>. <span class="trap">Capcana: întâi 3 · 2 = 6, 18 : 6 = 3, apoi 30 − 3 + 1 = 28.</span></p>
+      <p><span class="k">g)</span> <span class="r">Fals</span>. 100 − 40 = 60, 60 + 10 = 70, nu 50. La 50 ajungi dacă faci greșit întâi 40 + 10.</p>
+      <p><span class="k">h)</span> <span class="r">8 − (3 + 2) = 3</span>, pentru că 8 − 5 = 3. Fără paranteze, 8 − 3 + 2 = 7.</p>
+    </div>
+
+    <div class="blk">
+      <h3>2. Procente una după alta</h3>
+      <p><span class="k">a)</span> 10% din 200 = 20, deci 200 + 20 = 220. 10% din 220 = 22, deci 220 − 22 = <span class="r">198 de lei</span>, cu 2 lei mai puțin decât la început, adică 1% din prețul inițial.</p>
+      <p><span class="k">b)</span> 20% din 50 = 10, deci 50 + 10 = 60. 20% din 60 = 12, deci 60 − 12 = <span class="r">48 de lei</span>.</p>
+      <p><span class="k">c)</span> 10% din 100 = 10, deci 110. 10% din 110 = 11, deci 110 + 11 = <span class="r">121 de lei</span>. Creșterea totală e de 21 de lei din 100, adică 21%. Ana nu are dreptate.</p>
+      <p><span class="k">d)</span> 50% din 80 = 40, deci 80 − 40 = 40. 50% din 40 = 20, deci 40 − 20 = <span class="r">20 de lei</span>. Nu devine gratuită: a doua reducere se ia din 40, nu din 80.</p>
+    </div>
+
+    <div class="blk">
+      <h3>3. Puteri cu minus</h3>
+      <p><span class="k">a)</span> Baza e −4: (−4) · (−4) = <span class="r">16</span>.</p>
+      <p><span class="k">b)</span> Baza e 4: 4<sup>2</sup> = 16, apoi minusul din față: <span class="r">−16</span>.</p>
+      <p><span class="k">c)</span> −5<sup>2</sup> = −25 și (−5)<sup>2</sup> = 25, deci −25 + 25 = <span class="r">0</span>.</p>
+      <p><span class="k">d)</span> 3<sup>2</sup> = 9, deci −3<sup>2</sup> = −9, apoi −9 · 2 = <span class="r">−18</span>.</p>
+      <p><span class="k">e)</span> (−1)<sup>100</sup> = <span class="r">1</span>: sunt 100 de factori −1, un număr par, deci produsul e pozitiv. −1<sup>100</sup> = −(1<sup>100</sup>) = <span class="r">−1</span>.</p>
+      <p><span class="k">f)</span> (−2)<sup>3</sup> = (−2) · (−2) · (−2) = <span class="r">−8</span>, cu baza −2. −2<sup>3</sup> = −(2 · 2 · 2) = <span class="r">−8</span>, cu baza 2. Aici rezultatele sunt egale, dar bazele diferă: trei factori negativi dau un produs negativ.</p>
+      <p><span class="k">g)</span> <span class="r">Fals</span>. −6<sup>2</sup> = −(6 · 6) = −36. Valoarea 36 este (−6)<sup>2</sup>.</p>
+      <p><span class="k">★</span> Puterea: (−3)<sup>2</sup> = 9. Ordinul II, de la stânga la dreapta: 2 · 9 = 18, 10 : 5 = 2, 2 · 2 = 4. Ordinul I: 18 − 4 = <span class="r">14</span>.</p>
+    </div>
+  </div>
+
+  <div class="foot"><span>© 2026 isoscel · Se poate tipări și folosi gratuit, acasă și la clasă.</span><span>4 / 4</span></div>
+</section>
+
+</body>
+</html>

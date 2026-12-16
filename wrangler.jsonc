@@ -4,5 +4,13 @@
   "compatibility_date": "2026-12-07",
   // Fără jurnale de cereri: politica de confidențialitate promite că nu urmărim vizitatorii.
   "observability": { "enabled": false },
-  "assets": { "directory": "site" }
+  "assets": { "directory": "site" },
+  // Adresa veche rămâne pornită: o au descrierile și bio-urile puse înainte de domeniu.
+  "workers_dev": true,
+  "preview_urls": false,
+  // Domeniul propriu (cumpărat prin Cloudflare). Adresa workers.dev rămâne activă, ca link-urile vechi să meargă.
+  "routes": [
+    { "pattern": "isoscel.com", "custom_domain": true },
+    { "pattern": "www.isoscel.com", "custom_domain": true }
+  ]
 }

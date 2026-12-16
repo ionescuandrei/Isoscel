@@ -59,7 +59,7 @@ recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; 
 recorder/statistici.mjs   statisticile YouTube, Instagram, Facebook (fără argumente: tabel; --scrie: în jurnal + analiza/statistici.json; --programeaza: zilnic la 20:00). TikTok: manual
 recorder/comentarii.mjs   răspunsuri la comentarii YouTube/Instagram/Facebook, semi-automat: --citeste → Claude propune răspunsuri → --lista → --aproba N|toate → --posteaza. Nimic fără aprobarea utilizatorului
 serii/*.md               brief-urile de serie (de exemplu en-clasa-8.md); Agentul 1 le citește înainte de fiecare episod
-site/                    site-ul static cu fișele PDF gratuite (https://isoscel.soscel.workers.dev; publicare: npx wrangler deploy; vezi site/README.md)
+site/                    site-ul static cu fișele PDF gratuite (https://isoscel.com; adresa veche isoscel.soscel.workers.dev rămâne activă; publicare: npx wrangler deploy; vezi site/README.md)
 fise/NNN/fisa.html       sursa unei fișe PDF; node recorder/fisa.mjs <fisa.html> → PDF + previzualizare; poartă: 02-audit.md APROBAT, apoi copie în site/fise/
 recorder/site.mjs         adresa site-ului; youtube.mjs și meta.mjs pun linia „Fișe gratuite…” în fiecare descriere
 recorder/link-descrieri.mjs  adaugă linia site-ului în descrierile deja încărcate pe YouTube și Facebook (--simulare întâi)

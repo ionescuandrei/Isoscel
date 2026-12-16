@@ -23,13 +23,12 @@ Configurarea e în `wrangler.jsonc`, în rădăcina proiectului: se publică doa
 ```
 npx wrangler deploy
 ```
-Adresa: https://isoscel.soscel.workers.dev. Un domeniu propriu, de exemplu un `.ro`, se cumpără separat și se leagă din panoul Cloudflare (Workers & Pages → isoscel → Domains & Routes).
+Adresa: https://isoscel.com (vechea adresă, https://isoscel.soscel.workers.dev, rămâne activă). Domeniul isoscel.com (și www) e legat prin `routes` din `wrangler.jsonc`.
 
 Ce e în `site/.assetsignore` (de exemplu acest README) nu se publică.
 
 ## Înainte de prima publicare
 - Linkurile spre canale: în `index.html`, în hero, decomentezi butoanele și completezi adresele.
-- După ce există domeniul: adaugi în `<head>` un `og:image` cu adresa completă a logoului, pentru previzualizarea pe rețele.
 
 ## Mai târziu: lista de email și vânzarea
 - **Listă de email:** publicul principal sunt elevii (sub 16 ani), deci formularul se adresează părinților, cu consimțământ explicit. Furnizorul se alege dintre cei care stochează datele în UE. Politica de confidențialitate se actualizează înainte de lansare. Formularul cere și modificarea CSP-ului din `_headers` (`form-action`).

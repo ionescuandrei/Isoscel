@@ -1,11 +1,11 @@
-// Adaugă linia site-ului (site.mjs) în descrierile clipurilor deja încărcate pe YouTube și pe Facebook.
+// Adaugă linia site-ului (site.mjs), sau înlocuiește o adresă veche, în descrierile clipurilor deja încărcate pe YouTube și pe Facebook.
 // Folosire: node recorder/link-descrieri.mjs [--simulare]
 // Linia se pune înaintea hashtag-urilor. Clipurile care o au deja se sar. Instagram nu se atinge: textul Reel-urilor
 // programate se construiește la ora publicării (meta.mjs) și primește linia automat; un Reel publicat nu se modifică.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINK_SITE, LINIE_SITE } from './site.mjs';
+import { LINK_SITE, LINIE_SITE, LINKURI_VECHI } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const simulare = process.argv.includes('--simulare');
@@ -14,6 +14,7 @@ const citeste = f => JSON.parse(readFileSync(f, 'utf8'));
 
 // Linia se pune înaintea ultimului paragraf, dacă acesta are doar hashtag-uri; altfel, la final.
 function cuLink(text) {
+  if (LINKURI_VECHI.some(u => text.includes(u))) return LINKURI_VECHI.reduce((t, u) => t.split(u).join(LINK_SITE), text);
   const par = text.trimEnd().split(/\n\s*\n/);
   const ultim = par[par.length - 1].trim();
   if (par.length > 1 && /^(#[\p{L}\p{N}_]+\s*)+$/u.test(ultim)) par.splice(par.length - 1, 0, LINIE_SITE);

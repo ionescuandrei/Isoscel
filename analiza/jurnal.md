@@ -4,31 +4,64 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 
 | Clip | Platformă | Publicat | Titlu folosit | Vizualizări | Rămași la 3 s | % vizionat | Complete | Comentarii | Salvări | Distribuiri | Stare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 001-isoscel-40 | TikTok | | | | | | | | | | de publicat |
+| 001-isoscel-40 | TikTok | 2026-12-14 |  | 2900 |  | ~18,7% (calculat) |  |  |  |  | publicat; la 48 h: +4 urmăritori, timp total 8h12m54s |
 | 001-isoscel-40 | Shorts | 2026-12-21 12:00 | | | | | | | | | programat |
 | 001-isoscel-40 | Instagram | 2026-12-21 12:00 | | | | | | | | | programat |
 | 001-isoscel-40 | Facebook | 2026-12-21 12:00 | | | | | | | | | programat |
-| 002-triunghi-3-4-8 | TikTok | | | | | | | | | | de publicat |
+| 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s |
 | 002-triunghi-3-4-8 | Shorts | 2026-12-20 12:00 | | | | | | | | | programat |
 | 002-triunghi-3-4-8 | Instagram | 2026-12-20 12:00 | | | | | | | | | programat |
 | 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 | | | | | | | | | programat |
-| 003-patrat-dreptunghi | TikTok | | | | | | | | | | de publicat |
+| 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s |
 | 003-patrat-dreptunghi | Shorts | 2026-12-19 12:00 | | | | | | | | | programat |
 | 003-patrat-dreptunghi | Instagram | 2026-12-19 12:00 | | | | | | | | | programat |
 | 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 | | | | | | | | | programat |
-| 004-ordinea-operatiilor | TikTok | | | | | | | | | | de publicat |
+| 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s |
 | 004-ordinea-operatiilor | Shorts | 2026-12-18 12:00 | | | | | | | | | programat |
 | 004-ordinea-operatiilor | Instagram | 2026-12-18 12:00 | | | | | | | | | programat |
 | 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 | | | | | | | | | programat |
-| 005-procente-10 | TikTok | | | | | | | | | | de publicat |
+| 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s |
 | 005-procente-10 | Shorts | 2026-12-16 18:00 | | | | | | | | | programat |
 | 005-procente-10 | Instagram | 2026-12-17 12:00 | | | | | | | | | programat |
 | 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | programat |
-| 006-minus-trei-patrat | TikTok | | | | | | | | | | de publicat |
-| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 732 |  |  |  | 0 |  |  | publicat |
+| 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s |
+| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 736 |  |  |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | Instagram | 2026-12-16 12:00 | | | | | | | | | programat |
 | 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | programat |
-| 007-en-ordinea-operatiilor | TikTok | | | | | | | | | | de publicat |
+| 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  |  |  |  |  |  |  |  | publicat |
 | 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | Instagram | 2026-12-22 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | Facebook | 2026-12-22 12:00 | | | | | | | | | programat |
+| 008-en-isoscel-perimetru | TikTok | | | | | | | | | | de publicat |
+| 008-en-isoscel-perimetru | Shorts | 2026-12-23 12:00 | | | | | | | | | programat |
+| 008-en-isoscel-perimetru | Instagram | 2026-12-23 12:00 | | | | | | | | | programat |
+| 008-en-isoscel-perimetru | Facebook | 2026-12-23 12:00 | | | | | | | | | programat |
+
+## Analiză 16.12.2026
+
+Baza analizei: TikTok 001–006 (001–004 citite la ~48 h, 005–006 la ~1 zi), plus 006 Shorts (736 de vizualizări, din API). Avem 6 clipuri, postate în aceeași perioadă, și un singur clip viral, deci concluziile de mai jos sunt orientative.
+
+**Observat**
+- Retenția la 3 s e între 36% și 48% la toate clipurile cu date (003–006). Se pierde peste jumătate din public înainte de secunda 3, inclusiv la 004 (47%).
+- 004 a avut 45.500 de vizualizări și 290 de comentarii (~6,4 la 1.000, calculat), aproape la fel de multe ca aprecierile (292), plus 66 de salvări, 29 de distribuiri și 59 de urmăritori noi. Hook-ul: o expresie calculabilă în cap, plus răspunsul greșit numit („Mulți spun 3. Și greșesc.”).
+- 006 are cea mai slabă retenție la 3 s (36%). Hook-ul rostește notația („paranteză, minus 3, închis paranteza, la pătrat”), iar întrebarea vine abia după ~5 s.
+- 002 are cel mai mare procent vizionat (~38,6%) și e cel mai scurt clip (41,9 s). 004 și 006, de ~44,5–44,8 s, au ~23,9% și ~19,3%.
+- Comentariile sunt notate doar la 004, iar 001–002 nu au retenția la 3 s. Comparația pe comentarii nu se poate face încă.
+
+**Ipoteze (nedovedite)**
+1. Distribuția lui 004 a venit din discuția din comentarii, nu din retenție. O expresie pe care oricine o calculează în 1–2 s, plus greșeala numită, îl face pe spectator să răspundă sau să conteste.
+2. Notația rostită în hook și întrebarea pusă târziu îi fac pe spectatori să plece în primele 3 s.
+3. Un clip mai scurt (~42 s) crește procentul vizionat.
+
+**Recomandări pentru episodul 3 din seria EN (I.2, proporționalitate)**
+- Hook-ul de testat (o singură schimbare față de 007–008): întrebarea completă, în cuvinte simple, în primele ~2 s de voce, fără notație rostită. Itemul de tip preț/cantitate se spune în limbaj obișnuit. Enunțul și variantele A–D sunt pe ecran din cadrul 0. Imediat după întrebare, numim varianta-capcană ca răspuns tentant (formularea „mulți aleg…” doar dacă trece de Agentul 3, fără cifre despre câți greșesc). Pauza de 1,5 s după întrebare rămâne, conform lecției din 007.
+- Varianta-capcană să fie rezultatul pe care îl calculează în cap cine înmulțește în loc să împartă (ideea din brief-ul 008). Așa, cei care o aleg au un motiv să comenteze.
+- Durata: ținta e ~42–45 s, sub cele 53–55 s ale lui 007–008, dacă bugetul de voce permite.
+- CTA: un item oglindă, cu răspunsul pe o literă diferită, ca la 008. „Scrie litera în comentarii.”
+
+**Cum măsurăm**
+- Citim toate clipurile la 48 h (nu la 1 zi) și notăm în tabel: rămași la 3 s, % vizionat, complete, comentarii, salvări, distribuiri și ora postării.
+- Reperul pentru hook este retenția la 3 s a lui 007 și 008 (EN, hook cu expresie sau enunț rostit), citită tot la 48 h, comparată cu cea a episodului 3. Un semnal pozitiv ar fi o retenție peste 48%, maximul de până acum. Dacă rezultatul rămâne în intervalul 36–48%, hook-ul nu e factorul decisiv și testăm primul cadru (ce se vede în secunda 0).
+- Pentru ipoteza 1 calculăm comentariile la 1.000 de vizualizări, cu reperul 004 (~6,4). Notăm și proporția variantelor din comentarii (corectă / capcană).
+- Postăm la o oră apropiată de 007–008, ca să nu schimbăm două lucruri deodată.
+- Dacă se mai pot vedea în TikTok Studio, completăm retenția la 3 s pentru 001–002 și comentariile pentru 001–003 și 005–006.

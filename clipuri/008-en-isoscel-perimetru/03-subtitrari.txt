@@ -1,0 +1,34 @@
+Triunghi isoscel,
+baza 10,
+perimetrul 36.
+Cât e AB?
+Pe care o încercuiești?
+Perimetrul e suma
+celor 3 laturi.
+Scoți baza,
+36 minus 10, 26.
+26 e AB plus AC,
+două laturi egale.
+Împarți la 2, 13.
+Deci B.
+Capcana e C.
+Iese dacă iei 10
+drept latură egală
+și afli baza.
+10 plus 10, 20.
+Baza, 36 minus 20, 16.
+Și triunghiul
+10, 10, 16 există.
+Inegalitatea nu te ajută
+Citește ce latură
+e baza.
+De salvat,
+perimetrul e baza
+plus de două ori
+latura egală.
+Acum tu,
+laturile egale au 8,
+perimetrul 30.
+Cât e baza?
+Scrie litera
+în comentarii.

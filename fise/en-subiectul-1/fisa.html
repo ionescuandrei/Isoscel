@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Tipul de EN · Subiectul I · Fișa 2 · isoscel</title>
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+
+@page{size:A4;margin:0}
+:root{--ink:#15171c;--soft:#555b66;--red:#d7301f;--blue:#1a5cff;--yel:#ffd92e;--grey:#7b818c;--grid:#dde6f2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:11pt/1.5 Lexend,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 16mm 12mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+header{display:flex;align-items:center;gap:4mm;border-bottom:2.5px solid var(--ink);padding-bottom:3mm;margin-bottom:4mm}
+header img{width:14mm;height:14mm;border-radius:50%}
+header .t{flex:1}
+header .t b{display:block;font-size:17pt;font-weight:800;line-height:1.15}
+header .t span{font-size:9.5pt;color:var(--soft)}
+header .nume{font-size:9.5pt;color:var(--soft);text-align:right;line-height:2}
+header .nume i{display:inline-block;width:45mm;border-bottom:1px solid var(--grey)}
+
+.instr{font-size:10.5pt;margin:0 0 4mm;display:flex;justify-content:space-between;gap:4mm}
+.instr b{font-weight:800}
+.instr span{color:var(--soft)}
+h2{font-size:13pt;font-weight:800;margin:0 0 2mm;display:flex;align-items:center;gap:3mm}
+h2 .n{display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--yel);font-size:10.5pt;flex:none}
+h2 small{font-weight:600;font-size:9pt;color:var(--grey)}
+.rule{border-left:5px solid var(--yel);background:#fffbe3;padding:2mm 4mm;margin:0 0 3mm;font-size:9.8pt;border-radius:0 3mm 3mm 0}
+.rule b{font-weight:800}
+.sec{margin-bottom:5mm}
+
+.item{border:1.5px solid var(--ink);border-radius:3mm;padding:2.2mm 3.5mm 2.6mm;margin-bottom:2.6mm;break-inside:avoid}
+.item .q{display:flex;gap:2.5mm;align-items:baseline;font-size:10.8pt}
+.item .p{font-weight:800;color:var(--red);flex:none;width:13mm;white-space:nowrap}
+.expr{font-weight:600;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:2mm 0 0 15.5mm}
+.opts.two{grid-template-columns:repeat(2,minmax(0,40mm))}
+.opts>span{border:1.5px solid #b9bfca;border-radius:2mm;padding:1mm 2.5mm;font-size:10.5pt;white-space:nowrap}
+.opts b{font-weight:800;margin-right:1.5mm}
+.work{margin:2mm 0 0 15.5mm;height:11mm;border-radius:2mm;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px;border:1px solid var(--grid)}
+sup{font-size:.68em;line-height:0}
+.rad{white-space:nowrap;display:inline-block;line-height:1.2}
+.rad i{font-style:normal;text-decoration:overline;text-decoration-thickness:1.2px;text-decoration-skip-ink:none;padding:0 .4mm;margin-left:-.5mm}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 .5mm}
+.frac>i{font-style:normal;border-top:1.2px solid currentColor;padding:0 .8mm}
+
+.chart{margin:1mm 0 0 15.5mm}
+.foot{margin-top:auto;padding-top:3mm;border-top:1px solid #c9ced8;display:flex;justify-content:space-between;font-size:8pt;color:var(--grey)}
+
+/* Rezolvări */
+.sol{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:start;font-size:9.4pt;line-height:1.45}
+.sol h3{font-size:10.5pt;font-weight:800;margin:0 0 1.5mm;break-after:avoid}
+.sol .blk{break-inside:avoid;margin-bottom:3.5mm}
+.sol p{margin:0 0 1.5mm;break-inside:avoid}
+.sol .k{font-weight:800;color:var(--red)}
+.sol .r{font-weight:800;background:linear-gradient(transparent 55%,var(--yel) 55% 92%,transparent 92%)}
+.sol .trap{color:var(--grey);display:block;margin-top:.5mm}
+.key{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm;margin:0 0 5mm}
+.key span{border:1.5px solid var(--ink);border-radius:2mm;text-align:center;font-size:10pt;padding:1mm 0}
+.key b{display:block;font-weight:800;font-size:12pt}
+.src{font-size:8.6pt;color:var(--grey);margin:2mm 0 0}
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1 -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Tipul de EN: Subiectul I</b><span>Fișa 2 · clasa a VIII-a · itemi grilă cu numere noi · rezolvările sunt la final</span></div>
+    <div class="nume">Nume: <i></i><br>Data: <i></i></div>
+  </header>
+  <p class="instr"><b>Încercuiește litera corespunzătoare răspunsului corect.</b><span>Fiecare item are exact o variantă corectă.</span></p>
+
+  <div class="sec">
+    <h2><span class="n">1</span>Ordinea operațiilor <small>· ca itemul I.1</small></h2>
+    <p class="rule">Fără paranteze: întâi <b>puterile</b>, apoi <b>înmulțirile și împărțirile</b>, apoi <b>adunările și scăderile</b>. Operațiile de același ordin se fac <b>de la stânga la dreapta</b>.</p>
+    <div class="item">
+      <div class="q"><span class="p">5p 1.</span><span>Rezultatul calculului <span class="expr">20 + 4 · 3</span> este egal cu:</span></div>
+      <div class="opts"><span><b>A.</b>72</span><span><b>B.</b>32</span><span><b>C.</b>27</span><span><b>D.</b>24</span></div>
+      <div class="work"></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 2.</span><span>Rezultatul calculului <span class="expr">60 − 2<sup>4</sup> : 4 · 2</span> este egal cu:</span></div>
+      <div class="opts"><span><b>A.</b>22</span><span><b>B.</b>58</span><span><b>C.</b>52</span><span><b>D.</b>8</span></div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">2</span>Mărimi direct proporționale <small>· ca itemul I.2</small></h2>
+    <p class="rule">Află întâi cât corespunde <b>unei singure unități</b> (un caiet, un kilometru), apoi înmulțește cu numărul cerut.</p>
+    <div class="item">
+      <div class="q"><span class="p">5p 3.</span><span>Știind că 5 caiete costă 20 de lei, 3 caiete de același fel costă:</span></div>
+      <div class="opts"><span><b>A.</b>60 de lei</span><span><b>B.</b>15 lei</span><span><b>C.</b>12 lei</span><span><b>D.</b>4 lei</span></div>
+      <div class="work"></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 4.</span><span>Un autoturism consumă 6 litri de benzină la 100 km. Cu același consum, la 250 km consumă:</span></div>
+      <div class="opts"><span><b>A.</b>15 litri</span><span><b>B.</b>12 litri</span><span><b>C.</b>25 de litri</span><span><b>D.</b>1,5 litri</span></div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>isoscel · Tipul de EN: Subiectul I · Fișa 2</span><span>1 / 4</span></div>
+</section>
+
+<!-- PAGINA 2 -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Tipul de EN: Subiectul I</b><span>Fișa 2 · clasa a VIII-a</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">3</span>Numere cu perioadă <small>· ca itemul I.4</small></h2>
+    <p class="rule">Scrie numerele <b>cu mai multe zecimale</b>, desfăcând perioada: 2,(43) = 2,434343… Apoi compară <b>zecimală cu zecimală</b>. Numărul de cifre scrise nu spune care e mai mare.</p>
+    <div class="item">
+      <div class="q"><span class="p">5p 5.</span><span>Cel mai mare element al mulțimii <span class="expr">{2,4(3); 2,(43); 2,43; 2,434}</span> este numărul:</span></div>
+      <div class="opts"><span><b>A.</b>2,4(3)</span><span><b>B.</b>2,(43)</span><span><b>C.</b>2,43</span><span><b>D.</b>2,434</span></div>
+      <div class="work"></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 6.</span><span>Numărul <span class="expr">0,(3)</span> este egal cu:</span></div>
+      <div class="opts">
+        <span><b>A.</b><span class="frac">3<i>10</i></span></span>
+        <span><b>B.</b><span class="frac">33<i>100</i></span></span>
+        <span><b>C.</b><span class="frac">3<i>100</i></span></span>
+        <span><b>D.</b><span class="frac">1<i>3</i></span></span>
+      </div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2><span class="n">4</span>Media geometrică <small>· ca itemul I.5</small></h2>
+    <p class="rule">Media geometrică a numerelor pozitive <b>a</b> și <b>b</b> este <span class="rad">√<i>a · b</i></span>. Nu o confunda cu media aritmetică, <span class="expr">(a + b) : 2</span>.</p>
+    <div class="item">
+      <div class="q"><span class="p">5p 7.</span><span>Media geometrică a numerelor <span class="expr">a = 2</span> și <span class="expr">b = 18</span> este egală cu:</span></div>
+      <div class="opts"><span><b>A.</b>6</span><span><b>B.</b>10</span><span><b>C.</b>36</span><span><b>D.</b>20</span></div>
+      <div class="work"></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 8.</span><span>Media geometrică a numerelor <span class="expr">a = <span class="rad">√<i>2</i></span></span> și <span class="expr">b = <span class="rad">√<i>8</i></span></span> este egală cu:</span></div>
+      <div class="opts">
+        <span><b>A.</b>4</span>
+        <span><b>B.</b><span class="rad">√<i>10</i></span></span>
+        <span><b>C.</b>2</span>
+        <span><b>D.</b><span class="frac"><span>3<span class="rad">√<i>2</i></span></span><i>2</i></span></span>
+      </div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>isoscel · Tipul de EN: Subiectul I · Fișa 2</span><span>2 / 4</span></div>
+</section>
+
+<!-- PAGINA 3 -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Tipul de EN: Subiectul I</b><span>Fișa 2 · clasa a VIII-a</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">5</span>Citirea unei diagrame <small>· ca itemul I.6</small></h2>
+    <p class="rule">Citește <b>exact</b> valoarea fiecărei coloane pe axa verticală. Apoi verifică enunțul <b>cuvânt cu cuvânt</b>: „din total”, „cu … mai mulți”, „de … ori”.</p>
+    <p class="q" style="margin:0 0 1mm;font-size:10.8pt">În diagrama de mai jos este prezentat numărul de elevi înscriși la cercurile unei școli.</p>
+    <svg class="chart" width="150mm" height="78mm" viewBox="0 0 600 312" role="img" aria-label="Diagramă cu coloane: Matematică 40, Informatică 30, Șah 10, Robotică 20 de elevi">
+      <g font-family="Lexend, sans-serif" font-size="15" fill="#555b66">
+        <g stroke="#dde6f2" stroke-width="1.5">
+          <line x1="60" y1="252" x2="580" y2="252"/><line x1="60" y1="207" x2="580" y2="207"/><line x1="60" y1="162" x2="580" y2="162"/>
+          <line x1="60" y1="117" x2="580" y2="117"/><line x1="60" y1="72" x2="580" y2="72"/><line x1="60" y1="27" x2="580" y2="27"/>
+        </g>
+        <g text-anchor="end">
+          <text x="50" y="257">0</text><text x="50" y="212">10</text><text x="50" y="167">20</text>
+          <text x="50" y="122">30</text><text x="50" y="77">40</text><text x="50" y="32">50</text>
+        </g>
+        <line x1="60" y1="20" x2="60" y2="252" stroke="#15171c" stroke-width="2"/>
+        <line x1="60" y1="252" x2="580" y2="252" stroke="#15171c" stroke-width="2"/>
+        <g fill="#1a5cff" fill-opacity=".85">
+          <rect x="95" y="72" width="70" height="180"/>
+          <rect x="225" y="117" width="70" height="135"/>
+          <rect x="355" y="207" width="70" height="45"/>
+          <rect x="485" y="162" width="70" height="90"/>
+        </g>
+        <g text-anchor="middle" fill="#15171c" font-weight="600">
+          <text x="130" y="276">Matematică</text><text x="260" y="276">Informatică</text>
+          <text x="390" y="276">Șah</text><text x="520" y="276">Robotică</text>
+        </g>
+        <text x="16" y="140" transform="rotate(-90 16 140)" text-anchor="middle">Număr de elevi</text>
+      </g>
+    </svg>
+    <div class="item">
+      <div class="q"><span class="p">5p 9.</span><span>Enunțul „Conform informațiilor din diagramă, elevii înscriși la Robotică reprezintă 20% din numărul total de elevi înscriși la cele patru cercuri.” este:</span></div>
+      <div class="opts two"><span><b>A.</b>adevărat</span><span><b>B.</b>fals</span></div>
+      <div class="work"></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 10.</span><span>Enunțul „Conform informațiilor din diagramă, la Matematică sunt înscriși cu 10 elevi mai mulți decât la Informatică și la Robotică la un loc.” este:</span></div>
+      <div class="opts two"><span><b>A.</b>adevărat</span><span><b>B.</b>fals</span></div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <p class="src">Itemii sunt de tipul celor din Subiectul I al modelului oficial de subiect pentru Evaluarea Națională 2027 (CNCE), dar cu numere noi. După fișă, exersează și pe modelul oficial.</p>
+  <div class="foot"><span>isoscel · Tipul de EN: Subiectul I · Fișa 2</span><span>3 / 4</span></div>
+</section>
+
+<!-- PAGINA 4: rezolvări -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Rezolvări</b><span>Compară după ce ai lucrat. Cu gri: de unde vine varianta-capcană.</span></div>
+  </header>
+
+  <div class="key">
+    <span>1<b>B</b></span><span>2<b>C</b></span><span>3<b>C</b></span><span>4<b>A</b></span><span>5<b>B</b></span>
+    <span>6<b>D</b></span><span>7<b>A</b></span><span>8<b>C</b></span><span>9<b>A</b></span><span>10<b>B</b></span>
+  </div>
+
+  <div class="sol">
+  <div class="col">
+    <div class="blk">
+      <h3>1. Ordinea operațiilor</h3>
+      <p><span class="k">1.</span> Întâi înmulțirea: 4 · 3 = 12, apoi 20 + 12 = 32. <span class="r">B</span>. <span class="trap">Capcana A (72): întâi 20 + 4 = 24, apoi 24 · 3.</span></p>
+      <p><span class="k">2.</span> Puterea: 2<sup>4</sup> = 16. Apoi, de la stânga la dreapta: 16 : 4 = 4, 4 · 2 = 8. La final, 60 − 8 = 52. <span class="r">C</span>. <span class="trap">Capcana A (22): tot de la stânga la dreapta, fără prioritate: 60 − 16 = 44, 44 : 4 = 11, 11 · 2 = 22. Capcana B (58): 16 : (4 · 2) = 2, apoi 60 − 2.</span></p>
+    </div>
+    <div class="blk">
+      <h3>2. Mărimi direct proporționale</h3>
+      <p><span class="k">3.</span> Un caiet: 20 : 5 = 4 lei. Trei caiete: 3 · 4 = 12 lei. <span class="r">C</span>. <span class="trap">Capcana A (60 de lei): 20 · 3, adică prețul a 5 caiete înmulțit cu 3. Capcana D (4 lei) e prețul unui singur caiet.</span></p>
+      <p><span class="k">4.</span> La 1 km: 6 : 100 = 0,⁠06 litri. La 250 km: 250 · 0,⁠06 = 15 litri. Sau: 250 km înseamnă 2,⁠5 · 100 km, deci 2,⁠5 · 6 = 15 litri. <span class="r">A</span>. <span class="trap">Capcana B (12 litri): 2 · 6, ca pentru 200 km.</span></p>
+    </div>
+    <div class="blk">
+      <h3>3. Numere cu perioadă</h3>
+      <p><span class="k">5.</span> 2,⁠4(3) = 2,⁠43333…; 2,⁠(43) = 2,⁠434343…; 2,⁠43 = 2,⁠43000; 2,⁠434 = 2,⁠43400. Până la a treia zecimală, 2,⁠(43) și 2,⁠434 sunt la egalitate (2,⁠434), dar la a patra zecimală 2,⁠(43) are 3, iar 2,⁠434 are 0. Cel mai mare: 2,⁠(43). <span class="r">B</span>. <span class="trap">Capcana D (2,⁠434): pare mai mare pentru că are trei zecimale scrise, dar perioada continuă după ele.</span></p>
+      <p><span class="k">6.</span> 0,⁠(3) = <span class="frac">3<i>9</i></span> = <span class="frac">1<i>3</i></span>. Verificare: 1 : 3 = 0,⁠333… <span class="r">D</span>. <span class="trap">Capcana A (<span class="frac">3<i>10</i></span> = 0,⁠3): are o singură zecimală, nu o perioadă.</span></p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="blk">
+      <h3>4. Media geometrică</h3>
+      <p><span class="k">7.</span> <span class="rad">√<i>2 · 18</i></span> = <span class="rad">√<i>36</i></span> = 6. <span class="r">A</span>. <span class="trap">Capcana B (10): media aritmetică, (2 + 18) : 2. Capcana C (36): produsul, fără radical.</span></p>
+      <p><span class="k">8.</span> <span class="rad">√<i>2</i></span> · <span class="rad">√<i>8</i></span> = <span class="rad">√<i>16</i></span> = 4, deci media geometrică e <span class="rad">√<i>4</i></span> = 2. <span class="r">C</span>. <span class="trap">Capcana A (4): produsul a · b, fără radical.</span><span class="trap">Capcana B (<span class="rad">√<i>10</i></span>): adunare sub radical, <span class="rad">√<i>2 + 8</i></span>.</span><span class="trap">Capcana D: media aritmetică, (<span class="rad">√<i>2</i></span> + 2<span class="rad">√<i>2</i></span>) : 2.</span></p>
+    </div>
+    <div class="blk">
+      <h3>5. Citirea unei diagrame</h3>
+      <p><span class="k">9.</span> Din diagramă: Matematică 40, Informatică 30, Șah 10, Robotică 20. Total: 40 + 30 + 10 + 20 = 100 de elevi. 20 din 100 înseamnă 20%. <span class="r">A (adevărat)</span>.</p>
+      <p><span class="k">10.</span> Informatică și Robotică la un loc: 30 + 20 = 50 de elevi. La Matematică sunt 40, adică cu 10 elevi mai puțini, nu mai mulți. <span class="r">B (fals)</span>. <span class="trap">Capcana A (adevărat): diferența e într-adevăr 10, dar în sens invers.</span></p>
+    </div>
+  </div>
+  </div>
+
+  <div class="foot"><span>© 2026 isoscel · Se poate tipări și folosi gratuit, acasă și la clasă.</span><span>4 / 4</span></div>
+</section>
+
+</body>
+</html>

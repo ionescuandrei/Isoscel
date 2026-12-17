@@ -1,5 +1,15 @@
-# Audit matematic: Capcane de geometrie · Fișa 3 (versiunea: fisa.html și previzualizările pagina-1…5.png, runda 1, 2026-12-17)
+# Audit matematic: Capcane de geometrie · Fișa 3 (versiunea: fisa.html și previzualizările pagina-1…5.png, runda 2, regenerate pe 2026-12-17 09:30)
 VERDICT: APROBAT
+
+Runda 2 reauditează toată fișa, nu doar modificările. Diferențele față de runda 1, din git diff pe fisa.html, sunt doar cele patru texte din stare.md (runda 2) și înălțimea caroiajului de la 2h (48 mm → 44 mm). Enunțurile, numerele, variantele, cheia și SVG-urile sunt identice, iar comenzile de mai jos le-am rulat din nou pe versiunea nouă, cu aceleași rezultate.
+
+## Modificările din runda 2
+- Item 3, capcana D: „31 + 7, baza adunată în loc de scăzută și fără împărțirea la 2”. Descrie acum exact cum se obține 38 (31 + 7 = 38, fără : 2), cu ambele greșeli ✔.
+- 2h, enunțul: „Măsoară lungimile cu rigla (la tipărirea la scara 100%, un pătrățel are 5 mm).” E corect: CSS-ul are pătrățele de 5 mm, iar condiția de tipărire e spusă. Rezolvarea „Desenezi cu rigla AB = 6 cm” nu mai depinde de scară ✔.
+- 2h, rezolvarea: „C este unul dintre cele două puncte în care se taie arcele.” E corect: cercurile (A, 5) și (B, 4), cu AB = 6, se taie în două puncte simetrice față de AB (|5 − 4| < 6 < 5 + 4), iar oricare dintre ele dă un triunghi congruent ✔.
+- Caseta 3: „baza + de două ori lungimea unei laturi congruente” ✔. Capcanele 3a și I3: „luat drept lungimea fiecărei laturi congruente” ✔. Ambele formulări sunt corecte și mai precise decât în runda 1.
+- Caroiajul de 44 mm (verificat în CSS: .work.draw{height:44mm}). Pentru triunghiul 6, 5, 4 cm, înălțimea din C pe AB e 2 · √(7,5 · 1,5 · 2,5 · 3,5) : 6 ≈ 3,31 cm. Piciorul ei e la (36 + 25 − 16) : 12 = 3,75 cm de A, deci în interiorul lui AB. Cu AB așezat la ~5 mm de marginea de jos, C ajunge la ~38 mm, sub 44 mm. Pe lățime, 60 mm din ~171 mm. Triunghiul încape, cu loc pentru arcele de lângă C ✔. Pe previzualizarea 2, caseta e întreagă și pagina nu e tăiată ✔.
+- Previzualizările 1–5 regenerate (09:30) le-am revăzut. Paginile 2, 3 și 5 au textele noi, fără tăieturi sau rânduri rupte după operatori. Paginile 1 și 4 sunt neschimbate ✔.
 
 Criteriile sunt aceleași ca la fișele 1 și 2: rezultate refăcute de la zero, exact o variantă corectă la fiecare item grilă, capcane care chiar provin din greșeala descrisă, reguli fără generalizări false, notația din model, fără dezvăluirea întrebărilor deschise din clipuri, iar despre examen doar fapte din `serii/en-clasa-8.md`.
 
@@ -19,14 +29,14 @@ Secțiunea 2
 - a) 11 > 9, DA; b) 5 < 8, NU; c) 3 < 5, NU; d) ordonat 4, 7, 9, 11 > 9, DA; e) ordonat 3, 5, 10, 8 < 10, NU; f) 12 > 10, DA ✔.
 - Capcana de la e): 10 + 3 > 5 e adevărat, dar e perechea greșită ✔.
 - g) 6 + 8 = 14 > 12, triunghiul există, deci Mihai nu are dreptate (NU) ✔. Capcana e descrisă corect ✔.
-- h) 4 + 5 = 9 > 6 ✔. Construcția LLL e corectă: AB = 6 cm (12 pătrățele de 5 mm), arc din A cu raza AC = 5 cm, arc din B cu raza BC = 4 cm ✔. Înălțimea din C pe AB: 2 · √(7,5 · 1,5 · 2,5 · 3,5) : 6 ≈ 3,31 cm, iar caseta are 48 mm, deci triunghiul încape ✔.
+- h) 4 + 5 = 9 > 6 ✔. Construcția LLL e corectă: AB = 6 cm desenat cu rigla, arc din A cu raza AC = 5 cm, arc din B cu raza BC = 4 cm ✔. Înălțimea din C pe AB: 2 · √(7,5 · 1,5 · 2,5 · 3,5) : 6 ≈ 3,31 cm, iar caseta are 44 mm, deci triunghiul încape (detaliile sunt mai sus) ✔.
 - Item 2: doar D (5 + 7 = 12 > 11). La A, B, C: 9 < 10, 7 < 9, 5 < 8 ✔. Capcana A (6 + 10 > 3, perechea greșită) ✔.
 
 Secțiunea 3
-- a) DE + DF = 25 − 5 = 20, DE = 10 cm ✔. Capcana: 15 = 25 − 5 − 5, dacă iei EF drept latură congruentă. Atunci 5, 5, 15 nu e triunghi (10 < 15) ✔.
+- a) DE + DF = 25 − 5 = 20, DE = 10 cm ✔. Capcana: 15 = 25 − 5 − 5, dacă iei 5 cm drept lungimea fiecărei laturi congruente. Atunci 5, 5, 15 nu e triunghi (10 < 15) ✔.
 - b) AC = AB = 7, P = 19 cm ✔. Capcana: 17 = 7 + 5 + 5, cu AC luat 5 ✔.
 - c) 4, 4, 9 nu există (8 < 9), 9, 9, 4 există (13 > 9), P = 22 cm ✔. Capcana: 17 = perimetrul variantei 1 ✔.
-- Item 3: RS = (31 − 7) : 2 = 12 cm, deci A ✔. Capcana B: 17 = 31 − 7 − 7, iar 7, 7, 17 nu există ✔. Capcana C: 24, fără „: 2” ✔. Capcana D: 38 = 31 + 7 ✔ (vezi observațiile). Variantele sunt distincte și doar A e corectă ✔.
+- Item 3: RS = (31 − 7) : 2 = 12 cm, deci A ✔. Capcana B: 17 = 31 − 7 − 7, iar 7, 7, 17 nu există ✔. Capcana C: 24, fără „: 2” ✔. Capcana D: 38 = 31 + 7, baza adunată în loc de scăzută și fără : 2 ✔. Variantele sunt distincte și doar A e corectă ✔.
 
 Secțiunea 4
 - a) A; b) F (6 cm pe 2 cm); c) A; d) F (figura 3 are unghiuri drepte și nu e paralelogram); e) A; f) F, cu definiția exclusivă a trapezului ✔.
@@ -53,7 +63,7 @@ Am verificat separat arcele, mărcile și etichetele:
 ## Condiții și cazuri particulare
 - Caseta 1 e corectă: vârful e punctul comun al laturilor congruente, unghiurile de la bază sunt congruente, suma e 180°. „Ia pe rând ambele cazuri” e o instrucțiune, nu afirmă că ambele cazuri dau triunghiuri, deci nu e o generalizare falsă. Fișa nu are niciun unghi ≥ 90° dat fără poziție, deci regula nu e niciodată aplicată unde un caz ar fi imposibil.
 - Caseta 2 e corectă și strictă („mai mare”: există; „mai mică”: nu există). Egalitatea nu e tratată, intenționat. Nu e o afirmație falsă, ci o regulă incompletă la limită, cum cere protejarea întrebării 002 ✔.
-- Caseta 3 e corectă: P = baza + 2 · latura congruentă, valabilă și la echilateral. Pentru baza dată: (P − b) : 2 ✔.
+- Caseta 3 e corectă: P = baza + de două ori lungimea unei laturi congruente, valabilă și la echilateral. Pentru baza dată: (P − b) : 2 ✔.
 - Caseta 4 e conformă manualelor de clasa a VII-a. Paralelogramul, dreptunghiul și pătratul au definițiile aprobate în auditul 003. Trapezul are definiția din manual (convex, o pereche de laturi paralele, celelalte neparalele), de unde „pătratul nu e trapez” (4f) ✔. Trapezul dreptunghic nu e definit și nici cerut (lista de la 4g are doar „trapez”). F3 e trapez dreptunghic, deci și trapez, iar răspunsul e complet ✔.
 - Domeniul: toate lungimile sunt pozitive, toate unghiurile pozitive, toate împărțirile exacte (62,5° apare doar în capcană) ✔.
 - Notația: „·”, „:”, minus U+2212, virgula zecimală (62,5°; 5,8 cm), ∢, ∥, ≠, cm, grade. Am căutat „×”, „*”, „^”, „/” în textul din `<body>`: niciun rezultat, în afară de numerotarea „1 / 5” din subsol. Pe fișă nu apare „6 × 5,8 cm”: în rezolvări scrie „6 cm pe 2 cm”, iar eticheta aria-label spune „laturile de 6 cm și 5,8 cm”. Notația „6 × 5,8” apare doar în stare.md, care nu se publică ✔.
@@ -74,16 +84,12 @@ Am verificat separat arcele, mărcile și etichetele:
 - 1d, „Un singur triunghi”: un pedant ar zice că sunt infinit de multe triunghiuri echilaterale. → Fișa vorbește despre măsurile unghiurilor, aceeași convenție ca în clipul 001.
 - 4d, „Un patrulater cu un unghi drept”: un pedant ar zice că figura 3 are două unghiuri drepte, nu unul. → „Un unghi drept” înseamnă cel puțin unul, ca în definiția dreptunghiului. Contraexemplu cu exact un unghi drept: patrulaterul convex cu unghiurile de 90°, 80°, 95°, 95° (suma 360°), care nu e dreptunghi.
 - 4f, „Pătratul este trapez”: F. Cine a învățat definiția incluzivă (din unele surse străine) va contesta. → În manualele românești trapezul are celelalte două laturi neparalele, iar definiția e chiar în casetă.
-- 2h, „C este punctul în care se taie arcele”: cercurile se taie în două puncte, câte unul de fiecare parte a lui AB. → Oricare dintre ele dă un triunghi congruent. Formularea „unul dintre punctele…” ar fi mai riguroasă.
 - 3c și caseta 3, „verifică fiecare variantă”: un elev ar putea crede că mereu iese exact o variantă (de exemplu, la 5 și 7 ies două: 5, 5, 7 și 7, 7, 5). → Caseta nu afirmă unicitatea. Exercițiul 3c are o singură variantă bună, iar asta e verificat.
-- „Latura congruentă” (la singular, în caseta 3 și în capcane): manualele spun „laturile congruente” și „baza”. La singular înseamnă „una dintre cele două laturi congruente”. Se înțelege din context, dar e un termen ușor colocvial.
 
 ## Răspunsul la întrebarea de final
 Fișa nu are o întrebare de final proprie. Cheia e 1 C · 2 D · 3 A · 4 B · 5 C, verificată mai sus. Răspunsurile clipurilor (001: un singur triunghi, 90°, 45°, 45°; 002: NU; 003: DA; 008: 14 cm) nu apar și nu sunt făcute evidente.
 
 ## Observații (nu blochează)
-1. Item 3, capcana D (38 cm): 31 + 7 = 38 înseamnă că elevul adună baza și apoi uită „: 2”, deci sunt două greșeli. Explicația „baza adunată, nu scăzută” e corectă ca proveniență, dar ar fi mai exactă cu „și fără împărțirea la 2”. Alternativa e un distractor dintr-o singură greșeală, (31 + 7) : 2 = 19.
-2. 2h, „Un pătrățel al caroiajului are 5 mm”: e adevărat doar la tipărirea la 100%. Dacă imprimanta folosește „potrivire în pagină”, scara se schimbă puțin. Construcția se face oricum cu rigla, deci nu e o problemă de matematică.
-3. 2h: „C este unul dintre punctele în care se taie arcele” ar fi mai riguros (vezi mai sus).
-4. Riscul de la 4d trebuie preluat corect în răspunsurile la comentarii. Un patrulater convex cu exact un unghi drept, de exemplu cu unghiurile 90°, 80°, 95°, 95°, nu e dreptunghi. Figura 3 rămâne un contraexemplu valid, pentru că „un” înseamnă „cel puțin unul”.
-5. „Latura congruentă” la singular (caseta 3, capcanele 3a și I3): „o latură congruentă” sau „latura laterală” ar fi mai aproape de manual. E o observație de stil.
+1. Caseta 3, „baza + de două ori lungimea…”: semnul „+” între cuvinte e o notație mixtă. „baza plus de două ori…” sau „P = b + 2 · l” ar fi mai uniform. E o observație de stil.
+2. Riscul de la 4d rămâne pentru comentarii, fără modificări pe fișă. Un patrulater convex cu exact un unghi drept, de exemplu cu unghiurile 90°, 80°, 95°, 95°, nu e dreptunghi. Figura 3 rămâne un contraexemplu valid, pentru că „un” înseamnă „cel puțin unul”.
+3. Observațiile 1, 2, 3 și 5 din runda 1 sunt rezolvate.

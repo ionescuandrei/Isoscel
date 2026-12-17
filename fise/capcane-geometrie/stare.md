@@ -5,8 +5,8 @@
 - Slug: `capcane-geometrie` (sursa: `fise/capcane-geometrie/fisa.html`; PDF: `fisa.pdf`; previzualizări: `previzualizare/pagina-1…5.png`)
 - Publicul: clasele 6–7, elevii de clasa a 8-a care recapitulează pentru EN, părinții lor
 - Pagini: 5 (4 de exerciții + 1 de rezolvări)
-- Runda: 1 (fișă nouă, încă neauditată)
-- Etapa următoare: Agentul 3 (auditor-matematic) → `02-audit.md`
+- Runda: 2 (aprobată de Agentul 3 în runda 1; runda 2 aplică observațiile opționale din 02-audit.md)
+- Etapa următoare: reverificare de către Agentul 3, apoi orchestratorul înlocuiește PDF-ul publicat
 
 ## Secțiunile
 1. **Triunghiul isoscel: unghiurile** (clipul 001, Capcane de geometrie ep. 1). Pagina 1: a) ∢A = 50°, figură de completat; b) ∢B = 55°, figură de completat; c) un unghi de 30°, două figuri de completat (în vârf / la bază); d) un unghi de 60°, câte triunghiuri; itemul grilă 1.
@@ -64,3 +64,12 @@ Randare: `node recorder/fisa.mjs fise/capcane-geometrie/fisa.html` → „Font L
 
 ## Despre examen
 Doar nota de pe pagina 3: itemii grilă sunt scriși în formatul modelului oficial CNCE pentru EN 2027, cu numere noi; itemul 3 e de tipul itemului II.3 (tipul din `serii/en-clasa-8.md`). Fără date, fără „vine sigur”, fără cifre.
+
+## Runda 2 (observațiile opționale din 02-audit.md)
+Rezultatele, cheia (1 C · 2 D · 3 A · 4 B · 5 C), numerele și figurile nu s-au schimbat.
+1. Itemul 3, capcana D: „Capcana D (38 cm): 31 + 7, baza adunată în loc de scăzută și fără împărțirea la 2.” Verificat: `node -e "console.log(31+7,(31-7)/2)"` → 38 12.
+2. Exercițiul 2h: „Un pătrățel al caroiajului are 5 mm” a devenit „Măsoară lungimile cu rigla (la tipărirea la scara 100%, un pătrățel are 5 mm).” În rezolvare, „Desenezi AB = 6 cm (12 pătrățele)” a devenit „Desenezi cu rigla AB = 6 cm”, ca să nu depindă de scara tipăririi.
+3. Rezolvarea 2h: „C este unul dintre cele două puncte în care se taie arcele.”
+4. „Latura congruentă” la singular: caseta 3 spune acum „baza + de două ori lungimea unei laturi congruente”; capcanele 3a și I3 spun „luat drept lungimea fiecărei laturi congruente”.
+5. Observația despre 4d: nicio modificare pe fișă, cum s-a cerut.
+Pentru textul mai lung de la 2h, caroiajul de construcție a scăzut de la 48 mm la 44 mm (triunghiul 6, 5, 4 cm are înălțimea de circa 3,3 cm, deci încape). Randare: „pagini: 5 · nimic tăiat”, fără „RADICAL PE RÂNDUL 2+”. Previzualizările 2, 3 și 5 au fost verificate după modificare.

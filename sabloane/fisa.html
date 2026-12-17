@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>TITLUL FIȘEI · Fișa N · isoscel</title>
+<!--
+  ȘABLONUL FIȘELOR PDF isoscel (A4). Agentul 11 (autor-fise) îl copiază în fise/<slug>/fisa.html.
+  Randare: node recorder/fisa.mjs fise/<slug>/fisa.html  → fisa.pdf + previzualizare/pagina-N.png
+  Căile ../../site/ sunt relative la fise/<slug>/: nu le schimba.
+
+  Componente (exemple în corp, mai jos):
+    .page            o pagină A4; conținutul nu are voie să depășească pagina (fisa.mjs semnalează „CONȚINUT TĂIAT”)
+    header           logo, titlu, subtitlu; .nume doar pe pagina 1
+    .instr           instrucțiunea pentru itemii grilă („Încercuiește litera…”)
+    h2 + .rule       secțiune cu regula ei (caseta galbenă)
+    .item            item grilă: .q (5p + enunț), .opts (4 variante; .opts.two pentru adevărat/fals), .work (spațiu de lucru)
+    ol.ex > li       exercițiu cu rezolvare scurtă: .q, .work (.short / .tall), .ans („Rezultat: ___”), .tf (A/F)
+    .expr            expresie matematică (nu se rupe pe rânduri)
+    sup              exponent: 2<sup>4</sup>
+    .rad             radical: <span class="rad">√<i>2 + 8</i></span> (bara acoperă tot ce e în <i>)
+    .frac            fracție: <span class="frac">3<i>10</i></span>; numărător compus: <span class="frac"><span>3<span class="rad">√<i>2</i></span></span><i>2</i></span>
+    svg.chart        diagrame și figuri desenate în SVG, cu valori exacte pe axă
+    .sol             pagina de rezolvări: două coloane fixe (.col), blocuri .blk, .k (numărul), .r (rezultatul marcat), .trap (capcana, pe rând propriu)
+    .key             cheia răspunsurilor pentru itemii grilă
+
+  Capcane de randare cunoscute (din fișele 1 și 2):
+    - Un .rad sau .frac pe al doilea rând al unui paragraf se desenează greșit (bara apare cu un rând mai sus). Ține-le pe primul rând:
+      explicațiile cu radicali se scriu scurt, fiecare .trap pe rândul lui. fisa.mjs avertizează („RADICAL PE RÂNDUL N”).
+    - Nu folosi CSS columns pentru rezolvări: doar cele două .col din .sol.
+    - În rezolvări, spațiile din jurul operatorilor sunt neseparabile (&nbsp;), ca rândul să nu se rupă după „−” sau „·”.
+-->
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+
+@page{size:A4;margin:0}
+:root{--ink:#15171c;--soft:#555b66;--red:#d7301f;--blue:#1a5cff;--yel:#ffd92e;--grey:#7b818c;--grid:#dde6f2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:11pt/1.5 Lexend,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 16mm 12mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+header{display:flex;align-items:center;gap:4mm;border-bottom:2.5px solid var(--ink);padding-bottom:3mm;margin-bottom:4mm}
+header img{width:14mm;height:14mm;border-radius:50%}
+header .t{flex:1}
+header .t b{display:block;font-size:17pt;font-weight:800;line-height:1.15}
+header .t span{font-size:9.5pt;color:var(--soft)}
+header .nume{font-size:9.5pt;color:var(--soft);text-align:right;line-height:2}
+header .nume i{display:inline-block;width:45mm;border-bottom:1px solid var(--grey)}
+
+.instr{font-size:10.5pt;margin:0 0 4mm;display:flex;justify-content:space-between;gap:4mm}
+.instr b{font-weight:800}
+.instr span{color:var(--soft)}
+h2{font-size:13pt;font-weight:800;margin:0 0 2mm;display:flex;align-items:center;gap:3mm}
+h2 .n{display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--yel);font-size:10.5pt;flex:none}
+h2 small{font-weight:600;font-size:9pt;color:var(--grey)}
+.from{font-size:9pt;color:var(--grey);margin:0 0 2.5mm}
+.rule{border-left:5px solid var(--yel);background:#fffbe3;padding:2mm 4mm;margin:0 0 3mm;font-size:9.8pt;border-radius:0 3mm 3mm 0}
+.rule b{font-weight:800}
+.sec{margin-bottom:5mm}
+
+/* Item grilă */
+.item{border:1.5px solid var(--ink);border-radius:3mm;padding:2.2mm 3.5mm 2.6mm;margin-bottom:2.6mm;break-inside:avoid}
+.item .q{display:flex;gap:2.5mm;align-items:baseline;font-size:10.8pt}
+.item .p{font-weight:800;color:var(--red);flex:none;width:13mm;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:2mm 0 0 15.5mm}
+.opts.two{grid-template-columns:repeat(2,minmax(0,40mm))}
+.opts>span{border:1.5px solid #b9bfca;border-radius:2mm;padding:1mm 2.5mm;font-size:10.5pt;white-space:nowrap}
+.opts b{font-weight:800;margin-right:1.5mm}
+.item .work{margin:2mm 0 0 15.5mm;height:11mm}
+
+/* Exercițiu cu rezolvare scurtă */
+ol.ex{list-style:none;margin:0 0 4mm;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 6mm}
+ol.ex.one{grid-template-columns:1fr}
+.ex li{border:1.5px solid var(--ink);border-radius:3mm;padding:2.5mm 3.5mm 3mm;break-inside:avoid}
+.ex .q{display:flex;gap:2.5mm;align-items:baseline}
+.ex .q .k{font-weight:800;color:var(--red);flex:none}
+.ex .expr{font-size:12.5pt}
+.ex .txt{font-size:10.5pt}
+.ans{display:flex;justify-content:flex-end;gap:2mm;font-size:10pt;color:var(--soft);margin-top:1.5mm}
+.ans i{display:inline-block;width:28mm;border-bottom:1px solid var(--grey)}
+.tf{display:flex;gap:4mm;margin-top:2mm;font-size:10pt}
+.tf span{border:1.5px solid var(--grey);border-radius:2mm;padding:0 3mm;color:var(--soft)}
+
+/* Spațiu de lucru: hârtie de matematică */
+.work{margin-top:2.5mm;height:20mm;border-radius:2mm;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px;border:1px solid var(--grid)}
+.work.short{height:12mm}
+.work.tall{height:28mm}
+
+/* Notație */
+.expr{font-weight:600;white-space:nowrap}
+sup{font-size:.68em;line-height:0}
+.rad{white-space:nowrap;display:inline-block;line-height:1.2}
+.rad i{font-style:normal;text-decoration:overline;text-decoration-thickness:1.2px;text-decoration-skip-ink:none;padding:0 .4mm;margin-left:-.5mm}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 .5mm}
+.frac>i{font-style:normal;border-top:1.2px solid currentColor;padding:0 .8mm}
+
+.chart{margin:1mm 0 0 15.5mm}
+.foot{margin-top:auto;padding-top:3mm;border-top:1px solid #c9ced8;display:flex;justify-content:space-between;font-size:8pt;color:var(--grey)}
+.src{font-size:8.6pt;color:var(--grey);margin:2mm 0 0}
+
+/* Rezolvări */
+.sol{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:start;font-size:9.4pt;line-height:1.45}
+.sol h3{font-size:10.5pt;font-weight:800;margin:0 0 1.5mm}
+.sol .blk{margin-bottom:3.5mm}
+.sol p{margin:0 0 1.5mm}
+.sol .k{font-weight:800;color:var(--red)}
+.sol .r{font-weight:800;background:linear-gradient(transparent 55%,var(--yel) 55% 92%,transparent 92%)}
+.sol .trap{color:var(--grey);display:block;margin-top:.5mm}
+.key{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm;margin:0 0 5mm}
+.key span{border:1.5px solid var(--ink);border-radius:2mm;text-align:center;font-size:10pt;padding:1mm 0}
+.key b{display:block;font-weight:800;font-size:12pt}
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1 -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>TITLUL FIȘEI</b><span>Fișa N · clasa … · fără calculator · rezolvările sunt la final</span></div>
+    <div class="nume">Nume: <i></i><br>Data: <i></i></div>
+  </header>
+
+  <!-- Secțiune cu exerciții cu rezolvare scurtă -->
+  <div class="sec">
+    <h2><span class="n">1</span>Titlul secțiunii</h2>
+    <p class="from">Din clipul „…” (seria, episodul N)</p>
+    <p class="rule">Regula, formulată ca în manual, <b>fără generalizări</b> pe care nu le acoperă.</p>
+    <ol class="ex">
+      <li><div class="q"><span class="k">a)</span><span class="expr">15 − 6 + 4</span></div><div class="work"></div><div class="ans">Rezultat: <i></i></div></li>
+      <li><div class="q"><span class="k">b)</span><span class="txt">Adevărat sau fals? <b class="expr">100 − 40 + 10 = 50</b></span></div><div class="tf"><span>A</span><span>F</span></div><div class="work short"></div></li>
+    </ol>
+  </div>
+
+  <!-- Secțiune cu itemi grilă (tip EN) -->
+  <p class="instr"><b>Încercuiește litera corespunzătoare răspunsului corect.</b><span>Fiecare item are exact o variantă corectă.</span></p>
+  <div class="sec">
+    <h2><span class="n">2</span>Titlul secțiunii <small>· ca itemul I.N</small></h2>
+    <p class="rule">Regula.</p>
+    <div class="item">
+      <div class="q"><span class="p">5p 1.</span><span>Media geometrică a numerelor <span class="expr">a = <span class="rad">√<i>2</i></span></span> și <span class="expr">b = <span class="rad">√<i>8</i></span></span> este egală cu:</span></div>
+      <div class="opts"><span><b>A.</b>4</span><span><b>B.</b><span class="rad">√<i>10</i></span></span><span><b>C.</b>2</span><span><b>D.</b><span class="frac">3<i>2</i></span></span></div>
+      <div class="work"></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>isoscel · TITLUL FIȘEI · Fișa N</span><span>1 / N</span></div>
+</section>
+
+<!-- ULTIMA PAGINĂ: rezolvări -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Rezolvări</b><span>Compară după ce ai lucrat. Cu gri: de unde vine rezultatul greșit al capcanei.</span></div>
+  </header>
+  <div class="key"><span>1<b>C</b></span></div>
+  <div class="sol">
+    <div class="col">
+      <div class="blk">
+        <h3>1. Titlul secțiunii</h3>
+        <p><span class="k">a)</span> 15&nbsp;−&nbsp;6&nbsp;=&nbsp;9, apoi 9&nbsp;+&nbsp;4&nbsp;=&nbsp;<span class="r">13</span>.<span class="trap">Capcana: întâi 6&nbsp;+&nbsp;4&nbsp;=&nbsp;10, apoi 15&nbsp;−&nbsp;10&nbsp;=&nbsp;5.</span></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="blk">
+        <h3>2. Titlul secțiunii</h3>
+        <p><span class="k">1.</span> <span class="rad">√<i>2</i></span>&nbsp;·&nbsp;<span class="rad">√<i>8</i></span>&nbsp;=&nbsp;<span class="rad">√<i>16</i></span>&nbsp;=&nbsp;4, deci <span class="rad">√<i>4</i></span>&nbsp;=&nbsp;2. <span class="r">C</span>.<span class="trap">Capcana A (4): produsul, fără radical.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 2026 isoscel · Se poate tipări și folosi gratuit, acasă și la clasă.</span><span>N / N</span></div>
+</section>
+
+</body>
+</html>

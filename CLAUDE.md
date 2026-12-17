@@ -16,6 +16,8 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 - „Analiză 001-... cu <metrici>”: metricile ajung în jurnal, iar Agentul 6 trage concluzii.
 - Subiect vag: Agentul 1 propune 2–3 opțiuni concrete și se cere confirmarea înainte de producție.
 
+Fișele PDF au comanda **`/fise`** (`.claude/skills/fise/`): „fă fișa pentru <subiect>”, „continuă fișa <slug>”, „corectează fișa <slug>”. Fluxul: Agentul 11 → Agentul 3 (max 3 runde, până la APROBAT) → publicare pe isoscel.com și commit. Pe GitHub se trimite doar la cerere.
+
 ## Agenții (subagenți în `.claude/agents/`)
 | # | Agent | Rol | Predă |
 |---|---|---|---|
@@ -29,6 +31,7 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 | 7 | `inregistrare` | Randare MP4 automată + QA vizual pe planșă | `export/video-cu-voce.mp4`, `05-qa-video.md` |
 | 9 | `publicare-youtube` | Încărcare pe YouTube Shorts, programată; doar la cererea utilizatorului | `export/youtube.json`, rândul din jurnal |
 | 10 | `publicare-meta` | Reels pe Instagram și pe pagina de Facebook, programate; doar la cererea utilizatorului | `export/meta.json`, rândurile din jurnal |
+| 11 | `autor-fise` | Fișele PDF gratuite (exerciții, rezolvări, capcane), din `sabloane/fisa.html`; auditate tot de Agentul 3 | `fise/<slug>/fisa.html`, `fisa.pdf` |
 
 Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 
@@ -51,6 +54,7 @@ Rolurile nu se amestecă: fiecare agent scrie doar fișierele lui.
 ```
 clipuri/NNN-slug/        un dosar pe clip: 00-brief … 05-qa-video, animatie.html, stare.md, export/
 sabloane/animatie.html   motorul animației (player, helperi de geometrie, window.clip); Agentul 4 îl copiază
+sabloane/fisa.html       șablonul fișelor PDF (componente + capcane de randare cunoscute); Agentul 11 îl copiază
 recorder/record.mjs      randare MP4 cadru cu cadru + planșă QA (node recorder/record.mjs <animatie.html>)
 recorder/voce.mjs         voce ElevenLabs (--voci, --text, --scena N, --simulare), apoi record.mjs <animatie.html> --voce
 recorder/subtitrari.mjs   subtitrările din 03-subtitrari.txt, sincronizate pe voce și arse în video (+ export/subtitrari.srt)

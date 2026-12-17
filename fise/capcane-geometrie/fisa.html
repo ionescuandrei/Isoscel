@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Capcane de geometrie · Fișa 3 · isoscel</title>
+<!--
+  ȘABLONUL FIȘELOR PDF isoscel (A4). Agentul 11 (autor-fise) îl copiază în fise/<slug>/fisa.html.
+  Randare: node recorder/fisa.mjs fise/<slug>/fisa.html  → fisa.pdf + previzualizare/pagina-N.png
+  Căile ../../site/ sunt relative la fise/<slug>/: nu le schimba.
+
+  Componente (exemple în corp, mai jos):
+    .page            o pagină A4; conținutul nu are voie să depășească pagina (fisa.mjs semnalează „CONȚINUT TĂIAT”)
+    header           logo, titlu, subtitlu; .nume doar pe pagina 1
+    .instr           instrucțiunea pentru itemii grilă („Încercuiește litera…”)
+    h2 + .rule       secțiune cu regula ei (caseta galbenă)
+    .item            item grilă: .q (5p + enunț), .opts (4 variante; .opts.two pentru adevărat/fals), .work (spațiu de lucru)
+    ol.ex > li       exercițiu cu rezolvare scurtă: .q, .work (.short / .tall), .ans („Rezultat: ___”), .tf (A/F)
+    .expr            expresie matematică (nu se rupe pe rânduri)
+    sup              exponent: 2<sup>4</sup>
+    .rad             radical: <span class="rad">√<i>2 + 8</i></span> (bara acoperă tot ce e în <i>)
+    .frac            fracție: <span class="frac">3<i>10</i></span>; numărător compus: <span class="frac"><span>3<span class="rad">√<i>2</i></span></span><i>2</i></span>
+    svg.chart        diagrame și figuri desenate în SVG, cu valori exacte pe axă
+    .sol             pagina de rezolvări: două coloane fixe (.col), blocuri .blk, .k (numărul), .r (rezultatul marcat), .trap (capcana, pe rând propriu)
+    .key             cheia răspunsurilor pentru itemii grilă
+
+  Capcane de randare cunoscute (din fișele 1 și 2):
+    - Un .rad sau .frac pe al doilea rând al unui paragraf se desenează greșit (bara apare cu un rând mai sus). Ține-le pe primul rând:
+      explicațiile cu radicali se scriu scurt, fiecare .trap pe rândul lui. fisa.mjs avertizează („RADICAL PE RÂNDUL N”).
+    - Nu folosi CSS columns pentru rezolvări: doar cele două .col din .sol.
+    - În rezolvări, spațiile din jurul operatorilor sunt neseparabile (&nbsp;), ca rândul să nu se rupă după „−” sau „·”.
+-->
+<style>
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:400;src:url(../../site/fonts/lexend-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:600;src:url(../../site/fonts/lexend-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-ext-800-normal.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Lexend;font-weight:800;src:url(../../site/fonts/lexend-latin-800-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212,U+221A}
+
+@page{size:A4;margin:0}
+:root{--ink:#15171c;--soft:#555b66;--red:#d7301f;--blue:#1a5cff;--yel:#ffd92e;--grey:#7b818c;--grid:#dde6f2}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:11pt/1.5 Lexend,system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;padding:14mm 16mm 12mm;position:relative;page-break-after:always;overflow:hidden;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+header{display:flex;align-items:center;gap:4mm;border-bottom:2.5px solid var(--ink);padding-bottom:3mm;margin-bottom:4mm}
+header img{width:14mm;height:14mm;border-radius:50%}
+header .t{flex:1}
+header .t b{display:block;font-size:17pt;font-weight:800;line-height:1.15}
+header .t span{font-size:9.5pt;color:var(--soft)}
+header .nume{font-size:9.5pt;color:var(--soft);text-align:right;line-height:2}
+header .nume i{display:inline-block;width:45mm;border-bottom:1px solid var(--grey)}
+
+.instr{font-size:10.5pt;margin:0 0 4mm;display:flex;justify-content:space-between;gap:4mm}
+.instr b{font-weight:800}
+.instr span{color:var(--soft)}
+h2{font-size:13pt;font-weight:800;margin:0 0 2mm;display:flex;align-items:center;gap:3mm}
+h2 .n{display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--yel);font-size:10.5pt;flex:none}
+h2 small{font-weight:600;font-size:9pt;color:var(--grey)}
+.from{font-size:9pt;color:var(--grey);margin:0 0 2.5mm}
+.rule{border-left:5px solid var(--yel);background:#fffbe3;padding:2mm 4mm;margin:0 0 3mm;font-size:9.8pt;border-radius:0 3mm 3mm 0}
+.rule b{font-weight:800}
+.sec{margin-bottom:5mm}
+
+/* Item grilă */
+.item{border:1.5px solid var(--ink);border-radius:3mm;padding:2.2mm 3.5mm 2.6mm;margin-bottom:2.6mm;break-inside:avoid}
+.item .q{display:flex;gap:2.5mm;align-items:baseline;font-size:10.8pt}
+.item .p{font-weight:800;color:var(--red);flex:none;width:13mm;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;margin:2mm 0 0 15.5mm}
+.opts.two{grid-template-columns:repeat(2,minmax(0,40mm))}
+.opts>span{border:1.5px solid #b9bfca;border-radius:2mm;padding:1mm 2.5mm;font-size:10.5pt;white-space:nowrap}
+.opts b{font-weight:800;margin-right:1.5mm}
+.item .work{margin:2mm 0 0 15.5mm;height:11mm}
+
+/* Exercițiu cu rezolvare scurtă */
+ol.ex{list-style:none;margin:0 0 4mm;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3.5mm 6mm}
+ol.ex.one{grid-template-columns:1fr}
+.ex li{border:1.5px solid var(--ink);border-radius:3mm;padding:2.5mm 3.5mm 3mm;break-inside:avoid}
+.ex .q{display:flex;gap:2.5mm;align-items:baseline}
+.ex .q .k{font-weight:800;color:var(--red);flex:none}
+.ex .expr{font-size:12.5pt}
+.ex .txt{font-size:10.5pt}
+.ans{display:flex;justify-content:flex-end;gap:2mm;font-size:10pt;color:var(--soft);margin-top:1.5mm}
+.ans i{display:inline-block;width:28mm;border-bottom:1px solid var(--grey)}
+.tf{display:flex;gap:4mm;margin-top:2mm;font-size:10pt}
+.tf span{border:1.5px solid var(--grey);border-radius:2mm;padding:0 3mm;color:var(--soft)}
+
+/* Spațiu de lucru: hârtie de matematică */
+.work{margin-top:2.5mm;height:20mm;border-radius:2mm;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:5mm 5mm;background-position:-1px -1px;border:1px solid var(--grid)}
+.work.short{height:12mm}
+.work.tall{height:28mm}
+
+/* Notație */
+.expr{font-weight:600;white-space:nowrap}
+sup{font-size:.68em;line-height:0}
+.rad{white-space:nowrap;display:inline-block;line-height:1.2}
+.rad i{font-style:normal;text-decoration:overline;text-decoration-thickness:1.2px;text-decoration-skip-ink:none;padding:0 .4mm;margin-left:-.5mm}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 .5mm}
+.frac>i{font-style:normal;border-top:1.2px solid currentColor;padding:0 .8mm}
+
+.chart{margin:1mm 0 0 15.5mm}
+.foot{margin-top:auto;padding-top:3mm;border-top:1px solid #c9ced8;display:flex;justify-content:space-between;font-size:8pt;color:var(--grey)}
+.src{font-size:8.6pt;color:var(--grey);margin:2mm 0 0}
+
+/* Rezolvări */
+.sol{display:grid;grid-template-columns:1fr 1fr;column-gap:8mm;align-items:start;font-size:9.4pt;line-height:1.45}
+.sol h3{font-size:10.5pt;font-weight:800;margin:0 0 1.5mm}
+.sol .blk{margin-bottom:3.5mm}
+.sol p{margin:0 0 1.5mm}
+.sol .k{font-weight:800;color:var(--red)}
+.sol .r{font-weight:800;background:linear-gradient(transparent 55%,var(--yel) 55% 92%,transparent 92%)}
+.sol .trap{color:var(--grey);display:block;margin-top:.5mm}
+.key{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm;margin:0 0 5mm}
+.key span{border:1.5px solid var(--ink);border-radius:2mm;text-align:center;font-size:10pt;padding:1mm 0}
+.key b{display:block;font-weight:800;font-size:12pt}
+
+/* Fișa 3: figuri și grile proprii */
+.fig{display:block;margin:2mm auto 0}
+ol.ex.one{grid-template-columns:minmax(0,1fr)}
+ol.ex.three{grid-template-columns:repeat(3,1fr)}
+.opts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ans i.s{width:16mm}
+.ans i.l{width:60mm}
+.work.draw{height:48mm}
+.work.draw2{height:28mm}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:1mm}
+.names i{display:block;height:9mm;border-bottom:1px solid var(--grey)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:1.2mm 8mm;margin-top:1.5mm}
+.rows.three{grid-template-columns:repeat(3,1fr);gap:1.5mm 5mm}
+.row{display:flex;align-items:center;gap:2mm;font-size:10.3pt}
+.row .k{font-weight:800;color:var(--red);flex:none}
+.row .expr{font-size:10.5pt}
+.row .tf{margin:0 0 0 auto;gap:2mm;flex:none}
+.row .tf span{padding:0 2mm}
+.side{display:flex;gap:4mm;align-items:center;justify-content:space-between}
+.side .fig{margin:1mm 0 0;flex:none}
+.side .stack{flex:1;display:flex;flex-direction:column;gap:2mm}
+.ans.col{justify-content:flex-start}
+.instr b{white-space:nowrap}
+.key.k5{grid-template-columns:repeat(5,1fr);width:50%}
+</style>
+</head>
+<body>
+
+<!-- PAGINA 1: triunghiul isoscel, unghiurile -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de geometrie</b><span>Fișa 3 · clasele 6–8 · figuri de completat · rezolvări la final</span></div>
+    <div class="nume">Nume: <i></i><br>Data: <i></i></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">1</span>Triunghiul isoscel: unghiurile</h2>
+    <p class="from">Din clipul „Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt?” (Capcane de geometrie, episodul 1).</p>
+    <p class="rule">În triunghiul isoscel, cele <b>două laturi congruente</b> se întâlnesc în <b>vârf</b>; a treia latură este <b>baza</b>. <b>Unghiurile de la bază sunt congruente</b>, iar suma unghiurilor unui triunghi este <b>180°</b>. Dacă nu se spune unde este unghiul dat, ia pe rând <b>ambele cazuri</b>: în vârf și la bază.</p>
+    <ol class="ex">
+      <li><div class="side"><div><div class="q"><span class="k">a)</span><span class="txt">În triunghiul ABC, AB = AC și <b class="expr">∢A = 50°</b>. Completează pe figură ∢B și ∢C.</span></div><div class="ans col">∢B = <i class="s"></i></div><div class="ans col">∢C = <i class="s"></i></div></div><svg class="fig" width="36mm" height="33.5mm" viewBox="0 0 260 242.28308824331248" role="img" aria-label="Triunghi isoscel ABC cu AB = AC și unghiul A de 50 de grade"><g font-family="Lexend, sans-serif" font-size="21"><polygon points="130,30 45,212.3 215,212.3" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="80.2" y1="117.8" x2="94.8" y2="124.5" stroke="#1a5cff" stroke-width="2.5"/><line x1="165.2" y1="124.5" x2="179.8" y2="117.8" stroke="#1a5cff" stroke-width="2.5"/><path d="M115.6,60.8 A34,34 0 0 0 144.4,60.8" fill="none" stroke="#1a5cff" stroke-width="2"/><text x="130" y="82" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">50°</text><path d="M57.7,185.1 A30,30 0 0 1 75,212.3" fill="none" stroke="#d7301f" stroke-width="2"/><text x="85.5" y="186.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><path d="M202.3,185.1 A30,30 0 0 0 185,212.3" fill="none" stroke="#d7301f" stroke-width="2"/><text x="174.5" y="186.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><text x="130" y="14" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="31" y="222.3" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="229" y="222.3" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text></g></svg></div></li>
+      <li><div class="side"><div><div class="q"><span class="k">b)</span><span class="txt">În triunghiul ABC, AB = AC și <b class="expr">∢B = 55°</b>. Completează pe figură ∢C și ∢A.</span></div><div class="ans col">∢C = <i class="s"></i></div><div class="ans col">∢A = <i class="s"></i></div></div><svg class="fig" width="38mm" height="28.6mm" viewBox="0 0 260 195.6740606405009" role="img" aria-label="Triunghi isoscel ABC cu AB = AC și unghiul B de 55 de grade"><g font-family="Lexend, sans-serif" font-size="21"><polygon points="130,30 35,165.7 225,165.7" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="75.9" y1="93.2" x2="89.1" y2="102.4" stroke="#1a5cff" stroke-width="2.5"/><line x1="170.9" y1="102.4" x2="184.1" y2="93.2" stroke="#1a5cff" stroke-width="2.5"/><path d="M53.4,139.5 A32,32 0 0 1 67,165.7" fill="none" stroke="#1a5cff" stroke-width="2"/><text x="82.9" y="140.7" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">55°</text><path d="M207.8,141.1 A30,30 0 0 0 195,165.7" fill="none" stroke="#d7301f" stroke-width="2"/><text x="182.4" y="143.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><path d="M113.9,52.9 A28,28 0 0 0 146.1,52.9" fill="none" stroke="#d7301f" stroke-width="2"/><text x="130" y="76" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><text x="130" y="14" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="21" y="175.7" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="239" y="175.7" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text></g></svg></div></li>
+    </ol>
+    <ol class="ex one">
+      <li><div class="q"><span class="k">c)</span><span class="txt">Un triunghi isoscel are un unghi de <b class="expr">30°</b>. Enunțul nu spune unde este acest unghi. Completează unghiurile pe ambele figuri, apoi scrie cele trei unghiuri ale fiecărui triunghi.</span></div><div class="side"><svg class="fig" width="76mm" height="35.4mm" viewBox="0 0 560 260.6025403784439" role="img" aria-label="Două triunghiuri isoscele: cu 30 de grade în vârf și cu 30 de grade la bază"><g font-family="Lexend, sans-serif" font-size="19"><text x="130" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">Cazul 1: 30° în vârf</text><text x="405" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">Cazul 2: 30° la bază</text><polygon points="130,52 80,238.6 180,238.6" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="86.3" y1="184.3" x2="101.7" y2="188.4" stroke="#1a5cff" stroke-width="2.5"/><line x1="158.3" y1="188.4" x2="173.7" y2="184.3" stroke="#1a5cff" stroke-width="2.5"/><path d="M114,111.9 A62,62 0 0 0 146,111.9" fill="none" stroke="#1a5cff" stroke-width="2"/><text x="130" y="144" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">30°</text><path d="M85.7,217.4 A22,22 0 0 1 102,238.6" fill="none" stroke="#d7301f" stroke-width="2"/><text x="110.1" y="215.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><path d="M174.3,217.4 A22,22 0 0 0 158,238.6" fill="none" stroke="#d7301f" stroke-width="2"/><text x="149.9" y="215.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><text x="130" y="38" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="66" y="248.6" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="194" y="248.6" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text><polygon points="405,166.4 280,238.6 530,238.6" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="338.5" y1="195.6" x2="346.5" y2="209.4" stroke="#1a5cff" stroke-width="2.5"/><line x1="463.5" y1="209.4" x2="471.5" y2="195.6" stroke="#1a5cff" stroke-width="2.5"/><path d="M306,223.6 A30,30 0 0 1 310,238.6" fill="none" stroke="#1a5cff" stroke-width="2"/><text x="336" y="223.6" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">30°</text><path d="M504,223.6 A30,30 0 0 0 500,238.6" fill="none" stroke="#d7301f" stroke-width="2"/><text x="481.7" y="225.7" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><path d="M387.7,176.4 A20,20 0 0 0 422.3,176.4" fill="none" stroke="#d7301f" stroke-width="2"/><text x="405" y="200.4" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="800">?</text><text x="405" y="152.4" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="266" y="248.6" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="544" y="248.6" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text></g></svg><div class="stack"><div class="ans col">Cazul 1:</div><div class="ans col"><i class="l"></i></div><div class="ans col">Cazul 2:</div><div class="ans col"><i class="l"></i></div></div></div></li>
+      <li><div class="q"><span class="k">d)</span><span class="txt">Un triunghi isoscel are un unghi de <b class="expr">60°</b>. Ia ambele cazuri. Câte triunghiuri diferite obții? Cum se numește?</span></div><div class="side"><div class="work short" style="flex:1;height:9mm"></div><div class="ans">Răspuns: <i></i></div></div></li>
+    </ol>
+  </div>
+
+  <p class="instr"><b>Încercuiește litera corespunzătoare răspunsului corect.</b><span>Exact o variantă este corectă.</span></p>
+    <div class="item">
+      <div class="q"><span class="p">5p 1.</span><span>Triunghiul ABC este isoscel, cu AB = AC și <span class="expr">∢B = 50°</span>. Măsura unghiului A este egală cu:</span></div>
+      <div class="opts"><span><b>A.</b>50°</span><span><b>B.</b>65°</span><span><b>C.</b>80°</span><span><b>D.</b>130°</span></div>
+      <div class="work"></div>
+    </div>
+
+  <div class="foot"><span>isoscel · Capcane de geometrie · Fișa 3</span><span>1 / 5</span></div>
+</section>
+
+<!-- PAGINA 2: există triunghiul? -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de geometrie</b><span>Fișa 3 · clasele 6–8</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">2</span>Există triunghiul?</h2>
+    <p class="from">Din clipul „Desenează triunghiul cu laturile 3, 4 și 8 cm. Se poate?” (Capcane de geometrie, episodul 2)</p>
+    <p class="rule">Adună cele <b>două lungimi mai mici</b> și compară suma cu <b>cea mai mare</b>. Dacă suma este <b>mai mare</b>, triunghiul există. Dacă suma este <b>mai mică</b>, triunghiul nu există: laturile scurte nu se pot întâlni. Ordonează întâi lungimile, ca să nu compari perechea greșită.</p>
+    <ol class="ex one">
+      <li><div class="q"><span class="txt">Există un triunghi cu laturile de:</span></div><div class="rows">
+        <div class="row"><span class="k">a)</span><span class="expr">5 cm, 6 cm, 9 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+        <div class="row"><span class="k">b)</span><span class="expr">2 cm, 3 cm, 8 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+        <div class="row"><span class="k">c)</span><span class="expr">1 cm, 2 cm, 5 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+        <div class="row"><span class="k">d)</span><span class="expr">7 cm, 9 cm, 4 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+        <div class="row"><span class="k">e)</span><span class="expr">10 cm, 3 cm, 5 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+        <div class="row"><span class="k">f)</span><span class="expr">6 cm, 6 cm, 10 cm</span><span class="tf"><span>DA</span><span>NU</span></span></div>
+      </div></li>
+      <li><div class="q"><span class="k">g)</span><span class="txt">Mihai spune că nu există un triunghi cu laturile de 6 cm, 8 cm și 12 cm, „pentru că 12 este mai mare și decât 6, și decât 8”. Are dreptate? Justifică.</span></div><div class="tf"><span>DA</span><span>NU</span></div><div class="work short"></div></li>
+      <li><div class="q"><span class="k">h)</span><span class="txt">Verifică întâi că triunghiul există, apoi construiește-l cu rigla și compasul: <b class="expr">AB = 6 cm, AC = 5 cm, BC = 4 cm</b>. Un pătrățel al caroiajului are 5 mm.</span></div><div class="work draw"></div></li>
+    </ol>
+  </div>
+
+    <div class="item">
+      <div class="q"><span class="p">5p 2.</span><span>Care dintre tripletele de mai jos pot fi lungimile, în centimetri, ale laturilor unui triunghi?</span></div>
+      <div class="opts"><span><b>A.</b>3, 6, 10</span><span><b>B.</b>2, 5, 9</span><span><b>C.</b>1, 4, 8</span><span><b>D.</b>5, 7, 11</span></div>
+      <div class="work"></div>
+    </div>
+
+  <div class="foot"><span>isoscel · Capcane de geometrie · Fișa 3</span><span>2 / 5</span></div>
+</section>
+
+<!-- PAGINA 3: triunghiul isoscel, perimetrul -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de geometrie</b><span>Fișa 3 · clasele 6–8</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">3</span>Triunghiul isoscel: perimetrul</h2>
+    <p class="from">Din clipul „Isoscel, baza 10, perimetrul 36. Cât e AB?” (Tipul de EN, episodul 2)</p>
+    <p class="rule">Perimetrul triunghiului isoscel este <b class="expr">baza + 2 · latura congruentă</b>. Citește întâi <b>care latură este baza</b>. Dacă știi baza și perimetrul, scazi baza din perimetru, apoi împarți la 2. Dacă nu știi care latură este baza, verifică fiecare variantă cu regula de la secțiunea 2.</p>
+    <ol class="ex">
+      <li><div class="q"><span class="k">a)</span><span class="txt">Triunghiul DEF este isoscel, cu baza <b class="expr">EF = 5 cm</b> (DE = DF) și perimetrul de <b class="expr">25 cm</b>. Află lungimea laturii DE.</span></div><div class="work"></div><div class="ans">DE = <i></i></div></li>
+      <li><div class="q"><span class="k">b)</span><span class="txt">În triunghiul ABC, AB = AC. Completează lungimea laturii AC, apoi calculează perimetrul.</span></div><svg class="fig" width="54mm" height="34.8mm" viewBox="0 0 330 212.92036196746426" role="img" aria-label="Triunghi isoscel ABC cu AB = AC = 7 cm și BC = 5 cm"><g font-family="Lexend, sans-serif" font-size="18"><polygon points="160,22 100,178.9 220,178.9" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="122.5" y1="97.6" x2="137.5" y2="103.3" stroke="#1a5cff" stroke-width="2.5"/><line x1="182.5" y1="103.3" x2="197.5" y2="97.6" stroke="#1a5cff" stroke-width="2.5"/><text x="92" y="100.5" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">7 cm</text><text x="160" y="196.9" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">5 cm</text><rect x="206" y="88.5" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><text x="232" y="100.5" fill="#d7301f" text-anchor="middle" dominant-baseline="central" font-weight="600" font-size="13">? cm</text><text x="160" y="6" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="86" y="188.9" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="234" y="188.9" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text></g></svg><div class="ans">P = <i></i></div></li>
+    </ol>
+    <ol class="ex one">
+      <li><div class="q"><span class="k">c)</span><span class="txt">Un triunghi isoscel are o latură de <b class="expr">4 cm</b> și o latură de <b class="expr">9 cm</b>. Completează schițele: în varianta 1, laturile congruente au 4 cm; în varianta 2, au 9 cm. Care variantă este un triunghi? Calculează perimetrul ei.</span></div><div class="side"><svg class="fig" width="96mm" height="36.7mm" viewBox="0 0 560 214" role="img" aria-label="Două schițe de triunghi isoscel, cu căsuțe goale pentru lungimile laturilor"><g font-family="Lexend, sans-serif" font-size="17"><text x="140" y="14" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">Varianta 1</text><polygon points="140,40 50,170 230,170" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="88.4" y1="100.4" x2="101.6" y2="109.6" stroke="#1a5cff" stroke-width="2.5"/><line x1="178.4" y1="109.6" x2="191.6" y2="100.4" stroke="#1a5cff" stroke-width="2.5"/><rect x="27" y="93" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="201" y="93" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="114" y="180" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><text x="53" y="105" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text><text x="227" y="105" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text><text x="140" y="192" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text><text x="410" y="14" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">Varianta 2</text><polygon points="410,40 320,170 500,170" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><line x1="358.4" y1="100.4" x2="371.6" y2="109.6" stroke="#1a5cff" stroke-width="2.5"/><line x1="448.4" y1="109.6" x2="461.6" y2="100.4" stroke="#1a5cff" stroke-width="2.5"/><rect x="297" y="93" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="471" y="93" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="384" y="180" width="52" height="24" rx="4" fill="#fff" stroke="#d7301f" stroke-width="1.5" stroke-dasharray="4 3"/><text x="323" y="105" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text><text x="497" y="105" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text><text x="410" y="192" fill="#7b818c" text-anchor="middle" dominant-baseline="central" font-size="15" dx="11">cm</text></g></svg><div class="stack"><div class="ans col">Varianta: <i class="s"></i></div><div class="ans col">P = <i class="s"></i></div><p class="src">Schițele nu sunt la scară.</p></div></div></li>
+    </ol>
+  </div>
+
+    <div class="item">
+      <div class="q"><span class="p">5p 3.</span><span>Triunghiul RST este isoscel, cu baza <span class="expr">ST = 7 cm</span> (RS = RT). Perimetrul triunghiului RST este egal cu <span class="expr">31 cm</span>. Lungimea laturii RS este egală cu:</span></div>
+      <div class="opts"><span><b>A.</b>12 cm</span><span><b>B.</b>17 cm</span><span><b>C.</b>24 cm</span><span><b>D.</b>38 cm</span></div>
+      <div class="work"></div>
+    </div>
+  <p class="src">Itemii grilă din fișă sunt scriși în formatul modelului oficial de subiect pentru Evaluarea Națională 2027 (CNCE), cu numere noi. Itemul 3 este de tipul itemului 3 din Subiectul al II-lea. După fișă, exersează și pe modelul oficial.</p>
+
+  <div class="foot"><span>isoscel · Capcane de geometrie · Fișa 3</span><span>3 / 5</span></div>
+</section>
+
+<!-- PAGINA 4: pătratul, dreptunghiul și alte patrulatere -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Capcane de geometrie</b><span>Fișa 3 · clasele 6–8</span></div>
+  </header>
+
+  <div class="sec">
+    <h2><span class="n">4</span>Pătratul, dreptunghiul și alte patrulatere</h2>
+    <p class="from">Din clipul „Pătratul e dreptunghi? Verifică definiția, nu desenul” (Capcane de geometrie, episodul 3)</p>
+    <p class="rule">Clasifici după <b>definiție</b> și după datele de pe figură, <b>nu după cum arată desenul</b>. <b>Paralelogramul</b> este patrulaterul cu laturile opuse paralele două câte două. <b>Dreptunghiul</b> este paralelogramul cu un unghi drept. <b>Pătratul</b> este dreptunghiul cu două laturi consecutive congruente. <b>Trapezul</b> este patrulaterul convex cu două laturi paralele și celelalte două neparalele.</p>
+    <ol class="ex one">
+      <li><div class="q"><span class="txt">Adevărat sau fals?</span></div><div class="rows">
+        <div class="row"><span class="k">a)</span><span class="txt">Orice pătrat este dreptunghi.</span><span class="tf"><span>A</span><span>F</span></span></div>
+        <div class="row"><span class="k">b)</span><span class="txt">Orice dreptunghi este pătrat.</span><span class="tf"><span>A</span><span>F</span></span></div>
+        <div class="row"><span class="k">c)</span><span class="txt">Orice dreptunghi este paralelogram.</span><span class="tf"><span>A</span><span>F</span></span></div>
+        <div class="row"><span class="k">d)</span><span class="txt">Un patrulater cu un unghi drept este dreptunghi.</span><span class="tf"><span>A</span><span>F</span></span></div>
+        <div class="row"><span class="k">e)</span><span class="txt">Un paralelogram cu un unghi drept este dreptunghi.</span><span class="tf"><span>A</span><span>F</span></span></div>
+        <div class="row"><span class="k">f)</span><span class="txt">Pătratul este trapez.</span><span class="tf"><span>A</span><span>F</span></span></div>
+      </div></li>
+      <li><div class="q"><span class="k">g)</span><span class="txt">Sub fiecare figură, scrie <b>toate</b> denumirile potrivite dintre: paralelogram, dreptunghi, pătrat, trapez. Folosește doar marcajele și datele: la figura 3, <b class="expr">MN ∥ QP</b>; la figura 4, <b class="expr">RS ∥ UT</b> și <b class="expr">RU ∥ ST</b>.</span></div><svg class="fig" width="162mm" height="41.8mm" viewBox="0 0 790 204" role="img" aria-label="Patru patrulatere: figura 1 cu patru unghiuri drepte și laturi congruente, figura 2 cu patru unghiuri drepte și laturile de 6 cm și 5,8 cm, figura 3 cu două unghiuri drepte, figura 4 cu un unghi de 60 de grade"><g font-family="Lexend, sans-serif" font-size="15"><text x="99" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="800">Figura 1</text><line x1="14" y1="196" x2="184" y2="196" stroke="#7b818c" stroke-width="1.2"/><text x="296" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="800">Figura 2</text><line x1="211" y1="196" x2="381" y2="196" stroke="#7b818c" stroke-width="1.2"/><text x="494" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="800">Figura 3</text><line x1="409" y1="196" x2="579" y2="196" stroke="#7b818c" stroke-width="1.2"/><text x="691" y="12" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="800">Figura 4</text><line x1="606" y1="196" x2="776" y2="196" stroke="#7b818c" stroke-width="1.2"/><polygon points="49,146 149,146 149,46 49,46" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><text x="37" y="158" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">A</text><text x="161" y="158" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">B</text><text x="161" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">C</text><text x="37" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">D</text><polyline points="61,146 61,134 49,134" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="149,134 137,134 137,146" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="137,46 137,58 149,58" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="49,58 61,58 61,46" fill="none" stroke="#15171c" stroke-width="1.8"/><line x1="99" y1="154" x2="99" y2="138" stroke="#1a5cff" stroke-width="2.5"/><line x1="157" y1="96" x2="141" y2="96" stroke="#1a5cff" stroke-width="2.5"/><line x1="99" y1="38" x2="99" y2="54" stroke="#1a5cff" stroke-width="2.5"/><line x1="41" y1="96" x2="57" y2="96" stroke="#1a5cff" stroke-width="2.5"/><polygon points="240,146.5 344,146.5 344,46 240,46" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><text x="228" y="158.5" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">E</text><text x="356" y="158.5" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">F</text><text x="356" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">G</text><text x="228" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">H</text><polyline points="252,146.5 252,134.5 240,134.5" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="344,134.5 332,134.5 332,146.5" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="332,46 332,58 344,58" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="240,58 252,58 252,46" fill="none" stroke="#15171c" stroke-width="1.8"/><text x="292" y="176.5" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">6 cm</text><text x="376" y="96.3" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">5,8 cm</text><polygon points="422,110 534,110 486,46 422,46" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><text x="410" y="122" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">M</text><text x="546" y="122" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">N</text><text x="498" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">P</text><text x="410" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">Q</text><polyline points="434,110 434,98 422,98" fill="none" stroke="#15171c" stroke-width="1.8"/><polyline points="422,58 434,58 434,46" fill="none" stroke="#15171c" stroke-width="1.8"/><text x="478" y="140" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">7 cm</text><text x="454" y="34" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600">4 cm</text><polygon points="602,128 722,128 769.3,46 649.3,46" fill="none" stroke="#15171c" stroke-width="2.5" stroke-linejoin="round"/><text x="590" y="140" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">R</text><text x="734" y="140" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">S</text><text x="781.3" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">T</text><text x="637.3" y="36" fill="#15171c" text-anchor="middle" dominant-baseline="central" font-weight="600">U</text><path d="M628,128 A26,26 0 0 0 615,105.5" fill="none" stroke="#1a5cff" stroke-width="2"/><text x="640.1" y="106" fill="#1a5cff" text-anchor="middle" dominant-baseline="central" font-weight="600" font-size="13">60°</text></g></svg></li>
+    </ol>
+  </div>
+
+    <div class="item">
+      <div class="q"><span class="p">5p 4.</span><span>Dreptunghiul ABCD are <span class="expr">AB = BC = 8 cm</span>. Patrulaterul ABCD este:</span></div>
+      <div class="opts wide"><span><b>A.</b>dreptunghi, dar nu pătrat</span><span><b>B.</b>pătrat</span><span><b>C.</b>trapez</span><span><b>D.</b>paralelogram, dar nu dreptunghi</span></div>
+    </div>
+    <div class="item">
+      <div class="q"><span class="p">5p 5.</span><span>Pătratul ABCD are perimetrul egal cu <span class="expr">36 cm</span>. Lungimea laturii AB este egală cu:</span></div>
+      <div class="opts"><span><b>A.</b>6 cm</span><span><b>B.</b>18 cm</span><span><b>C.</b>9 cm</span><span><b>D.</b>12 cm</span></div>
+      <div class="work"></div>
+    </div>
+
+  <div class="foot"><span>isoscel · Capcane de geometrie · Fișa 3</span><span>4 / 5</span></div>
+</section>
+
+<!-- PAGINA 5: rezolvări -->
+<section class="page">
+  <header>
+    <img src="../../site/img/logo.webp" alt="">
+    <div class="t"><b>Rezolvări</b><span>Compară după ce ai lucrat. Cu gri: rezultatul greșit al capcanei și de unde vine.</span></div>
+  </header>
+  <div class="key k5"><span>1<b>C</b></span><span>2<b>D</b></span><span>3<b>A</b></span><span>4<b>B</b></span><span>5<b>C</b></span></div>
+  <div class="sol">
+    <div class="col">
+      <div class="blk">
+        <h3>1. Triunghiul isoscel: unghiurile</h3>
+        <p><span class="k">a)</span>&nbsp;Vârful e A. 180°&nbsp;−&nbsp;50°&nbsp;=&nbsp;130°, iar 130°&nbsp;:&nbsp;2&nbsp;=&nbsp;65°. <span class="r">∢B&nbsp;=&nbsp;∢C&nbsp;=&nbsp;65°</span>.<span class="trap">Capcana: 130° la fiecare, fără împărțirea la 2.</span></p>
+        <p><span class="k">b)</span>&nbsp;AB&nbsp;=&nbsp;AC, deci vârful e A și ∢C&nbsp;=&nbsp;∢B&nbsp;=&nbsp;55°. ∢A&nbsp;=&nbsp;180°&nbsp;−&nbsp;55°&nbsp;−&nbsp;55°. <span class="r">∢C&nbsp;=&nbsp;55°, ∢A&nbsp;=&nbsp;70°</span>.<span class="trap">Capcana: ∢A&nbsp;=&nbsp;∢C&nbsp;=&nbsp;62,5°, ca și cum B ar fi vârful.</span></p>
+        <p><span class="k">c)</span>&nbsp;Cazul 1, 30° în vârf: (180°&nbsp;−&nbsp;30°)&nbsp;:&nbsp;2&nbsp;=&nbsp;75°. Cazul 2, 30° la bază: 180°&nbsp;−&nbsp;30°&nbsp;−&nbsp;30°&nbsp;=&nbsp;120°. <span class="r">30°, 75°, 75°</span> și <span class="r">30°, 30°, 120°</span>.<span class="trap">Capcana: un singur răspuns, doar cazul 1.</span></p>
+        <p><span class="k">d)</span>&nbsp;În vârf: (180°&nbsp;−&nbsp;60°)&nbsp;:&nbsp;2&nbsp;=&nbsp;60°. La bază: 180°&nbsp;−&nbsp;60°&nbsp;−&nbsp;60°&nbsp;=&nbsp;60°. <span class="r">Un singur triunghi, echilateral</span>, care este și isoscel.<span class="trap">Capcana: „două triunghiuri”. Cazurile sunt două, dar dau același triunghi.</span></p>
+        <p><span class="k">1.</span> ∢C&nbsp;=&nbsp;∢B&nbsp;=&nbsp;50°, deci ∢A&nbsp;=&nbsp;180°&nbsp;−&nbsp;100°&nbsp;=&nbsp;80°. <span class="r">C</span>.<span class="trap">Capcana B (65°): 50° pus în vârf. Capcana D (130°): 180°&nbsp;−&nbsp;50°, cu un singur unghi de la bază.</span></p>
+      </div>
+      <div class="blk">
+        <h3>2. Există triunghiul?</h3>
+        <p><span class="k">a)</span>&nbsp;5&nbsp;+&nbsp;6&nbsp;=&nbsp;11&nbsp;&gt;&nbsp;9: <span class="r">DA</span>. <span class="k">b)</span>&nbsp;2&nbsp;+&nbsp;3&nbsp;=&nbsp;5&nbsp;&lt;&nbsp;8: <span class="r">NU</span>. <span class="k">c)</span>&nbsp;1&nbsp;+&nbsp;2&nbsp;=&nbsp;3&nbsp;&lt;&nbsp;5: <span class="r">NU</span>.</p>
+        <p><span class="k">d)</span>&nbsp;Ordonat: 4, 7, 9; 4&nbsp;+&nbsp;7&nbsp;=&nbsp;11&nbsp;&gt;&nbsp;9: <span class="r">DA</span>. <span class="k">e)</span>&nbsp;Ordonat: 3, 5, 10; 3&nbsp;+&nbsp;5&nbsp;=&nbsp;8&nbsp;&lt;&nbsp;10: <span class="r">NU</span>. <span class="k">f)</span>&nbsp;6&nbsp;+&nbsp;6&nbsp;=&nbsp;12&nbsp;&gt;&nbsp;10: <span class="r">DA</span>.<span class="trap">Capcana la e): 10&nbsp;+&nbsp;3&nbsp;&gt;&nbsp;5 e adevărat, dar e perechea greșită.</span></p>
+        <p><span class="k">g)</span> <span class="r">NU</span>, Mihai nu are dreptate: 6&nbsp;+&nbsp;8&nbsp;=&nbsp;14&nbsp;&gt;&nbsp;12, deci triunghiul există.<span class="trap">Capcana: compari latura cea mai mare cu fiecare latură, nu cu suma celorlalte două.</span></p>
+        <p><span class="k">h)</span> 4&nbsp;+&nbsp;5&nbsp;=&nbsp;9&nbsp;&gt;&nbsp;6, deci există. Desenezi AB&nbsp;=&nbsp;6&nbsp;cm (12 pătrățele). Din A, un arc cu raza de 5&nbsp;cm; din B, un arc cu raza de 4&nbsp;cm. C este punctul în care se taie arcele.</p>
+        <p><span class="k">2.</span> 5&nbsp;+&nbsp;7&nbsp;=&nbsp;12&nbsp;&gt;&nbsp;11. <span class="r">D</span>. La celelalte: 3&nbsp;+&nbsp;6&nbsp;&lt;&nbsp;10, 2&nbsp;+&nbsp;5&nbsp;&lt;&nbsp;9, 1&nbsp;+&nbsp;4&nbsp;&lt;&nbsp;8.<span class="trap">Capcana A: perechea greșită, 6&nbsp;+&nbsp;10&nbsp;&gt;&nbsp;3.</span></p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="blk">
+        <h3>3. Triunghiul isoscel: perimetrul</h3>
+        <p><span class="k">a)</span>&nbsp;DE&nbsp;+&nbsp;DF&nbsp;=&nbsp;25&nbsp;−&nbsp;5&nbsp;=&nbsp;20&nbsp;cm, iar 20&nbsp;:&nbsp;2&nbsp;=&nbsp;10. <span class="r">DE&nbsp;=&nbsp;10&nbsp;cm</span>.<span class="trap">Capcana: 15&nbsp;cm, dacă iei 5&nbsp;cm drept latură congruentă: 25&nbsp;−&nbsp;5&nbsp;−&nbsp;5. Nici nu ar fi triunghi: 5&nbsp;+&nbsp;5&nbsp;&lt;&nbsp;15.</span></p>
+        <p><span class="k">b)</span>&nbsp;AC&nbsp;=&nbsp;AB&nbsp;=&nbsp;7&nbsp;cm, deci P&nbsp;=&nbsp;7&nbsp;+&nbsp;7&nbsp;+&nbsp;5. <span class="r">P&nbsp;=&nbsp;19&nbsp;cm</span>.<span class="trap">Capcana: 17&nbsp;cm, cu AC luat 5&nbsp;cm, ca baza.</span></p>
+        <p><span class="k">c)</span>&nbsp;Varianta 1, laturile 4, 4, 9: 4&nbsp;+&nbsp;4&nbsp;=&nbsp;8&nbsp;&lt;&nbsp;9, nu există. Varianta 2, laturile 9, 9, 4: 4&nbsp;+&nbsp;9&nbsp;=&nbsp;13&nbsp;&gt;&nbsp;9, există. <span class="r">Varianta 2, P&nbsp;=&nbsp;22&nbsp;cm</span>.<span class="trap">Capcana: 17&nbsp;cm, perimetrul variantei 1, care nu e triunghi.</span></p>
+        <p><span class="k">3.</span> RS&nbsp;+&nbsp;RT&nbsp;=&nbsp;31&nbsp;−&nbsp;7&nbsp;=&nbsp;24&nbsp;cm, iar 24&nbsp;:&nbsp;2&nbsp;=&nbsp;12. <span class="r">A</span>.<span class="trap">Capcana B (17&nbsp;cm): 7&nbsp;cm luat drept latură congruentă, 31&nbsp;−&nbsp;7&nbsp;−&nbsp;7. Nici nu ar fi triunghi: 7&nbsp;+&nbsp;7&nbsp;&lt;&nbsp;17. Capcana C (24&nbsp;cm): fără împărțirea la 2. Capcana D (38&nbsp;cm): baza adunată, nu scăzută.</span></p>
+      </div>
+      <div class="blk">
+        <h3>4. Patrulatere</h3>
+        <p><span class="k">a)</span>&nbsp;<span class="r">A</span>, din definiția pătratului. <span class="k">b)</span>&nbsp;<span class="r">F</span>: un dreptunghi de 6&nbsp;cm pe 2&nbsp;cm nu e pătrat. <span class="k">c)</span>&nbsp;<span class="r">A</span>, din definiție. <span class="k">d)</span>&nbsp;<span class="r">F</span>: figura 3 are unghiuri drepte, dar nu e paralelogram. <span class="k">e)</span>&nbsp;<span class="r">A</span>, chiar definiția. <span class="k">f)</span>&nbsp;<span class="r">F</span>: la pătrat, și celelalte două laturi sunt paralele.</p>
+        <p><span class="k">g)</span> Figura 1: <span class="r">paralelogram, dreptunghi, pătrat</span>. Laturile opuse sunt perpendiculare pe aceeași latură, deci paralele. Figura 2: <span class="r">paralelogram, dreptunghi</span>; nu e pătrat, 6&nbsp;cm&nbsp;≠&nbsp;5,8&nbsp;cm. Figura 3: <span class="r">trapez</span>; MN&nbsp;≠&nbsp;QP, deci MQ și NP nu sunt paralele (altfel ar fi paralelogram, cu MN&nbsp;=&nbsp;QP). Figura 4: <span class="r">paralelogram</span>; unghiurile au 60° și 120°, niciunul drept.<span class="trap">Capcana: figura 2 „arată ca un pătrat”, iar figura 3 are unghiuri drepte.</span></p>
+        <p><span class="k">4.</span> Dreptunghi cu laturile consecutive AB și BC congruente. <span class="r">B</span>.<span class="trap">Capcana A: „e dreptunghi, deci nu e pătrat”.</span></p>
+        <p><span class="k">5.</span> Pătratul are 4 laturi congruente: 36&nbsp;:&nbsp;4&nbsp;=&nbsp;9. <span class="r">C</span>.<span class="trap">Capcana A (6&nbsp;cm): 6&nbsp;·&nbsp;6&nbsp;=&nbsp;36, ca la arie. Capcana B (18&nbsp;cm): 36&nbsp;:&nbsp;2, ca la semiperimetru.</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>© 2026 isoscel · Se poate tipări și folosi gratuit, acasă și la clasă.</span><span>5 / 5</span></div>
+</section>
+
+</body>
+</html>

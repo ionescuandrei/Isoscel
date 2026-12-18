@@ -8,6 +8,7 @@
 // Apoi: node recorder/record.mjs <animatie.html> --voce
 // Corecturi de pronunție: <dosarul clipului>/voce-text.json, de exemplu { "3": "textul scenei 3, fără cifre" }
 // Pauze în plus după voce (secunde): <dosarul clipului>/voce-pauze.json, de exemplu { "1": 1.5 } (timp de gândire după hook)
+// Viteza pe scenă (0.7–1.2, implicit ELEVENLABS_SPEED sau 1.15): <dosarul clipului>/voce-viteza.json, de exemplu { "1": 1.0 } (hook mai rar)
 import ffmpegPath from 'ffmpeg-static';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -43,6 +44,13 @@ async function main() {
 
   const fix = existsSync(join(dir, 'voce-text.json')) ? JSON.parse(readFileSync(join(dir, 'voce-text.json'), 'utf8')) : {};
   const pauze = existsSync(join(dir, 'voce-pauze.json')) ? JSON.parse(readFileSync(join(dir, 'voce-pauze.json'), 'utf8')) : {};
+  const viteze = existsSync(join(dir, 'voce-viteza.json')) ? JSON.parse(readFileSync(join(dir, 'voce-viteza.json'), 'utf8')) : {};
+  const viteza = i => {
+    const v = Number(viteze[i + 1] ?? VITEZA);
+    // Intervalul acceptat de ElevenLabs pentru speed.
+    if (!(v >= 0.7 && v <= 1.2)) throw new Error(`voce-viteza.json, scena ${i + 1}: ${viteze[i + 1]} (trebuie între 0.7 și 1.2)`);
+    return v;
+  };
   const texte = scene.map((s, i) => fix[i + 1] || numereInLitere(s.vo));
   const probleme = texte.flatMap((t, i) => simboluriRamase(t).length ? [`  scena ${i + 1}: ${simboluriRamase(t).join(' ')}`] : []);
   if (scena && !texte[scena - 1]) throw new Error(`Clipul are doar ${texte.length} scene.`);
@@ -57,7 +65,7 @@ async function main() {
   let noi = 0;
   for (let i = 0; i < texte.length; i++) {
     if (scena && scena !== i + 1) continue;
-    const corp = { text: texte[i], model_id: MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: VITEZA },
+    const corp = { text: texte[i], model_id: MODEL, voice_settings: { stability: 0.5, similarity_boost: 0.75, speed: viteza(i) },
       previous_text: texte[i - 1], next_text: texte[i + 1] };
     if (MODEL !== 'eleven_multilingual_v2') corp.language_code = 'ro';
     // Cache după conținut: o scenă neschimbată nu se plătește a doua oară.

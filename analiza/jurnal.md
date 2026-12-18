@@ -21,11 +21,11 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 004-ordinea-operatiilor | Instagram | 2026-12-18 12:00 | | | | | | | | | programat |
 | 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 | | | | | | | | | programat |
 | 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s |
-| 005-procente-10 | Shorts | 2026-12-16 18:00 | | | | | | | | | programat |
+| 005-procente-10 | Shorts | 2026-12-16 18:00 | Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel? | 1149 |  |  |  | 2 |  |  | publicat |
 | 005-procente-10 | Instagram | 2026-12-17 12:00 | | | | | | | | | programat |
 | 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | programat |
 | 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s |
-| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 736 |  |  |  | 0 |  |  | publicat |
+| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1082 |  |  |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | Instagram | 2026-12-16 12:00 | | | | | | | | | programat |
 | 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  |  |  |  |  |  |  |  | publicat |
@@ -36,6 +36,8 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 008-en-isoscel-perimetru | Shorts | 2026-12-23 12:00 | | | | | | | | | programat |
 | 008-en-isoscel-perimetru | Instagram | 2026-12-23 12:00 | | | | | | | | | programat |
 | 008-en-isoscel-perimetru | Facebook | 2026-12-23 12:00 | | | | | | | | | programat |
+| 009-en-proportionalitate | TikTok | | | | | | | | | | de publicat |
+| 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | | | | | | | | | programat |
 
 ## Analiză 16.12.2026
 

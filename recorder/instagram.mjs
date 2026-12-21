@@ -49,6 +49,8 @@ const COPERTE = [
     return [0, 1, 2, 3, 4, 5].map(i => c(112 + i * 148, 850, p.alb)).join('') + c(270, 1160, p.rosu) + c(418, 1160, p.rosu) + T(720, 1278, 116, `= <tspan fill="${p.rosu}">?</tspan>`, p.cern); } },
   { id: '010', serie: 'Capcane de aritmetică', titlu: ['Împărțit la', 'o jumătate'], jos: 'Tu cât obții?', fig: p => caseta(p, 870, 420)
     + T(290, 1128, 160, '6', p.alb) + T(415, 1122, 140, ':', p.cern) + T(540, 1050, 130, '1', p.alb) + L(482, 1082, 598, 1082, p.alb) + T(540, 1220, 130, '2', p.alb) + T(690, 1128, 140, '=', p.cern) + T(820, 1132, 160, '?', p.rosu) },
+  { id: '011', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 150, '0,3 · 0,2', p.cern) + T(330, 1225, 170, '=', p.cern) + T(610, 1225, 190, '0,6', p.cern) + L(435, 1230, 785, 1095, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

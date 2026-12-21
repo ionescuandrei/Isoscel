@@ -18,10 +18,15 @@ Sursa: Modelul oficial CNCE de subiect la matematică, EN VIII, anul școlar 202
 Ce nu afirmăm: că un anumit item „vine sigur”, că un truc „garantează” o notă, cifre despre câți elevi greșesc un item.
 
 ## Formatul unui episod
-- **Un singur tip de item pe clip**, cu numere noi (nu copiem itemii din model). Clipul se încheie cu trimiterea la itemul din model, pentru exersare.
+- **Un singur tip de item pe clip**, cu numere noi (nu copiem itemii din model). La episoadele 1–3 clipul se încheia cu trimiterea la itemul din model; de la episodul 4 se încheie cu trimiterea la site (vezi „Trimiterea la site”).
 - **Hook (0–3 s):** itemul pe ecran, cu variantele A–D, și întrebarea „Pe care o încercuiești?”. Varianta-capcană e mereu una plauzibilă: rezultatul greșelii tipice.
 - **Mijloc:** rezolvarea în 2–4 pași scurți, apoi de ce varianta-capcană pare corectă.
 - **Final:** regula, rămasă pe ecran (pentru salvări), și un item asemănător fără răspuns („Scrie litera în comentarii”).
+- **Trimiterea la site (test de la episodul 4, cerut de utilizator pe 21.12.2026):** în scena finală, în locul textului gri „Exersează și pe itemul…”, apare pe ecran „Fișe gratuite cu rezolvări: isoscel.com”.
+  - Doar scris, nu rostit: singurul îndemn rostit rămâne „Scrie litera în comentarii”, semnalul principal. Subtitrările nu îl conțin.
+  - Rămâne sub „Scrie litera în comentarii” ca importanță, dar se citește ușor pe telefon: „isoscel.com” negru, minimum 52 px, în zona sigură, vizibil cel puțin 3 s.
+  - Fără promisiuni despre notă și fără „răspunsul e pe site”: fișele nu dau răspunsul la întrebările de final.
+  - Efectul se citește în Cloudflare (vizitatori din România, cereri către `/fise/*.pdf`), comparat cu zilele dinaintea episodului. Cifrele sunt mici, deci tragem concluzii abia după mai multe episoade.
 - **Subiectul al III-lea:** o problemă nu încape în 55 s. Episodul ia o singură idee, de obicei punctul a) sau metoda de la b), și spune explicit că e doar acel pas.
 
 ## Identitatea vizuală
@@ -64,7 +69,7 @@ Ordinea pune la început episoadele legate de clipurile deja publicate, apoi alt
 - **Ultimele săptămâni înainte de 24 iunie:** compilații lungi pe YouTube („Toți itemii de geometrie din Subiectul al II-lea”), lipite din episoadele existente.
 
 ## Legătura cu monetizarea
-- Fiecare descriere trimite spre același material gratuit, cu link în bio: o fișă de antrenament pe tipurile de item din serie. **Fișa nu există încă**: o facem după primele episoade, ca link-ul să fie real când apare în descriere.
+- Fiecare descriere trimite spre același material gratuit, cu link în bio: o fișă de antrenament pe tipurile de item din serie. Fișa există: `site/fise/en-subiectul-1.pdf`, pe https://isoscel.com.
 - Itemii din seria video devin capitolele culegerii plătite de mai târziu. Agentul 3 le-a verificat deja, deci nu se lucrează de două ori.
 
 ## Ce urmărim (Agentul 6, din `analiza/jurnal.md`)

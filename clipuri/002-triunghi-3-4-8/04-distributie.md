@@ -11,7 +11,7 @@ TikTok: #matematica #geometrie #triunghi #inegalitateatriunghiului #teme #invata
 Shorts: #shorts #matematica #geometrie #triunghi
 
 ## Comentariu fixat
-Pentru 3, 4 și 7 am văzut deja ambele răspunsuri. Tu ce zici, DA sau NU? Scrie și de ce.
+Există triunghiul cu laturile 3, 4 și 7? Scrie DA sau NU și de ce.
 
 ## Răspunsuri pregătite
 - „Dar dacă le rotești sub bază sau în afară?” → Oricum le-ai roti, capetele rămân la cel puțin 1 cm unul de altul. Cel mai aproape ajung când sunt culcate pe bază, și chiar atunci nu se ating.

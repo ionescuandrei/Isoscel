@@ -1,0 +1,30 @@
+# Brief: Cât face 6 împărțit la o jumătate?
+- Seria: Capcane de aritmetică (episodul 4); aceeași identitate vizuală ca episoadele anterioare (hârtie de matematică, Lexend, codul de culori)
+- Subiect matematic: împărțirea unui număr natural la o fracție. 6 : 1/2 înseamnă „câte jumătăți încap în 6 întregi”. Fiecare întreg are 2 jumătăți, deci 6 : 1/2 = 6 · 2 = 12. Regula: împărțirea la o fracție nenulă înseamnă înmulțirea cu inversa ei.
+- Unghiul: răspunsul tentant e 3, pentru că „împărțit la o jumătate” se aude ca „împărțit în două”. De fapt 6 : 2 = 3, iar 6 : 1/2 = 12: rezultatul e mai mare decât numărul de la care ai plecat. Vizual: 6 întregi tăiați fiecare în jumătăți, apoi jumătățile numărate până la 12.
+- Promisiunea (ce câștigă spectatorul în <55 s): înțelegi de ce împărțirea la o jumătate dublează numărul și nu o mai confunzi cu împărțirea la 2.
+- Semnal principal: comentarii, provocate de întrebarea de final „Cât face 8 împărțit la un sfert? Scrie în comentarii.” Vocea și ecranul nu dau răspunsul și nu îl sugerează. Semnal secundar: salvări, pentru regula rămasă pe ecran în ultimele secunde.
+- Public: clasa a 5-a (fracții ordinare), util ca recapitulare la clasele 6–8; părinții care ajută la teme
+- Hook: „Cât face șase împărțit la o jumătate?”, întrebarea completă în prima propoziție (~2,6 s), apoi răspunsul greșit numit imediat (propunere de ton: „Trei? Nu.”). Expresia 6 : 1/2 e pe ecran din cadrul 0.
+- Risc de limbaj (scenarist, designer, post-producție, distribuție):
+  - se spune și se scrie mereu „împărțit la **o** jumătate”, niciodată „împărțit la jumătate” sau „în două” pentru 6 : 1/2, pentru că acestea înseamnă în vorbirea obișnuită 6 : 2 = 3;
+  - „împărțit în două” apare doar când clipul explică greșeala, legat explicit de 6 : 2;
+  - la final, „împărțit la **un** sfert”, nu „în patru”; subtitrările și titlurile păstrează articolul.
+- Lecții de aplicat (din `analiza/lectii.md`; cele despre hook și durată sunt ipoteze, nu certitudini):
+  - scenarist (003–006): întrebarea vine în prima propoziție, nu după un enunț;
+  - scenarist (006): fără notație rostită în hook; vocea folosește cuvinte simple, fracția scrisă rămâne pe ecran;
+  - scenarist (004): calcul de făcut în cap, greșeala numită imediat și o întrebare de final care împarte publicul;
+  - scenarist (001, 002): ținta e 42–45 s în total, deci ~560–600 de caractere rostite, cu numerele în litere (~14 caractere pe secundă); scriptul iese sub cele 105–115 cuvinte obișnuite;
+  - designer (002): construcție vizuală cu suspans; jumătățile se numără treptat, iar 12 apare abia la capătul numărării;
+  - designer (001): etichetele apropiate se pot lipi; cele 12 jumătăți și cifrele lor au nevoie de spațiu, de verificat pe planșa QA;
+  - post-producție (004): linii de subtitrare de cel mult ~24 de caractere, cuvânt cu cuvânt ca vocea.
+- Ce trebuie să fie corect neapărat (pentru Agentul 3):
+  - 6 : 1/2 = 6 · 2 = 12, iar numărul de jumătăți desenate e exact 12;
+  - capcana: 6 : 2 = 3, ca rezultat al altei operații (împărțirea la 2), nu ca variantă acceptabilă pentru 6 : 1/2;
+  - întrebarea de final: 8 : 1/4 = 8 · 4 = 32, cu capcana 8 : 4 = 2; valorile sunt doar pentru audit și nu apar în clip;
+  - regula: inversa lui 1/2 este 2; „împărțim la o fracție nenulă înmulțind cu inversa ei”;
+  - fără generalizări false: rezultatul crește când împarți un număr pozitiv la o fracție pozitivă **subunitară**, nu la orice fracție;
+  - încadrarea la clasa a 5-a, de confirmat după programă;
+  - notația din manuale: „:” și „·”, fracția cu linie orizontală pe ecran, fără „÷”, „×”, „*” sau „/”;
+  - fără exagerări („toată lumea greșește”, „nimeni nu știe”) și fără cifre despre câți greșesc.
+- Idei pentru episoadele următoare: „Latura se dublează. Se dublează și aria?” (Capcane de geometrie); „Care număr e cel mai mare?”, cu 1,2(7) și 1,(27) (Tipul de EN, episodul 4, Subiectul I.4).

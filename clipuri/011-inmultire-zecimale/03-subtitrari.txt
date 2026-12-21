@@ -1,0 +1,21 @@
+De ce e greșit?
+3 ori 2 fac 6, corect.
+Virgula e problema.
+Uite un pătrat
+cu latura 1.
+Are 100 de pătrățele.
+Luăm 3 zecimi
+pe o latură
+și 2 zecimi
+pe cealaltă.
+Numărăm, 6 pătrățele
+din 100.
+Adică 6 sutimi.
+6 zecimi ar fi
+60 de pătrățele.
+Zecimi ori zecimi
+dau sutimi.
+Deci rezultatul corect
+e 0,06.
+Dar asta, cât face?
+Scrie în comentarii.

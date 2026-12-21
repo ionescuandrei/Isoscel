@@ -4,46 +4,50 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 
 | Clip | Platformă | Publicat | Titlu folosit | Vizualizări | Rămași la 3 s | % vizionat | Complete | Comentarii | Salvări | Distribuiri | Stare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 001-isoscel-40 | TikTok | 2026-12-14 |  | 2900 |  | ~18,7% (calculat) |  |  |  |  | publicat; la 48 h: +4 urmăritori, timp total 8h12m54s |
+| 001-isoscel-40 | TikTok | 2026-12-14 |  | 2900 |  | ~18,7% (calculat) |  |  |  |  | publicat; la 48 h: +4 urmăritori, timp total 8h12m54s; pe 21.12, 11:15: 3091 vizualizări |
 | 001-isoscel-40 | Shorts | 2026-12-21 12:00 | | | | | | | | | programat |
 | 001-isoscel-40 | Instagram | 2026-12-21 12:00 | | | | | | | | | programat |
 | 001-isoscel-40 | Facebook | 2026-12-21 12:00 | | | | | | | | | programat |
-| 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s |
-| 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | | | | | | | | | publicat |
+| 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s; pe 21.12, 11:15: 5295 vizualizări |
+| 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | Desenează triunghiul cu laturile 3, 4 și 8 cm. Se poate? | 1377 |  |  |  | 5 |  |  | publicat |
 | 002-triunghi-3-4-8 | Instagram | 2026-12-24 12:00 | | | | | | | | | programat |
-| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 | | | | | | | | | publicat |
-| 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s |
-| 003-patrat-dreptunghi | Shorts | 2026-12-17 12:00 | | | | | | | | | publicat |
+| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 |  | 1 |  | 12% |  | 0 |  |  | publicat |
+| 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s; pe 21.12, 11:15: 2627 vizualizări |
+| 003-patrat-dreptunghi | Shorts | 2026-12-17 12:00 | Pătratul e dreptunghi? Primul instinct te păcălește | 1672 |  |  |  | 5 |  |  | publicat |
 | 003-patrat-dreptunghi | Instagram | 2026-12-25 12:00 | | | | | | | | | programat |
-| 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 | | | | | | | | | publicat |
-| 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s |
-| 004-ordinea-operatiilor | Shorts | 2026-12-16 12:00 | | | | | | | | | publicat |
+| 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 |  | 1 |  | 8.7% |  | 0 |  |  | publicat |
+| 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s; pe 21.12, 11:15: 74633 vizualizări |
+| 004-ordinea-operatiilor | Shorts | 2026-12-16 12:00 | Cât face 8 − 3 + 2? Mulți greșesc | 10 |  | 133% |  | 1 | 0 | 0 | publicat |
 | 004-ordinea-operatiilor | Instagram | 2026-12-26 12:00 | | | | | | | | | programat |
-| 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 | | | | | | | | | publicat |
-| 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s |
-| 005-procente-10 | Shorts | 2026-12-16 18:00 | Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel? | 1149 |  |  |  | 2 |  |  | publicat |
+| 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 |  | 1 |  | 2.6% |  | 0 |  |  | publicat |
+| 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s; pe 21.12, 11:15: 914 vizualizări |
+| 005-procente-10 | Shorts | 2026-12-16 18:00 | Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel? | 1318 |  | 67.5% |  | 5 | 6 | 1 | publicat |
 | 005-procente-10 | Instagram | 2026-12-27 12:00 | | | | | | | | | programat |
-| 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | publicat |
-| 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s |
-| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1082 |  |  |  | 0 |  |  | publicat |
+| 005-procente-10 | Facebook | 2026-12-17 12:00 |  | 1 |  | 3% |  | 0 |  |  | publicat |
+| 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s; pe 21.12, 11:15: 545 vizualizări |
+| 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1201 |  | 46.8% |  | 1 | 0 | 0 | publicat |
 | 006-minus-trei-patrat | Instagram | 2026-12-28 12:00 | | | | | | | | | programat |
-| 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | publicat |
-| 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  |  |  |  |  |  |  |  | publicat |
+| 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 |  | 1 |  | 17% |  | 0 |  |  | publicat |
+| 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  | 240 |  | ~18,3% (calculat din 10,0 s) | 3,42% | 4 | 1 | 0 | publicat; citit pe 21.12, 11:31 (~5 zile): 10 aprecieri, +1 urmăritori, timp total 0h43m59s, timp mediu 10,0 s; ora postării afișată „11:18”, de confirmat (11:18 sau 23:18) |
 | 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | Instagram | 2026-12-22 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | Facebook | 2026-12-22 12:00 | | | | | | | | | programat |
-| 008-en-isoscel-perimetru | TikTok | | | | | | | | | | de publicat |
+| 008-en-isoscel-perimetru | TikTok | 2026-12-17 |  | 140 |  | ~16,4% (calculat din 8,8 s) | 3,38% | 1 | 2 | 0 | publicat; citit pe 21.12, 11:30 (~4 zile): 4 aprecieri, +3 urmăritori, timp total 0h21m47s, timp mediu 8,8 s; ora postării afișată „2:43”, de confirmat (02:43 sau 14:43) |
 | 008-en-isoscel-perimetru | Shorts | 2026-12-23 12:00 | | | | | | | | | programat |
 | 008-en-isoscel-perimetru | Instagram | 2026-12-23 12:00 | | | | | | | | | programat |
 | 008-en-isoscel-perimetru | Facebook | 2026-12-23 12:00 | | | | | | | | | programat |
-| 009-en-proportionalitate | TikTok | | | | | | | | | | de publicat |
+| 009-en-proportionalitate | TikTok | 2026-12-18 |  | 1883 | 48% | ~21,3% (calculat din 9,7 s) | 1,66% | 4 | 8 | 3 | publicat; citit pe 21.12, 11:27 (~3 zile): 20 aprecieri, +3 urmăritori, timp total 5h20m45s, timp mediu 9,7 s; ora postării afișată „4:24”, de confirmat (04:24 sau 16:24) |
 | 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Instagram | 2026-12-29 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Facebook | 2026-12-24 12:00 | | | | | | | | | programat |
-| 010-impartire-la-jumatate | TikTok | | | | | | | | | | de publicat |
-| 010-impartire-la-jumatate | Shorts | | | | | | | | | | de publicat |
+| 010-impartire-la-jumatate | TikTok |  |  | 176 |  |  |  |  |  |  | publicat; vizualizări citite pe 21.12, 11:15 (captură); data postării necunoscută |
+| 010-impartire-la-jumatate | Shorts | 2026-12-22 18:00 | | | | | | | | | programat |
 | 010-impartire-la-jumatate | Instagram | 2026-12-21 09:35 | | | | | | | | | publicat |
 | 010-impartire-la-jumatate | Facebook | 2026-12-21 09:33 | | | | | | | | | publicat |
+| 011-inmultire-zecimale | TikTok | | | | | | | | | | de publicat |
+| 011-inmultire-zecimale | Shorts | 2026-12-23 18:00 | | | | | | | | | programat |
+| 011-inmultire-zecimale | Instagram | 2026-12-23 18:00 | | | | | | | | | programat |
+| 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 | | | | | | | | | programat |
 
 ## Analiză 16.12.2026
 

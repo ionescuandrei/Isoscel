@@ -42,8 +42,11 @@ console.log(`Font Lexend: ${check.font ? 'da' : 'NU'} · pagini: ${check.pagini.
 for (const r of check.randuri) console.log(`RADICAL PE RÂNDUL 2+ (se desenează greșit; mută-l pe primul rând sau scurtează paragraful): ${r}`);
 
 await page.pdf({ path: pdf, format: 'A4', printBackground: true, preferCSSPageSize: true });
-const els = await page.$$('.page');
-for (const [k, el] of els.entries()) await el.screenshot({ path: path.join(prev, `pagina-${k + 1}.png`) });
+// Capturile: rămâne afișată doar pagina fotografiată; la documentele lungi, captura din tot documentul e foarte lentă.
+for (let k = 0; k < check.pagini.length; k++) {
+  await page.evaluate(k => document.querySelectorAll('.page').forEach((p, i) => { p.style.display = i === k ? '' : 'none'; }), k);
+  await (await page.$$('.page'))[k].screenshot({ path: path.join(prev, `pagina-${k + 1}.png`) });
+}
 await browser.close();
 
 console.log(`PDF: ${pdf} (${Math.round(fs.statSync(pdf).size / 1024)} KB)`);

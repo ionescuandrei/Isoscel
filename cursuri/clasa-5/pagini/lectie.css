@@ -1,0 +1,39 @@
+/* Paginile de lecție; se încarcă după stil.css al site-ului */
+.lectie{overflow-x:clip}.lectie *{min-width:0}
+.top>span{color:#c9cdd6;font-size:15px}
+.titlu{padding-top:10px;padding-bottom:34px}.titlu h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;text-wrap:balance}.titlu p{margin:0;color:#c9cdd6}
+.lectie section{padding:44px 0}
+.dialog{display:flex;flex-wrap:wrap;gap:14px 34px;margin-bottom:34px}
+.say{display:flex;gap:14px;align-items:center}.say>svg{flex:none;width:64px;height:64px}.say p{margin:0}
+.dialog .say p{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 16px}
+.doua{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}.doua.egal{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.cutie{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:20px}
+.rule{background:#fff3b8;border:2px solid var(--ink);border-radius:var(--r);padding:14px 20px}.rule p{margin:8px 0}
+.rest{max-width:44em;margin:26px 0}.eg{background:#edf3ff;border-radius:var(--r);padding:14px 20px}.eg p{margin:6px 0 0}.eg .tag{border:0;padding:0;color:var(--blue)}
+.fig{display:flex;flex-wrap:wrap;gap:16px}svg{max-width:100%;height:auto}
+.nb{white-space:nowrap}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .12em}
+.fr b,.fr i{font-weight:600;font-style:normal;padding:0 .2em}.fr b{border-bottom:.09em solid}
+mark{background:var(--yel);color:inherit;border-radius:6px;padding:0 .2em}
+#activ h3{margin-bottom:12px}#pz{display:flex;flex-wrap:wrap;gap:12px;min-height:150px}#pz svg{width:140px;height:140px}
+.reglaj{display:grid;grid-template-columns:1fr auto 2.2em auto;gap:8px;align-items:center;margin-top:10px}.reglaj output{text-align:center;font-weight:800;font-size:22px}
+#spune{margin:16px 0 0;font-size:18px}
+.lectie button{font:600 16px Lexend,system-ui,sans-serif;min-height:48px;min-width:48px;padding:8px 18px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.lectie button.go{background:var(--ink);color:#fff}.lectie button:hover{background:#fff3b8;color:var(--ink)}.lectie button:disabled{opacity:.4;cursor:default}
+.lectie :is(button,input):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lucru{background:#cfe0ff}.ingust{max-width:760px;margin:auto;padding:0 20px}
+#pasi{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 16px}#pasi li{flex:1;height:12px;border:2px solid var(--ink);border-radius:9px;background:#fff}
+#pasi .ok{background:var(--yel)}#pasi .rec{background:linear-gradient(90deg,var(--yel) 50%,#fff 50%)}#pasi .no{background:#a9aeb8}#pasi .now{background:var(--blue)}
+.enunt{font-size:clamp(19px,2.6vw,23px);font-weight:600;margin:0 0 14px;line-height:1.5}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}form[hidden]{display:none}
+input{font:800 22px Lexend,sans-serif;width:110px;min-height:48px;padding:4px 12px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-align:center}
+.fin{display:grid;gap:6px}.fin hr{width:100%;margin:0;border:0;border-top:3px solid var(--ink)}.unit{font-weight:800;font-size:22px;margin-left:-4px}
+.fb{margin-top:18px;border:2px solid var(--ink);border-radius:var(--r);padding:16px 18px;background:#edf3ff}.fb.bun{background:#fff3b8}.fb .rand{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pas{list-style:none;margin:12px 0 0;padding:0}.pas li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 18px;align-items:center;border-top:1px solid var(--grid2);padding:10px 0}.pas b{font-size:19px}
+.rez{list-style:none;margin:0 0 18px;padding:0}.rez li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:10px 0;border-top:1px solid var(--grid2)}
+.cuprins{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 28px}
+.cuprins li{display:flex;gap:12px;padding:12px;border-top:1px solid var(--grid2)}.cuprins small{display:block;color:var(--soft);font-size:14px}.cuprins .on{background:var(--yel);border-radius:10px;font-weight:600}
+@media(max-width:760px){.doua,.doua.egal{grid-template-columns:minmax(0,1fr)}.pas li{grid-template-columns:minmax(0,1fr)}.lectie section{padding:34px 0}.titlu{padding-bottom:26px}}
+/* Cu video: clipul în stânga, ideea și activitatea în dreapta */
+.doua.clip{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.clip #activ{margin-top:20px}
+video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:18px;background:#fff}video:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:760px){.doua.clip{grid-template-columns:minmax(0,1fr)}.clip>div:first-child{max-width:380px;width:100%;margin:auto}}

@@ -20,6 +20,8 @@ Fișele PDF au comanda **`/fise`** (`.claude/skills/fise/`): „fă fișa pentru
 
 Instagramul are comanda **`/instagram`** (`.claude/skills/instagram/`): „pregătește 011 pentru Instagram” (copertă, video pe site, probă), „programează 011 pe Instagram mâine la 12”, „a mers publicarea?”, „schimbă bio-ul”. Publicarea o face tot Agentul 10, doar la cerere.
 
+YouTube are **`/youtube`**, iar Facebook **`/facebook`** (`.claude/skills/`): „programează 010 pe YouTube”, „verifică Facebookul”, „schimbă bannerul”, „fă o postare pe Facebook despre fișe”. Publicarea trece prin Agenții 9 și 10, doar la cerere.
+
 ## Agenții (subagenți în `.claude/agents/`)
 | # | Agent | Rol | Predă |
 |---|---|---|---|
@@ -63,6 +65,8 @@ recorder/subtitrari.mjs   subtitrările din 03-subtitrari.txt, sincronizate pe v
 recorder/youtube.mjs      publicare YouTube (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --privat | --public)
 recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --acum; --doar instagram|facebook)
 recorder/youtube-canal.mjs personalizarea canalului YouTube: banner, descriere, cuvinte-cheie, liste de redare (fără argumente: arată ce s-ar schimba; --aplica, doar la cererea utilizatorului). Clip nou: numărul în LISTE
+recorder/postare-facebook.mjs postare cu imagine pe pagina de Facebook (implicit simulare; --publica doar la cererea utilizatorului)
+recorder/stare-canale.mjs  ce e public și programat pe YouTube, Facebook și Instagram, cu problemele găsite; doar citește
 recorder/statistici.mjs   statisticile YouTube, Instagram, Facebook (fără argumente: tabel; --scrie: în jurnal + analiza/statistici.json; --programeaza: zilnic la 20:00). TikTok: manual
 recorder/comentarii.mjs   răspunsuri la comentarii YouTube/Instagram/Facebook, semi-automat: --citeste → Claude propune răspunsuri → --lista → --aproba N|toate → --posteaza. Nimic fără aprobarea utilizatorului
 recorder/instagram.mjs     imaginile profilului de Instagram (coperte Reels, Highlights, story-uri) → instagram/; la clip nou: un rând în COPERTE, rulezi cu NNN, apoi npx wrangler deploy; meta.mjs pune coperta și pe Instagram (de pe isoscel.com/coperte/NNN.jpg), și pe Facebook (din site/coperte/). Și video-ul trebuie să fie pe site înainte de ora programată: meta.mjs <clip> --pe-site, apoi deploy Textele de profil: instagram/profil.md

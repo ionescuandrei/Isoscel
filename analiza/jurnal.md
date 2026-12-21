@@ -9,25 +9,25 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 001-isoscel-40 | Instagram | 2026-12-21 12:00 | | | | | | | | | programat |
 | 001-isoscel-40 | Facebook | 2026-12-21 12:00 | | | | | | | | | programat |
 | 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s |
-| 002-triunghi-3-4-8 | Shorts | 2026-12-20 12:00 | | | | | | | | | programat |
+| 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | | | | | | | | | publicat |
 | 002-triunghi-3-4-8 | Instagram | 2026-12-24 12:00 | | | | | | | | | programat |
-| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 | | | | | | | | | programat |
+| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 | | | | | | | | | publicat |
 | 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s |
-| 003-patrat-dreptunghi | Shorts | 2026-12-19 12:00 | | | | | | | | | programat |
+| 003-patrat-dreptunghi | Shorts | 2026-12-17 12:00 | | | | | | | | | publicat |
 | 003-patrat-dreptunghi | Instagram | 2026-12-25 12:00 | | | | | | | | | programat |
-| 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 | | | | | | | | | programat |
+| 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 | | | | | | | | | publicat |
 | 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s |
-| 004-ordinea-operatiilor | Shorts | 2026-12-18 12:00 | | | | | | | | | programat |
+| 004-ordinea-operatiilor | Shorts | 2026-12-16 12:00 | | | | | | | | | publicat |
 | 004-ordinea-operatiilor | Instagram | 2026-12-26 12:00 | | | | | | | | | programat |
-| 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 | | | | | | | | | programat |
+| 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 | | | | | | | | | publicat |
 | 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s |
 | 005-procente-10 | Shorts | 2026-12-16 18:00 | Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel? | 1149 |  |  |  | 2 |  |  | publicat |
 | 005-procente-10 | Instagram | 2026-12-27 12:00 | | | | | | | | | programat |
-| 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | programat |
+| 005-procente-10 | Facebook | 2026-12-17 12:00 | | | | | | | | | publicat |
 | 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s |
 | 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1082 |  |  |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | Instagram | 2026-12-28 12:00 | | | | | | | | | programat |
-| 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | programat |
+| 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 | | | | | | | | | publicat |
 | 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  |  |  |  |  |  |  |  | publicat |
 | 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | | | | | | | | | programat |
 | 007-en-ordinea-operatiilor | Instagram | 2026-12-22 12:00 | | | | | | | | | programat |
@@ -40,6 +40,10 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Instagram | 2026-12-29 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Facebook | 2026-12-24 12:00 | | | | | | | | | programat |
+| 010-impartire-la-jumatate | TikTok | | | | | | | | | | de publicat |
+| 010-impartire-la-jumatate | Shorts | | | | | | | | | | de publicat |
+| 010-impartire-la-jumatate | Instagram | 2026-12-21 09:35 | | | | | | | | | publicat |
+| 010-impartire-la-jumatate | Facebook | 2026-12-21 09:33 | | | | | | | | | publicat |
 
 ## Analiză 16.12.2026
 

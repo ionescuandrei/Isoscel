@@ -29,6 +29,7 @@ Comenzile se rulează din rădăcina proiectului. Fără argumente: rulezi Modul
 7. **Raportul:** ora, linkul copertei și amintirea că laptopul trebuie să fie pornit, cu utilizatorul conectat.
 
 ## Mod B: verifică
+0. `node recorder/stare-canale.mjs instagram`: ce e public pe cont, ce așteaptă și problemele găsite.
 1. Sarcinile rămase (PowerShell): `Get-ScheduledTask | Where-Object TaskName -like 'Isoscel Instagram*' | Get-ScheduledTaskInfo | Select-Object TaskName, NextRunTime, LastRunTime, LastTaskResult`.
 2. Pentru fiecare clip a cărui oră a trecut: starea din `export/meta.json` și finalul din `export/meta-log.txt`. Reușit înseamnă `INSTAGRAM: publicat: <link>`; o sarcină care a rulat nu e o dovadă.
 3. La clipurile programate rulezi `--simulare --din-nou --doar instagram --acum` și cauți `ATENȚIE` sau `Coperta Instagram lipsește`.

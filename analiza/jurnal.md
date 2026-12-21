@@ -44,7 +44,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 010-impartire-la-jumatate | Shorts | 2026-12-22 18:00 | | | | | | | | | programat |
 | 010-impartire-la-jumatate | Instagram | 2026-12-21 09:35 | | | | | | | | | publicat |
 | 010-impartire-la-jumatate | Facebook | 2026-12-21 09:33 | | | | | | | | | publicat |
-| 011-inmultire-zecimale | TikTok | | | | | | | | | | de publicat |
+| 011-inmultire-zecimale | TikTok | 2026-12-21 12:30 | | | | | | | | | publicat; test de început, de citit la 48 h: 23.12, 12:30 |
 | 011-inmultire-zecimale | Shorts | 2026-12-23 18:00 | | | | | | | | | programat |
 | 011-inmultire-zecimale | Instagram | 2026-12-23 18:00 | | | | | | | | | programat |
 | 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 | | | | | | | | | programat |

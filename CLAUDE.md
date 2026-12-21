@@ -16,6 +16,8 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 - „Analiză 001-... cu <metrici>”: metricile ajung în jurnal, iar Agentul 6 trage concluzii.
 - Subiect vag: Agentul 1 propune 2–3 opțiuni concrete și se cere confirmarea înainte de producție.
 
+Lansarea cap-coadă are comanda **`/lanseaza`** (`.claude/skills/lanseaza/`): „/lanseaza <subiect> miercuri 18:00” (producție, pachetul TikTok în Drive, programare pe YouTube, Instagram și Facebook), „pachet 012”, „statistici” (capturile TikTok din Drive ajung în jurnal). Se oprește de două ori: la subiect și la ascultarea clipului, înainte de programare.
+
 Fișele PDF au comanda **`/fise`** (`.claude/skills/fise/`): „fă fișa pentru <subiect>”, „continuă fișa <slug>”, „corectează fișa <slug>”. Fluxul: Agentul 11 → Agentul 3 (max 3 runde, până la APROBAT) → publicare pe isoscel.com și commit. Pe GitHub se trimite doar la cerere.
 
 Instagramul are comanda **`/instagram`** (`.claude/skills/instagram/`): „pregătește 011 pentru Instagram” (copertă, video pe site, probă), „programează 011 pe Instagram mâine la 12”, „a mers publicarea?”, „schimbă bio-ul”. Publicarea o face tot Agentul 10, doar la cerere.
@@ -66,6 +68,7 @@ recorder/youtube.mjs      publicare YouTube (--autorizare o dată; <clip> --simu
 recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --acum; --doar instagram|facebook)
 recorder/youtube-canal.mjs personalizarea canalului YouTube: banner, descriere, cuvinte-cheie, liste de redare (fără argumente: arată ce s-ar schimba; --aplica, doar la cererea utilizatorului). Clip nou: numărul în LISTE
 recorder/postare-facebook.mjs postare cu imagine pe pagina de Facebook (implicit simulare; --publica doar la cererea utilizatorului)
+recorder/pachet-tiktok.mjs  textul de lipit pe TikTok + comentariul de fixat (export/tiktok.txt); /lanseaza îl urcă în Drive lângă video
 recorder/stare-canale.mjs  ce e public și programat pe YouTube, Facebook și Instagram, cu problemele găsite; doar citește
 recorder/statistici.mjs   statisticile YouTube, Instagram, Facebook (fără argumente: tabel; --scrie: în jurnal + analiza/statistici.json; --programeaza: zilnic la 20:00). TikTok: manual
 recorder/comentarii.mjs   răspunsuri la comentarii YouTube/Instagram/Facebook, semi-automat: --citeste → Claude propune răspunsuri → --lista → --aproba N|toate → --posteaza. Nimic fără aprobarea utilizatorului
@@ -76,6 +79,7 @@ fise/NNN/fisa.html       sursa unei fișe PDF; node recorder/fisa.mjs <fisa.html
 recorder/site.mjs         adresa site-ului; youtube.mjs și meta.mjs pun linia „Fișe gratuite…” în fiecare descriere
 recorder/link-descrieri.mjs  adaugă linia site-ului în descrierile deja încărcate pe YouTube și Facebook (--simulare întâi)
 analiza/jurnal.md        metricile clipurilor publicate (le completează utilizatorul)
+analiza/capturi-citite.json capturile TikTok din Drive deja trecute în jurnal
 analiza/lectii.md        lecții învățate, citite înainte de fiecare clip nou
 ```
 Clipul de referință, complet: `clipuri/001-isoscel-40/`.

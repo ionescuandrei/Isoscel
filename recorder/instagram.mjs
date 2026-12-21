@@ -1,0 +1,117 @@
+// Imaginile profilului de Instagram: copertele Reels (9:16, conținutul în decupajul 3:4 din grilă), copertele Highlights și story-urile lor.
+// Folosire: node recorder/instagram.mjs            generează tot în instagram/{coperte,highlights,stories} + previzualizare.png
+//           node recorder/instagram.mjs 010        doar coperta clipului 010 (+ previzualizarea)
+// Copertele ajung și în site/coperte/NNN.jpg; după npx wrangler deploy, meta.mjs le pune singur pe Reels.
+// Clip nou: se adaugă un rând în COPERTE. Textele și numerele se iau din 01-script.md aprobat, fără răspuns pe copertă.
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { launch } from './browser.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'instagram');
+const HARTIE = { fond: '#fdfdfb', g1: '#dfe8f4', g2: '#c6d6ec', cern: '#15171c', caseta: '#fff', rosu: '#ef3b2c', alb: '#1a5cff', gri: '#5b606b', pil: '#15171c', pilT: '#fff' };
+const TABLA = { fond: '#15171c', g1: '#1f232b', g2: '#2b313c', cern: '#f4f5f7', caseta: '#1d2027', rosu: '#ff6a5a', alb: '#7fa6ff', gri: '#b4bac6', pil: '#ffd92e', pilT: '#15171c' };
+
+const T = (x, y, s, t, f, extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" fill="${f}" ${extra}>${t}</text>`;
+const L = (x1, y1, x2, y2, c, w = 12) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const caseta = (p, y, h) => `<rect x="80" y="${y}" width="920" height="${h}" rx="36" fill="${p.caseta}" stroke="${p.cern}" stroke-width="10"/>`;
+// Liniuță de egalitate, perpendiculară pe mijlocul segmentului.
+const tic = (x1, y1, x2, y2, c, r = 26) => { const d = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / d * r, ny = (x2 - x1) / d * r, mx = (x1 + x2) / 2, my = (y1 + y2) / 2; return L(mx - nx, my - ny, mx + nx, my + ny, c, 10); };
+const variante = (p, v) => v.map((t, i) => { const x = i % 2 ? 560 : 80, y = 1070 + (i >> 1) * 145;
+  return `<rect x="${x}" y="${y}" width="440" height="120" rx="24" fill="${p.caseta}" stroke="${p.gri}" stroke-width="4"/>${T(x + 220, y + 80, 58, `<tspan fill="${p.alb}">${'ABCD'[i]})</tspan> ${t}`, p.cern)}`; }).join('');
+
+const COPERTE = [
+  { id: '001', serie: 'Capcane de geometrie', titlu: ['Isoscel, cu un', 'unghi de 40°'], jos: 'Celelalte două?', fig: p => {
+    const A = [540, 850], B = [270, 1330], C = [810, 1330];
+    return `<path d="M${A}L${B}L${C}Z" fill="${p.caseta}" stroke="${p.cern}" stroke-width="12" stroke-linejoin="round"/>` + L(...A, ...B, p.alb) + L(...A, ...C, p.alb)
+      + tic(...A, ...B, p.alb) + tic(...A, ...C, p.alb) + T(540, 1030, 84, '?', p.rosu) + T(372, 1300, 84, '?', p.rosu) + T(708, 1300, 84, '?', p.rosu); } },
+  { id: '002', serie: 'Capcane de geometrie', titlu: ['Triunghi de', '3, 4 și 8 cm'], jos: 'Se poate desena?', fig: p => { // la scară: 100 px = 1 cm
+    const s = (y, n, c) => L(140, y, 140 + n * 100, y, c, 18) + L(140, y - 24, 140, y + 24, c, 10) + L(140 + n * 100, y - 24, 140 + n * 100, y + 24, c, 10) + T(140 + n * 50, y - 42, 66, n + ' cm', c);
+    return s(960, 3, p.alb) + s(1140, 4, p.alb) + s(1320, 8, p.rosu); } },
+  { id: '003', serie: 'Capcane de geometrie', titlu: ['Pătratul', 'e dreptunghi?'], jos: 'Tu ce spui?', fig: p => {
+    const a = 320, b = 850, c = 760, d = 1290, m = 48, q = (x, y, sx, sy) => `<path d="M${x + sx * m} ${y}V${y + sy * m}H${x}" fill="none" stroke="${p.cern}" stroke-width="8"/>`;
+    return `<rect x="${a}" y="${b}" width="440" height="440" fill="${p.caseta}" stroke="${p.rosu}" stroke-width="14" stroke-linejoin="round"/>`
+      + tic(a, b, c, b, p.rosu) + tic(c, b, c, d, p.rosu) + tic(a, d, c, d, p.rosu) + tic(a, b, a, d, p.rosu) + q(a, b, 1, 1) + q(c, b, -1, 1) + q(a, d, 1, -1) + q(c, d, -1, -1); } },
+  { id: '004', serie: 'Capcane de aritmetică', titlu: ['Ordinea', 'operațiilor'], jos: 'Tu cât obții?', fig: p => caseta(p, 920, 320)
+    + T(540, 1128, 132, `8 <tspan fill="${p.alb}">−</tspan> 3 <tspan fill="${p.alb}">+</tspan> 2 = <tspan fill="${p.rosu}">?</tspan>`, p.cern) },
+  { id: '005', serie: 'Capcane de aritmetică', titlu: ['Scumpit,', 'apoi ieftinit'], jos: 'Costă la fel?', fig: p => caseta(p, 860, 440)
+    + T(540, 1020, 120, '100 lei', p.cern) + T(330, 1210, 110, '+10%', p.alb) + T(750, 1210, 110, '−10%', p.rosu) },
+  { id: '006', serie: 'Capcane de aritmetică', titlu: ['Același', 'rezultat?'], jos: 'Tu ce spui?', fig: p => { const pt = `<tspan font-size="84" dy="-62">2</tspan>`;
+    return caseta(p, 830, 250) + caseta(p, 1120, 250) + T(540, 1008, 150, '−3' + pt, p.cern) + T(540, 1298, 150, `<tspan fill="${p.rosu}">(</tspan>−3<tspan fill="${p.rosu}">)</tspan>${pt}`, p.cern); } },
+  { id: '007', serie: 'Tip EN · Subiectul I.1', en: 1, titlu: ['Ordinea', 'operațiilor'], jos: 'Pe care o încercuiești?', fig: p => caseta(p, 790, 230)
+    + T(540, 945, 112, `45 − 3<tspan font-size="64" dy="-44">2</tspan><tspan dy="44"> · 4 : 6</tspan>`, p.cern) + variante(p, ['6', '24', '39', '41']) },
+  { id: '008', serie: 'Tip EN · Subiectul II.3', en: 1, titlu: ['Isoscel,', 'perimetrul 36 cm'], jos: 'Cât e AB?', fig: p => { // la scară: baza 10, laturile 13, înălțimea 12
+    const A = [540, 860], B = [360, 1292], C = [720, 1292];
+    return `<path d="M${A}L${B}L${C}Z" fill="${p.caseta}"/>` + L(...B, ...C, p.cern) + L(...A, ...C, p.alb) + L(...A, ...B, p.rosu, 16) + tic(...A, ...B, p.rosu) + tic(...A, ...C, p.alb)
+      + T(540, 836, 58, 'A', p.cern) + T(316, 1312, 58, 'B', p.cern) + T(764, 1312, 58, 'C', p.cern) + T(370, 1070, 100, '?', p.rosu) + T(540, 1372, 60, '10 cm', p.cern); } },
+  { id: '009', serie: 'Tip EN · Subiectul I.2', en: 1, titlu: ['6 caiete', 'costă 42 de lei'], jos: 'Cât costă 2?', fig: p => {
+    const c = (x, y, col) => `<rect x="${x}" y="${y}" width="116" height="156" rx="12" fill="${p.caseta}" stroke="${col}" stroke-width="9"/>` + [0, 1, 2, 3].map(i => L(x - 12, y + 30 + i * 32, x + 12, y + 30 + i * 32, col, 7)).join('');
+    return [0, 1, 2, 3, 4, 5].map(i => c(112 + i * 148, 850, p.alb)).join('') + c(270, 1160, p.rosu) + c(418, 1160, p.rosu) + T(720, 1278, 116, `= <tspan fill="${p.rosu}">?</tspan>`, p.cern); } },
+  { id: '010', serie: 'Capcane de aritmetică', titlu: ['Împărțit la', 'o jumătate'], jos: 'Tu cât obții?', fig: p => caseta(p, 870, 420)
+    + T(290, 1128, 160, '6', p.alb) + T(415, 1122, 140, ':', p.cern) + T(540, 1050, 130, '1', p.alb) + L(482, 1082, 598, 1082, p.alb) + T(540, 1220, 130, '2', p.alb) + T(690, 1128, 140, '=', p.cern) + T(820, 1132, 160, '?', p.rosu) },
+];
+
+// Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.
+const semn = (cx, y, h, c, m) => { const w = h * .68, A = [cx, y], B = [cx - w, y + h], C = [cx + w, y + h];
+  return `<path d="M${A}L${B}L${C}Z" fill="none" stroke="${c}" stroke-width="${h * .13}" stroke-linejoin="round"/>` + tic(...A, ...B, m, h * .13).replace(/stroke-width="10"/, `stroke-width="${h * .06}"`) + tic(...A, ...C, m, h * .13).replace(/stroke-width="10"/, `stroke-width="${h * .06}"`); };
+const semnatura = (p, y) => semn(438, y - 44, 44, '#f5b800', p.cern) + `<text x="488" y="${y}" font-size="50" fill="${p.cern}">isoscel</text>`;
+const marker = (y, t, s = 70) => { const w = Math.min(960, t.length * s * .6 + 90); return `<g transform="rotate(-2 540 ${y})"><rect x="${540 - w / 2}" y="${y - 54}" width="${w}" height="108" rx="14" fill="#ffd92e"/>${T(540, y + s * .35, s, t, '#15171c')}</g>`; };
+const pilula = (p, y, t) => { const w = t.length * 23 + 80; return `<rect x="${540 - w / 2}" y="${y}" width="${w}" height="80" rx="40" fill="${p.pil}"/>${T(540, y + 54, 38, t, p.pilT, 'style="font-weight:600"')}`; };
+const foaie = (p, corp) => `<svg viewBox="0 0 1080 1920"><defs><pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="${p.g1}" stroke-width="2"/></pattern>
+<pattern id="G" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M300 0H0V300" fill="none" stroke="${p.g2}" stroke-width="3"/></pattern></defs>
+<rect width="1080" height="1920" fill="${p.fond}"/><rect width="1080" height="1920" fill="url(#g)"/><rect width="1080" height="1920" fill="url(#G)"/>${corp}</svg>`;
+
+const coperta = c => { const p = c.en ? TABLA : HARTIE, s = Math.min(124, 1480 / Math.max(...c.titlu.map(t => t.length)));
+  return foaie(p, pilula(p, 310, c.serie) + T(540, 540, s, c.titlu[0], p.cern) + T(540, 540 + s * 1.12, s, c.titlu[1], p.cern) + c.fig(p) + marker(1480, c.jos) + semnatura(p, 1625)); };
+
+// Highlights: Instagram arată doar cercul din centru; simbolul stă în raza de ~260 px.
+const Y = '#ffd92e', W = '#f4f5f7';
+const HIGHLIGHTS = {
+  'fise': `<path d="M400 760H600L690 850V1160H400Z" fill="none" stroke="${Y}" stroke-width="26" stroke-linejoin="round"/><path d="M600 760V850H690" fill="none" stroke="${Y}" stroke-width="20" stroke-linejoin="round"/>` + L(460, 930, 630, 930, W, 20) + L(460, 1005, 630, 1005, W, 20) + L(460, 1080, 570, 1080, W, 20),
+  'en-2027': T(540, 1030, 210, 'EN', Y) + L(410, 1090, 670, 1090, W, 20),
+  'capcane': semn(540, 760, 380, Y, Y).replace(/<line.*$/, '') + `<text x="540" y="1100" text-anchor="middle" font-size="230" fill="${W}">!</text>`,
+  'parinti': `<circle cx="470" cy="850" r="72" fill="none" stroke="${Y}" stroke-width="26"/><path d="M330 1140V1090a140 120 0 0 1 280 0V1140" fill="none" stroke="${Y}" stroke-width="26" stroke-linecap="round"/><circle cx="700" cy="960" r="48" fill="none" stroke="${W}" stroke-width="22"/><path d="M668 1140V1130a62 62 0 0 1 104 -34V1140" fill="none" stroke="${W}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+// Story-uri: textul între y 270 și 1560; locul stickerului de link rămâne gol.
+const rand = (p, y, t, c = p.cern, s = 50) => `<text x="130" y="${y}" font-size="${s}" fill="${c}" style="font-weight:600">${t}</text>`;
+const loc = p => `<path d="M540 1290V1370M505 1338L540 1374L575 1338" fill="none" stroke="${p.rosu}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+const STORIES = {
+  'fise': (p => foaie(p, pilula(p, 300, 'Gratuit, în PDF') + T(540, 520, 118, 'Fișe cu', p.cern) + T(540, 655, 118, 'rezolvări', p.cern)
+    + caseta(p, 760, 430) + ['Capcane de aritmetică', 'Capcane de geometrie', 'Tipul de EN, Subiectul I'].map((t, i) => `<circle cx="160" cy="${863 + i * 115}" r="16" fill="${p.alb}"/><text x="205" y="${880 + i * 115}" font-size="52" fill="${p.cern}">${t}</text>`).join('') + loc(p) + semnatura(p, 1640)))(HARTIE),
+  'en-2027': (p => foaie(p, pilula(p, 300, 'Clasa a 8-a · matematică') + T(540, 510, 104, 'Cum arată', p.cern) + T(540, 630, 104, 'subiectul de EN', p.cern)
+    + [['I', '6 itemi grilă', '30 p'], ['II', '6 itemi grilă', '30 p'], ['III', '6 probleme', '30 p'], ['+', 'din oficiu', '10 p']].map(([a, b, c], i) => { const y = 730 + i * 145;
+      return `<rect x="80" y="${y}" width="920" height="120" rx="24" fill="${p.caseta}" stroke="${p.gri}" stroke-width="4"/>${T(165, y + 82, 60, a, Y)}<text x="260" y="${y + 80}" font-size="54" fill="${p.cern}">${b}</text><text x="950" y="${y + 80}" text-anchor="end" font-size="54" fill="${p.alb}">${c}</text>`; }).join('')
+    + marker(1400, 'Timp de lucru: 2 ore', 62) + T(540, 1510, 34, 'După modelul oficial CNCE, 2026–2027', p.gri, 'style="font-weight:600"') + semnatura(p, 1640)))(TABLA),
+  'parinti': (p => foaie(p, pilula(p, 300, 'Pentru părinți') + T(540, 520, 100, 'Cum îl ajuți', p.cern) + T(540, 640, 100, 'în 3 pași', p.cern) + caseta(p, 750, 460)
+    + rand(p, 860, `<tspan fill="${p.rosu}">1.</tspan> Oprește clipul la întrebare.`) + rand(p, 990, `<tspan fill="${p.rosu}">2.</tspan> Lasă-l să răspundă singur.`) + rand(p, 1120, `<tspan fill="${p.rosu}">3.</tspan> Continuați împreună, apoi fișa.`) + loc(p) + semnatura(p, 1640)))(HARTIE),
+};
+
+// Postarea fixată pe Facebook (4:5): se desenează pe foaia 9:16 și se decupează y 0–1350.
+const FACEBOOK = (p => foaie(p, pilula(p, 80, 'Pentru părinți și elevi, clasele 5–8') + T(540, 300, 112, 'Fișe gratuite', p.cern) + T(540, 425, 112, 'cu rezolvări', p.cern)
+  + caseta(p, 510, 430) + ['Capcane de aritmetică', 'Capcane de geometrie', 'Tipul de EN, Subiectul I'].map((t, i) => `<circle cx="160" cy="${613 + i * 115}" r="16" fill="${p.alb}"/><text x="205" y="${630 + i * 115}" font-size="52" fill="${p.cern}">${t}</text>`).join('') + marker(1070, 'isoscel.com', 88) + semnatura(p, 1255)))(HARTIE);
+
+const font = [400, 600, 800].flatMap(g => [['latin-ext', 'U+0100-02BA,U+1E00-1EFF,U+20A0-20C0'], ['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-2215']].map(([n, r]) =>
+  `@font-face{font-family:Lexend;font-weight:${g};src:url(data:font/woff2;base64,${readFileSync(join(ROOT, `site/fonts/lexend-${n}-${g}-normal.woff2`)).toString('base64')}) format("woff2");unicode-range:${r}}`)).join('\n');
+const pagina = (corp, css = '') => `<!DOCTYPE html><html lang="ro"><meta charset="utf-8"><style>${font}\nhtml,body{margin:0}svg{display:block;width:100%}text{font-family:Lexend;font-weight:800;white-space:pre}${css}</style>${corp}</html>`;
+
+const doar = process.argv[2];
+if (doar && !COPERTE.some(c => c.id === doar)) { console.error(`Nu există coperta ${doar} în COPERTE.`); process.exit(1); }
+const browser = await launch();
+try {
+  const page = await browser.newPage();
+  const poza = async (html, f, w, h, jpg) => { mkdirSync(dirname(f), { recursive: true }); await page.setViewport({ width: w, height: h, deviceScaleFactor: 1 });
+    const tmp = join(OUT, '.tmp.html'); writeFileSync(tmp, html); await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' }); await page.evaluate(() => document.fonts.ready.then(() => 0)); await page.screenshot({ path: f });
+    if (jpg) { mkdirSync(dirname(jpg), { recursive: true }); await page.screenshot({ path: jpg, type: 'jpeg', quality: 92 }); } rmSync(tmp); console.log(f); };
+  for (const c of COPERTE) if (!doar || c.id === doar) await poza(pagina(coperta(c)), join(OUT, 'coperte', c.id + '.png'), 1080, 1920, join(ROOT, 'site/coperte', c.id + '.jpg'));
+  if (!doar) {
+    for (const [n, d] of Object.entries(HIGHLIGHTS)) await poza(pagina(foaie({ ...TABLA, g1: '#15171c', g2: '#15171c' }, d)), join(OUT, 'highlights', n + '.png'), 1080, 1920);
+    for (const [n, s] of Object.entries(STORIES)) await poza(pagina(s), join(OUT, 'stories', n + '.png'), 1080, 1920);
+  }
+  if (!doar) await poza(pagina(FACEBOOK), join(ROOT, 'facebook', 'postare-fixata.png'), 1080, 1350);
+  // Previzualizare: decupajele reale (cerc, 3:4), în ordinea programării, cele mai noi primele.
+  const ordine = ['009', '006', '005', '004', '003', '002', '008', '007', '001', '010'];
+  const noi = COPERTE.map(c => c.id).filter(i => !ordine.includes(i)).reverse();
+  const img = f => pathToFileURL(join(OUT, f)).href;
+  await poza(pagina(`<div class="h">${Object.keys(HIGHLIGHTS).map(n => `<i style="background-image:url(${img('highlights/' + n + '.png')})"></i>`).join('')}</div><div class="g">${[...noi, ...ordine].map(i => `<b style="background-image:url(${img('coperte/' + i + '.png')})"></b>`).join('')}</div>`,
+    'body{background:#fff}.h{display:flex;gap:40px;padding:30px}.h i{width:180px;height:180px;border-radius:50%;background-size:180px;background-position:center}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.g b{aspect-ratio:3/4;background-size:cover;background-position:center}'), join(OUT, 'previzualizare.png'), 1080, 240 + 480 * Math.ceil(COPERTE.length / 3));
+} finally { await browser.close(); }

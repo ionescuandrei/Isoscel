@@ -18,6 +18,8 @@ Comanda principală este **`/productie`** (orchestratorul din `.claude/skills/pr
 
 Fișele PDF au comanda **`/fise`** (`.claude/skills/fise/`): „fă fișa pentru <subiect>”, „continuă fișa <slug>”, „corectează fișa <slug>”. Fluxul: Agentul 11 → Agentul 3 (max 3 runde, până la APROBAT) → publicare pe isoscel.com și commit. Pe GitHub se trimite doar la cerere.
 
+Instagramul are comanda **`/instagram`** (`.claude/skills/instagram/`): „pregătește 011 pentru Instagram” (copertă, video pe site, probă), „programează 011 pe Instagram mâine la 12”, „a mers publicarea?”, „schimbă bio-ul”. Publicarea o face tot Agentul 10, doar la cerere.
+
 ## Agenții (subagenți în `.claude/agents/`)
 | # | Agent | Rol | Predă |
 |---|---|---|---|
@@ -60,8 +62,10 @@ recorder/voce.mjs         voce ElevenLabs (--voci, --text, --scena N, --simulare
 recorder/subtitrari.mjs   subtitrările din 03-subtitrari.txt, sincronizate pe voce și arse în video (+ export/subtitrari.srt)
 recorder/youtube.mjs      publicare YouTube (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --privat | --public)
 recorder/meta.mjs         publicare Instagram + Facebook (--autorizare o dată; <clip> --simulare; --la "AAAA-LL-ZZ HH:MM" | --acum; --doar instagram|facebook)
+recorder/youtube-canal.mjs personalizarea canalului YouTube: banner, descriere, cuvinte-cheie, liste de redare (fără argumente: arată ce s-ar schimba; --aplica, doar la cererea utilizatorului). Clip nou: numărul în LISTE
 recorder/statistici.mjs   statisticile YouTube, Instagram, Facebook (fără argumente: tabel; --scrie: în jurnal + analiza/statistici.json; --programeaza: zilnic la 20:00). TikTok: manual
 recorder/comentarii.mjs   răspunsuri la comentarii YouTube/Instagram/Facebook, semi-automat: --citeste → Claude propune răspunsuri → --lista → --aproba N|toate → --posteaza. Nimic fără aprobarea utilizatorului
+recorder/instagram.mjs     imaginile profilului de Instagram (coperte Reels, Highlights, story-uri) → instagram/; la clip nou: un rând în COPERTE, rulezi cu NNN, apoi npx wrangler deploy; meta.mjs pune coperta și pe Instagram (de pe isoscel.com/coperte/NNN.jpg), și pe Facebook (din site/coperte/). Și video-ul trebuie să fie pe site înainte de ora programată: meta.mjs <clip> --pe-site, apoi deploy Textele de profil: instagram/profil.md
 serii/*.md               brief-urile de serie (de exemplu en-clasa-8.md); Agentul 1 le citește înainte de fiecare episod
 site/                    site-ul static cu fișele PDF gratuite (https://isoscel.com; adresa veche isoscel.soscel.workers.dev rămâne activă; publicare: npx wrangler deploy; vezi site/README.md)
 fise/NNN/fisa.html       sursa unei fișe PDF; node recorder/fisa.mjs <fisa.html> → PDF + previzualizare; poartă: 02-audit.md APROBAT, apoi copie în site/fise/

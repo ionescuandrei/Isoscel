@@ -9,14 +9,20 @@
 //   Instagram: API-ul nu are programare. Scriptul creează o sarcină în Task Scheduler (Windows) care publică la ora aleasă:
 //   laptopul trebuie să fie pornit și utilizatorul conectat; dacă e oprit, sarcina rulează la prima pornire.
 // Textul: titlul + descrierea variantei recomandate din 04-distributie.md + hashtag-urile (linia „Reels:”, altfel „TikTok:”).
+// Coperta Instagram: https://isoscel.com/coperte/NNN.jpg (din recorder/instagram.mjs, apoi npx wrangler deploy). Fără ea, clipul se publică oricum.
+// Coperta Facebook: același fișier, din site/coperte/NNN.jpg, pus după încărcare.
+//   --coperta: (re)pune coperta pe Reel-ul de Facebook deja încărcat al clipului, publicat sau programat; nu publică nimic.
+// Video-ul Instagram: Meta refuză încărcarea directă (ProcessingFailedError), așa că Instagram îl ia de la https://isoscel.com/video/NNN.mp4.
+//   --pe-site: copiază fișierul verificat la QA în site/video/NNN.mp4; apoi npx wrangler deploy. Se face înainte de ora programată.
+//   --proba: trimite video-ul și coperta la Instagram și așteaptă procesarea, fără să publice nimic.
 // Rezultatul: export/meta.json. Aplicația Meta: .meta-client.json {"app_id","app_secret"} (+ "config_id" la Facebook Login for Business); tokenurile: .meta-token.json. Niciunul nu ajunge pe GitHub.
 import { randomBytes } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync, appendFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINIE_SITE } from './site.mjs';
+import { LINIE_SITE, LINK_SITE } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = fileURLToPath(import.meta.url);
@@ -38,7 +44,7 @@ async function main() {
   if (flag('autorizare')) return autorizare(opt('pagina'), flag('fara-config'), flag('manual'));
   const codManual = opt('cod');
   if (codManual) return finalizareManuala(codManual);
-  const simulare = flag('simulare'), acum = flag('acum'), dinNou = flag('din-nou'), dinProgramare = flag('din-programare');
+  const simulare = flag('simulare'), acum = flag('acum'), dinNou = flag('din-nou'), dinProgramare = flag('din-programare'), proba = flag('proba'), peSite = flag('pe-site'), doarCoperta = flag('coperta');
   const la = opt('la'), doar = opt('doar'), varianta = Number(opt('varianta') || 0);
   const dir = argv[0] && resolve(argv[0]);
   if (!dir || !existsSync(join(dir, '04-distributie.md'))) throw new Error('Folosire: node recorder/meta.mjs clipuri/<clip> [--simulare] [--la "AAAA-LL-ZZ HH:MM"] [--doar instagram|facebook] [--acum]');
@@ -52,8 +58,18 @@ async function main() {
   const numit = qaTxt.find(l => l.startsWith('Fișier:'))?.match(/export\/([^\s)]+\.mp4)/)?.[1];
   const video = join(dir, 'export', numit || 'video-cu-voce.mp4');
   if (!existsSync(video)) throw new Error(`Lipsește fișierul verificat la QA: ${video}`);
+  if (peSite) {
+    const f = join(ROOT, 'site/video', nr(dir) + '.mp4');
+    mkdirSync(dirname(f), { recursive: true }); copyFileSync(video, f);
+    return log(`${video} → ${f}\nUrmează: npx wrangler deploy`);
+  }
   const rezF = join(dir, 'export', 'meta.json');
   const rez = existsSync(rezF) ? JSON.parse(readFileSync(rezF, 'utf8')) : {};
+  if (doarCoperta) {
+    if (!rez.facebook?.id) throw new Error('Clipul nu are un Reel de Facebook în export/meta.json.');
+    if (!await copertaFacebook(tokenuri(), rez.facebook.id, dir)) process.exitCode = 1;
+    return;
+  }
   for (const p of platforme) {
     const st = rez[p]?.stare;
     if (st && !dinNou && !(dinProgramare && p === 'instagram' && st === 'programat')) throw new Error(`Pe ${p} clipul e deja ${st}${rez[p].url ? ': ' + rez[p].url : ''}. Pentru a doua publicare: --din-nou.`);
@@ -69,6 +85,8 @@ async function main() {
   log(`Text (${text.length} caractere):\n${text}`);
   log(`Platforme: ${platforme.join(', ')}; ${t ? 'programat pentru ' + t.toLocaleString('ro-RO') : 'public acum'}`);
   log(`Video: ${video} (${(statSync(video).size / 1e6).toFixed(1)} MB)`);
+  const pub = platforme.includes('instagram') ? { video: await videoPeSite(dir, readFileSync(video)), cop: await coperta(dir) } : null;
+  if (platforme.includes('facebook')) log(existsSync(fisCoperta(dir)) ? `Coperta Facebook: ${fisCoperta(dir)}` : `Coperta Facebook lipsește (${fisCoperta(dir)}): Facebook va folosi un cadru din clip.`);
   if (simulare) {
     if (t && platforme.includes('instagram')) log('Instagram: s-ar crea o sarcină în Task Scheduler pentru ora aleasă (laptopul trebuie să fie pornit).');
     return log('SIMULARE: nimic nu s-a publicat.');
@@ -76,12 +94,14 @@ async function main() {
 
   const tok = tokenuri();
   const buf = readFileSync(video);
+  if (proba) { await instagram(tok, buf, text, pub, true); return log('PROBĂ: Instagram a procesat video-ul. Nimic nu s-a publicat.'); }
   const salveaza = () => writeFileSync(rezF, JSON.stringify(rez, null, 2));
 
   if (platforme.includes('facebook')) {
     rez.facebook = await facebook(tok, buf, text, t);
     salveaza();
     log(`FACEBOOK: ${rez.facebook.stare}${rez.facebook.programat ? ' pentru ' + new Date(rez.facebook.programat).toLocaleString('ro-RO') : ''}: ${rez.facebook.url}`);
+    await copertaFacebook(tok, rez.facebook.id, dir);
   }
   if (platforme.includes('instagram')) {
     if (t) {
@@ -89,7 +109,7 @@ async function main() {
       salveaza();
       log(`INSTAGRAM: programat pentru ${t.toLocaleString('ro-RO')} (sarcina „${rez.instagram.sarcina}” din Task Scheduler; laptopul trebuie să fie pornit).`);
     } else {
-      rez.instagram = await instagram(tok, buf, text);
+      rez.instagram = await instagram(tok, buf, text, pub);
       if (dinProgramare) stergeSarcina(numeSarcina(dir));
       salveaza();
       log(`INSTAGRAM: publicat: ${rez.instagram.url}`);
@@ -147,27 +167,77 @@ async function facebook(tok, buf, text, t) {
     programat: t ? t.toISOString() : null, incarcat: new Date().toISOString() };
 }
 
-// Instagram: container REELS cu încărcare resumable, așteptăm procesarea, apoi media_publish.
-async function instagram(tok, buf, text) {
-  const camp = { media_type: 'REELS', upload_type: 'resumable', caption: text, share_to_feed: 'true' };
+// Coperta e opțională: clipul e deja publicat sau programat, deci o eroare aici se anunță, dar nu oprește nimic.
+const fisCoperta = dir => join(ROOT, 'site/coperte', nr(dir) + '.jpg');
+async function copertaFacebook(tok, id, dir) {
+  if (!existsSync(fisCoperta(dir))) return false;
+  let motiv;
+  for (let i = 0; i < 4; i++) { // imediat după încărcare, Facebook poate să mai proceseze video-ul
+    if (i) await pauza(15000);
+    try {
+      const f = new FormData();
+      f.set('access_token', tok.page_token); f.set('is_preferred', 'true');
+      f.set('source', new Blob([readFileSync(fisCoperta(dir))], { type: 'image/jpeg' }), nr(dir) + '.jpg');
+      const r = await api(`${G}/${id}/thumbnails`, { method: 'POST', body: f, signal: AbortSignal.timeout(60000) });
+      if (r.success) { log(`Coperta Facebook: pusă pe ${id}.`); return true; }
+      motiv = JSON.stringify(r);
+    } catch (e) { motiv = e.message; if (e.cod === 3) break; }
+  }
+  log(`ATENȚIE: coperta Facebook nu s-a pus (${motiv}). Reel-ul e în regulă; reîncearcă doar coperta: node recorder/meta.mjs clipuri/${basename(dir)} --coperta`);
+  return false;
+}
+
+// Instagram: container REELS cu video_url (de rezervă: încărcare resumable), așteptăm procesarea, apoi media_publish.
+// Dacă Instagram refuză coperta, reluăm o dată fără ea: clipul programat nu trebuie să se piardă din cauza unei imagini.
+async function instagram(tok, buf, text, { video, cop }, proba) {
+  let r;
+  try { r = await pregateste(tok, buf, text, video, cop); }
+  catch (e) {
+    if (!cop || e.cod === 3 || e.inCurs) throw e;
+    log(`Cu copertă nu a mers (${e.message}). Reiau fără copertă.`);
+    r = await pregateste(tok, buf, text, video, null);
+  }
+  if (proba) return;
+  const m = await post(`${G}/${tok.ig_id}/media_publish`, { creation_id: r.id, access_token: r.token });
+  const info = await api(`${G}/${m.id}?fields=permalink&access_token=${encodeURIComponent(r.token)}`).catch(() => ({}));
+  return { id: m.id, url: info.permalink || `https://www.instagram.com/${tok.ig_username || ''}`, cont: tok.ig_username, stare: 'publicat', publicat: new Date().toISOString() };
+}
+
+const nr = dir => basename(dir).slice(0, 3);
+// Adresa video-ului, doar dacă site-ul servește exact fișierul verificat la QA (comparat octet cu octet).
+async function videoPeSite(dir, buf) {
+  const url = `${LINK_SITE}/video/${nr(dir)}.mp4`;
+  const ok = await fetch(url, { signal: AbortSignal.timeout(60000) }).then(async r => r.ok && buf.equals(Buffer.from(await r.arrayBuffer())), () => false);
+  log(ok ? `Video Instagram: ${url}` : `ATENȚIE: ${url} lipsește sau e altă versiune. Rulează cu --pe-site, apoi npx wrangler deploy; altfel publicarea pe Instagram probabil eșuează.`);
+  return ok ? url : null;
+}
+
+// Adresa copertei, doar dacă site-ul chiar o servește ca JPEG.
+async function coperta(dir) {
+  const url = `${LINK_SITE}/coperte/${nr(dir)}.jpg`;
+  const ok = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(15000) }).then(r => r.ok && /image\/jpeg/.test(r.headers.get('content-type')), () => false);
+  log(ok ? `Coperta Instagram: ${url}` : `Coperta Instagram lipsește (${url}): Instagram va folosi un cadru din clip.`);
+  return ok ? url : null;
+}
+
+async function pregateste(tok, buf, text, video, cop) {
+  const camp = { media_type: 'REELS', ...(video ? { video_url: video } : { upload_type: 'resumable' }), caption: text, share_to_feed: 'true', ...(cop ? { cover_url: cop } : {}) };
   let token = tok.page_token, c;
   try { c = await post(`${G}/${tok.ig_id}/media`, { ...camp, access_token: token }); }
   catch (e) { // documentația Meta indică uneori tokenul de utilizator pentru acest pas
     if (!tok.user_token || ![190, 10, 200].includes(e.meta?.code)) throw e;
     token = tok.user_token; c = await post(`${G}/${tok.ig_id}/media`, { ...camp, access_token: token });
   }
-  await incarca(`https://rupload.facebook.com/ig-api-upload/${V}/${c.id}`, token, buf);
+  if (!video) await incarca(`https://rupload.facebook.com/ig-api-upload/${V}/${c.id}`, token, buf);
   let st;
-  for (let i = 0; i < 20; i++) { // până la ~5 minute
+  for (let i = 0; i < 40; i++) { // până la ~10 minute
     await pauza(15000);
     st = (await api(`${G}/${c.id}?fields=status_code,status&access_token=${encodeURIComponent(token)}`)).status_code;
     if (st === 'FINISHED') break;
     if (st === 'ERROR' || st === 'EXPIRED') throw new Error(`Instagram nu a putut procesa video-ul (${st}).`);
   }
-  if (st !== 'FINISHED') throw new Error('Instagram procesează încă video-ul după 5 minute. Reîncearcă mai târziu cu --doar instagram --acum.');
-  const m = await post(`${G}/${tok.ig_id}/media_publish`, { creation_id: c.id, access_token: token });
-  const info = await api(`${G}/${m.id}?fields=permalink&access_token=${encodeURIComponent(token)}`).catch(() => ({}));
-  return { id: m.id, url: info.permalink || `https://www.instagram.com/${tok.ig_username || ''}`, cont: tok.ig_username, stare: 'publicat', publicat: new Date().toISOString() };
+  if (st !== 'FINISHED') throw Object.assign(new Error('Instagram procesează încă video-ul după 10 minute. Reîncearcă mai târziu cu --doar instagram --acum.'), { inCurs: true });
+  return { id: c.id, token };
 }
 
 // Task Scheduler: o sarcină unică la ora aleasă, care rulează acest script cu --doar instagram --acum.

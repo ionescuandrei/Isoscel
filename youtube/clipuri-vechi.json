@@ -1,0 +1,111 @@
+[
+  {
+    "kind": "youtube#video",
+    "etag": "UiyiLo8XxVXr8NR4FHTNwx8008g",
+    "id": "LsgiggSBxrk",
+    "snippet": {
+      "publishedAt": "2026-12-14T20:40:34Z",
+      "channelId": "UCwW6-Jl_1WLg9MSogA7sjvw",
+      "title": "14 decembrie 2026",
+      "description": "",
+      "thumbnails": {
+        "default": {
+          "url": "https://i.ytimg.com/vi/LsgiggSBxrk/default.jpg",
+          "width": 120,
+          "height": 90
+        },
+        "medium": {
+          "url": "https://i.ytimg.com/vi/LsgiggSBxrk/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        "high": {
+          "url": "https://i.ytimg.com/vi/LsgiggSBxrk/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        "standard": {
+          "url": "https://i.ytimg.com/vi/LsgiggSBxrk/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        "maxres": {
+          "url": "https://i.ytimg.com/vi/LsgiggSBxrk/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "channelTitle": "ISOSCEL",
+      "categoryId": "22",
+      "liveBroadcastContent": "none",
+      "defaultLanguage": "ro",
+      "localized": {
+        "title": "14 decembrie 2026",
+        "description": ""
+      }
+    },
+    "status": {
+      "uploadStatus": "processed",
+      "privacyStatus": "public",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "madeForKids": false
+    }
+  },
+  {
+    "kind": "youtube#video",
+    "etag": "fEjD4n93IVY5Lm-4C7Izxdq1eB4",
+    "id": "APS0KBG6x_8",
+    "snippet": {
+      "publishedAt": "2026-12-14T17:00:15Z",
+      "channelId": "UCwW6-Jl_1WLg9MSogA7sjvw",
+      "title": "Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt?",
+      "description": "Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt?",
+      "thumbnails": {
+        "default": {
+          "url": "https://i.ytimg.com/vi/APS0KBG6x_8/default.jpg",
+          "width": 120,
+          "height": 90
+        },
+        "medium": {
+          "url": "https://i.ytimg.com/vi/APS0KBG6x_8/mqdefault.jpg",
+          "width": 320,
+          "height": 180
+        },
+        "high": {
+          "url": "https://i.ytimg.com/vi/APS0KBG6x_8/hqdefault.jpg",
+          "width": 480,
+          "height": 360
+        },
+        "standard": {
+          "url": "https://i.ytimg.com/vi/APS0KBG6x_8/sddefault.jpg",
+          "width": 640,
+          "height": 480
+        },
+        "maxres": {
+          "url": "https://i.ytimg.com/vi/APS0KBG6x_8/maxresdefault.jpg",
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "channelTitle": "ISOSCEL",
+      "categoryId": "22",
+      "liveBroadcastContent": "none",
+      "defaultLanguage": "ro",
+      "localized": {
+        "title": "Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt?",
+        "description": "Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt?"
+      }
+    },
+    "status": {
+      "uploadStatus": "processed",
+      "privacyStatus": "public",
+      "license": "youtube",
+      "embeddable": true,
+      "publicStatsViewable": true,
+      "madeForKids": true,
+      "selfDeclaredMadeForKids": true
+    }
+  }
+]

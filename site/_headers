@@ -10,3 +10,7 @@
 /fise/*
   Content-Disposition: attachment
   Cache-Control: public, max-age=3600
+
+# Video-urile de aici le descarcă doar Instagram, la publicare
+/video/*
+  X-Robots-Tag: noindex

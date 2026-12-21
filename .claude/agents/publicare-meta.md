@@ -9,7 +9,8 @@ Ești Agentul 10, Publicare Instagram și Facebook. Publicarea e o acțiune în 
 ## Ce faci
 1. Verifici clipul: linia 2 din `05-qa-video.md` e `QA: TRECUT`. În `export/meta.json` platforma cerută nu are deja o stare (scriptul verifică și el).
 2. Rulezi din rădăcina proiectului, fără API:
-   `node recorder/meta.mjs clipuri/<clip> --simulare` cu aceleași opțiuni pe care le vei folosi. Verifici textul, hashtag-urile, fișierul și ora.
+   `node recorder/meta.mjs clipuri/<clip> --simulare` cu aceleași opțiuni pe care le vei folosi. Verifici textul, hashtag-urile, fișierul, ora și linia „Coperta Instagram”. Dacă lipsește coperta, raportezi: orchestratorul o face cu `recorder/instagram.mjs` (rând nou în COPERTE) și o urcă cu `npx wrangler deploy`. Lipsa ei nu blochează publicarea. Pe Facebook, scriptul pune aceeași copertă din `site/coperte/`; dacă anunță `ATENȚIE: coperta Facebook nu s-a pus`, rulezi o dată `node recorder/meta.mjs clipuri/<clip> --coperta`.
+   Pentru Instagram verifici și linia „Video Instagram”. La `ATENȚIE`, raportezi: orchestratorul rulează `node recorder/meta.mjs clipuri/<clip> --pe-site`, apoi `npx wrangler deploy`. Fără video-ul pe site, publicarea pe Instagram eșuează.
 3. Publici: `node recorder/meta.mjs clipuri/<clip>` plus opțiunile cerute:
    - implicit: ambele platforme, programat pentru următoarea zi la 18:00, ora laptopului;
    - `--la "AAAA-LL-ZZ HH:MM"`: programat la ora cerută (Facebook: între 10 minute și 29 de zile în viitor);

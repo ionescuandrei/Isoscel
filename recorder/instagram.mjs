@@ -1,12 +1,14 @@
 // Imaginile profilului de Instagram: copertele Reels (9:16, conținutul în decupajul 3:4 din grilă), copertele Highlights și story-urile lor.
 // Folosire: node recorder/instagram.mjs            generează tot în instagram/{coperte,highlights,stories} + previzualizare.png
 //           node recorder/instagram.mjs 010        doar coperta clipului 010 (+ previzualizarea)
+//           node recorder/instagram.mjs facebook   doar imaginile postărilor de pe Facebook
 // Copertele ajung și în site/coperte/NNN.jpg; după npx wrangler deploy, meta.mjs le pune singur pe Reels.
 // Clip nou: se adaugă un rând în COPERTE. Textele și numerele se iau din 01-script.md aprobat, fără răspuns pe copertă.
 import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { launch } from './browser.mjs';
+import { iso, zero } from '../fise/caiet-clasa-5/motor.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), OUT = join(ROOT, 'instagram');
 const HARTIE = { fond: '#fdfdfb', g1: '#dfe8f4', g2: '#c6d6ec', cern: '#15171c', caseta: '#fff', rosu: '#ef3b2c', alb: '#1a5cff', gri: '#5b606b', pil: '#15171c', pilT: '#fff' };
@@ -92,12 +94,21 @@ const STORIES = {
 const FACEBOOK = (p => foaie(p, pilula(p, 80, 'Pentru părinți și elevi, clasele 5–8') + T(540, 300, 112, 'Fișe gratuite', p.cern) + T(540, 425, 112, 'cu rezolvări', p.cern)
   + caseta(p, 510, 430) + ['Capcane de aritmetică', 'Capcane de geometrie', 'Tipul de EN, Subiectul I'].map((t, i) => `<circle cx="160" cy="${613 + i * 115}" r="16" fill="${p.alb}"/><text x="205" y="${630 + i * 115}" font-size="52" fill="${p.cern}">${t}</text>`).join('') + marker(1070, 'isoscel.com', 88) + semnatura(p, 1255)))(HARTIE);
 
+// Postarea despre caietul de clasa a V-a: gluma din lecția 4 (auditată).
+const pers = (f, x, y, w) => f.replace(/<svg class="pers" style="[^"]*"/, `<svg x="${x}" y="${y}" width="${w}" height="${w}" style="width:${w}px;height:${w}px"`);
+const replica = (x, y, w, linii, fond, c) => `<rect x="${x}" y="${y}" width="${w}" height="${linii.length * 58 + 46}" rx="34" fill="${fond}" stroke="${c}" stroke-width="7"/>` + linii.map((t, i) => T(x + w / 2, y + 68 + i * 58, 43, t, c, 'style="font-weight:600"')).join('');
+const FACEBOOK_CAIET = (p => foaie(p, pilula(p, 70, 'Clasa a V-a · PDF gratuit') + T(540, 270, 100, 'Matematica', p.cern) + T(540, 385, 100, 'lui Iso și Zero', p.cern)
+  + pers(zero('o'), 800, 440, 210) + replica(70, 470, 700, ['Am 14 bomboane, suntem', '4 prieteni. Câte primim?'], '#eef4ff', p.cern)
+  + pers(iso(''), 70, 660, 210) + replica(300, 715, 500, ['Câte 3 și rămân 2.'], '#fffbe3', p.cern)
+  + pers(zero(''), 800, 850, 210) + replica(70, 875, 700, ['Perfect. Azi îmi puteți', 'spune „Rest”.'], '#eef4ff', p.cern)
+  + marker(1150, 'isoscel.com', 80) + semnatura(p, 1290)))(HARTIE);
+
 const font = [400, 600, 800].flatMap(g => [['latin-ext', 'U+0100-02BA,U+1E00-1EFF,U+20A0-20C0'], ['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-2215']].map(([n, r]) =>
   `@font-face{font-family:Lexend;font-weight:${g};src:url(data:font/woff2;base64,${readFileSync(join(ROOT, `site/fonts/lexend-${n}-${g}-normal.woff2`)).toString('base64')}) format("woff2");unicode-range:${r}}`)).join('\n');
 const pagina = (corp, css = '') => `<!DOCTYPE html><html lang="ro"><meta charset="utf-8"><style>${font}\nhtml,body{margin:0}svg{display:block;width:100%}text{font-family:Lexend;font-weight:800;white-space:pre}${css}</style>${corp}</html>`;
 
 const doar = process.argv[2];
-if (doar && !COPERTE.some(c => c.id === doar)) { console.error(`Nu există coperta ${doar} în COPERTE.`); process.exit(1); }
+if (doar && doar !== 'facebook' && !COPERTE.some(c => c.id === doar)) { console.error(`Nu există coperta ${doar} în COPERTE.`); process.exit(1); }
 const browser = await launch();
 try {
   const page = await browser.newPage();
@@ -109,7 +120,10 @@ try {
     for (const [n, d] of Object.entries(HIGHLIGHTS)) await poza(pagina(foaie({ ...TABLA, g1: '#15171c', g2: '#15171c' }, d)), join(OUT, 'highlights', n + '.png'), 1080, 1920);
     for (const [n, s] of Object.entries(STORIES)) await poza(pagina(s), join(OUT, 'stories', n + '.png'), 1080, 1920);
   }
-  if (!doar) await poza(pagina(FACEBOOK), join(ROOT, 'facebook', 'postare-fixata.png'), 1080, 1350);
+  if (!doar || doar === 'facebook') {
+    await poza(pagina(FACEBOOK), join(ROOT, 'facebook', 'postare-fixata.png'), 1080, 1350);
+    await poza(pagina(FACEBOOK_CAIET), join(ROOT, 'facebook', 'caiet-clasa-5.png'), 1080, 1350);
+  }
   // Previzualizare: decupajele reale (cerc, 3:4), în ordinea programării, cele mai noi primele.
   const ordine = ['009', '006', '005', '004', '003', '002', '008', '007', '001', '010'];
   const noi = COPERTE.map(c => c.id).filter(i => !ordine.includes(i)).reverse();

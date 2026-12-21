@@ -38,3 +38,8 @@ Le descarci de aici: https://isoscel.com
 Ce capitol îi dă bătăi de cap acum? Scrie-ne în comentarii.
 ```
 După publicare: ⋯ → Fixează sus.
+
+
+## Postarea despre caietul de clasa a V-a
+Publicată pe 21.12.2026: https://www.facebook.com/122101325679589680/posts/122101440045589680
+Imaginea: `facebook/caiet-clasa-5.png` (se reface cu `node recorder/instagram.mjs facebook`). Textul: `facebook/caiet-clasa-5.txt`

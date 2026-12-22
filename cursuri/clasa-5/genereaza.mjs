@@ -45,6 +45,7 @@ ${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video src="${VIDE
 </div></section>
 <section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
 <section><div class="wrap"><h2>${cap2.t}</h2><ol class="cuprins">${cap2.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${14 + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${14 + i}.html`, CURS) : new URL(`lectii/${14 + i}/lectie.mjs`, AICI)) ? `<a href="${14 + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
+${fs.existsSync(SITE ? new URL('test-fractii.html', CURS) : new URL('teste/fractii/test.mjs', AICI)) ? `<p><a class="btn btn-ink" href="test-fractii${SITE ? '' : '.html'}">Testul de final: Fracții ordinare</a></p>` : ''}
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Progresul rămâne doar în acest browser.</span></div></footer>
 <template id="iso">${curat(iso(''))}</template>

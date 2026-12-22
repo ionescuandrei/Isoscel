@@ -50,3 +50,12 @@ video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-po
 /* Tabelele din caiet (scurtăturile de procente): pe telefon se derulează orizontal */
 .lectie table{border-collapse:collapse;margin:8px 0 16px;display:block;overflow-x:auto;max-width:100%}
 .lectie th,.lectie td{border:2px solid var(--ink);padding:6px 10px;text-align:center;background:#fff}.lectie th{background:#fff3b0}
+/* Testul de final */
+.test h2{margin-top:28px}.test .item{margin:14px 0;border:0}.test fieldset.item{border:3px solid var(--ink)}.test legend{font-weight:800;padding:0 6px}
+.grila{display:grid;gap:8px}.grila label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--ink);border-radius:12px;cursor:pointer;background:#fff}
+.grila label:has(input:checked){background:#fff3b0}.grila input{width:20px;height:20px;accent-color:var(--ink)}
+.parte{margin:10px 0}.parte p{margin:0 0 6px}.test .nr{width:120px}
+.rand-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.rand-f input:not([type]),.rand-f select{font:inherit;padding:8px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff}.rand-f #premiu,.rand-f #codv{flex:1;min-width:200px}
+.mic{font-size:15px;color:var(--soft)}.diploma{text-align:center}.diploma.da{background:#fff3b0;border-width:4px}.diploma h2{margin:4px 0;font-size:40px}.cod b{font-size:24px;letter-spacing:2px}
+details.item summary{cursor:pointer;font-weight:700}details.bun{border-color:#1a5cff}details.gresit{border-color:#d7301f}
+.test .fin{display:inline-grid;vertical-align:middle}.test .mixt{display:inline-flex}.test .unit{margin-left:10px}

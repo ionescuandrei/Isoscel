@@ -7,6 +7,9 @@ const cap = await Promise.all([1, 2, 3, 4].map(async k => (await import(new URL(
 let n = 0;
 const lectii = cap.map(c => ({ t: c.t, l: c.l.map(x => ({ nr: ++n, t: x.t })) }));
 const pub = lectii.flatMap(c => c.l).filter(x => fs.existsSync(new URL(`${x.nr}.html`, CLASA)));
+// Testele de final ale capitolelor: apar în cuprins după capitolul lor, dacă pagina există pe site.
+const TESTE = { 1: { slug: 'test-fractii', t: 'Testul de final: Fracții ordinare' } };
+const test = k => TESTE[k] && fs.existsSync(new URL(`${TESTE[k].slug}.html`, CLASA)) ? `<p><a class="btn btn-ink" href="${TESTE[k].slug}">${TESTE[k].t}</a></p><p class="note">10 itemi, ca la o evaluare, cu rezolvări după predare. Părintele poate pune o recompensă.</p>` : '';
 const ram = x => x === 1 ? '1 lecție' : `${x} lecții`;
 const pagina = (baza, titlu, desc, canon, fir, cap, corp) => `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,9 +34,9 @@ const clasa = pagina('../../', 'Clasa a V-a · cursuri online', 'Lecții online 
   <li><h3>Vezi clipul</h3><p>Sub un minut. Încearcă să răspunzi la întrebare înainte de explicație.</p></li>
   <li><h3>Înțelege regula</h3><p>Teoria e scurtă, cu desene și cu capcana în care cade Zero.</p></li>
   <li><h3>Exersează</h3><p>Cinci exerciții. Dacă greșești, îți arătăm unde și primești unul asemănător.</p></li></ol></div></section>
-<section><div class="wrap">${lectii.map(c => `<h2>${c.t}</h2><ol class="cuprins">${c.l.map(x => pub.includes(x)
+<section><div class="wrap">${lectii.map((c, k) => `<h2>${c.t}</h2><ol class="cuprins">${c.l.map(x => pub.includes(x)
     ? `<li class="pub"><b>${x.nr}</b><span><a href="${x.nr}">${x.t}</a></span></li>`
-    : `<li><b>${x.nr}</b><span>${x.t}<small>în pregătire</small></span></li>`).join('')}</ol>`).join('')}
+    : `<li><b>${x.nr}</b><span>${x.t}<small>în pregătire</small></span></li>`).join('')}</ol>${test(k)}`).join('')}
 <p class="note">Până apar toate lecțiile online, <a href="../../fise/caiet-clasa-5.pdf">caietul în PDF</a> are toată materia, cu 296 de exerciții și răspunsuri.</p></div></section>`);
 
 fs.mkdirSync(CLASA, { recursive: true });

@@ -91,6 +91,22 @@ if ($('activ').dataset.tip === 'produs') {
   arata();
 }
 
+/* Activitatea „bara cu părți”: a/b (sau p%) dintr-un număr n; bara are b părți de câte n : b */
+if ($('activ').dataset.tip === 'parte') {
+  const F = [[1, 2, ''], [3, 4, ''], [2, 5, ''], [1, 10, '10%'], [1, 5, '20%'], [1, 4, '25%']], N = [20, 40, 60, 80, 100, 120]; let x = 1, y = 0;
+  const fr = (p, q) => `<span class="fr"><b>${p}</b><i>${q}</i></span>`, eti = ([p, q, c]) => c || fr(p, q);
+  const alege = (id, et, A, f) => `<p class="et">${et}</p><div class="alege" role="group" aria-label="${et}" id="${id}">${A.map((v, i) => `<button type="button" data-i="${i}" aria-label="${typeof v === 'number' ? v : v[2] ? v[2].replace('%', ' la sută') : v[0] + ' supra ' + v[1]}">${f(v)}</button>`).join('')}</div>`;
+  $('activ').innerHTML = `<h3>Bara cu părți</h3>${alege('f1', 'Cât iau', F, eti)}${alege('f2', 'Din numărul', N, String)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, b, c] = F[x], n = N[y], u = n / b, w = 396 / b; let o = '';
+    for (let i = 0; i < b; i++) o += `<rect x="${(2 + i * w).toFixed(1)}" y="2" width="${w.toFixed(1)}" height="56" fill="${i < a ? '#d7301f' : '#fff'}" stroke="#15171c" stroke-width="2.4"/><text x="${(2 + (i + .5) * w).toFixed(1)}" y="38" text-anchor="middle" font-size="${b > 5 ? 15 : 20}" font-weight="800" fill="${i < a ? '#fff' : '#15171c'}">${u}</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 60" aria-hidden="true">${o}</svg>`;
+    for (const [g, v] of [['f1', x], ['f2', y]]) for (const e of $(g).querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === v));
+    $('spune').innerHTML = `${c ? `${c} = ${fr(a, b)}, deci ` : ''}${eti(F[x])} din ${n}: ${n} : ${b} = ${u}${a > 1 ? `, apoi ${a} · ${u} = ${a * u}` : ''}. ${a === 1 ? 'O parte' : `${a} părți`} din ${b} ${a === 1 ? 'valorează' : 'valorează împreună'} <strong>${a * u}</strong>.`; };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { x = +b.dataset.i; arata(); } };
+  $('f2').onclick = e => { const b = e.target.closest('button'); if (b) { y = +b.dataset.i; arata(); } };
+  arata();
+}
+
 /* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };

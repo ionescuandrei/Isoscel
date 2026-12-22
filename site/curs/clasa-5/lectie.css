@@ -47,3 +47,6 @@ video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-po
 /* Desenele din caiet (axa, segmentele): stilurile lor vin de acolo */
 .ln{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}.lectie svg text{font:15px Lexend,sans-serif}
 .et{margin:12px 0 6px;font-size:15px;color:var(--soft)}
+/* Tabelele din caiet (scurtăturile de procente): pe telefon se derulează orizontal */
+.lectie table{border-collapse:collapse;margin:8px 0 16px;display:block;overflow-x:auto;max-width:100%}
+.lectie th,.lectie td{border:2px solid var(--ink);padding:6px 10px;text-align:center;background:#fff}.lectie th{background:#fff3b0}

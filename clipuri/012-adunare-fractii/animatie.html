@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1/2 + 1/3 = 2/5. De ce e greșit?</title>
+<meta name="claude:search" content="Animated vertical 9:16 math explainer for a short video, in Romanian: why is one half plus one third not two fifths? The wrong sum is struck out in red from the very first frame, grey arrows show the top-plus-top, bottom-plus-bottom mistake, then two equal strips prove that two fifths is less than one half, and a strip cut into sixths shows 3/6 + 2/6 = 5/6. It ends with one half plus one quarter as an open question for the comments, beside a teleprompter panel with the voiceover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, punchy short-video explainer
+   IDEA a sheet of graph paper from a geometry notebook, drawn live with ruler and coloured pens
+   PICTURE the 9:16 stage itself: accurate isosceles triangles with coloured angle wedges, one scene per voiceover beat
+   COLOUR paper white with blue grid, black ink, red for the apex angle, blue for base angles, yellow highlighter; graphite surround
+   TYPE Lexend 800 for headlines and numbers, Lexend 400/600 for the panel
+   LAYOUT laptop: stage fills the height on the left, teleprompter panel right; phone: stage on top, panel below */
+:root{color-scheme:dark;--bg:#16171b;--panel:#1f2126;--line:#33363e;--ink:#eceef2;--soft:#a2a7b2;--red:#ef3b2c;--blue:#4d82ff;--yel:#ffd92e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;height:100%;padding:16px}
+.stagewrap{display:flex;align-items:center;justify-content:center;height:100%}
+#stage{display:block;height:100%;width:auto;aspect-ratio:9/16;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+#stage text{font-family:Lexend,system-ui,sans-serif;font-weight:800}
+.panel{display:flex;flex-direction:column;gap:18px;overflow:auto;max-width:640px;padding:8px 4px 24px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+.ctrl,.tog{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px Lexend,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#play{background:var(--yel);color:#15171c;border-color:var(--yel);min-width:110px}
+.tog label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 6px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--yel)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--yel)}
+.time{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:-10px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.now span{color:var(--soft);font-size:14px}
+#vo{font-size:22px;line-height:1.4;margin:4px 0 0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left;padding:10px 14px;font-weight:400;background:transparent}
+ol .ts{grid-row:span 2;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol b{font-weight:600}
+ol .v{color:var(--soft);font-size:14px}
+ol .on button{background:var(--panel);border-color:var(--yel)}
+.keys{color:var(--soft);font-size:14px;margin:0}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#hint.show{opacity:1}
+body.rec .panel{display:none}
+body.rec .app{grid-template-columns:minmax(0,1fr);padding:0}
+body.rec #stage{border-radius:0;box-shadow:none}
+body.rec{cursor:none}
+@media(max-width:820px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}#stage{width:100%;height:auto}.panel{overflow:visible;max-width:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s var(--d,0s) both ease-out}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.5,.5,1)}
+.rise{transform-box:fill-box;animation:rise .5s var(--d,0s) both ease-out}
+.fade{animation:fade .5s var(--d,0s) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes fade{from{opacity:0}}
+#stage.paused *{animation-play-state:paused!important}
+body.noanim #stage *{animation:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stagewrap">
+    <svg id="stage" viewBox="0 0 1080 1920" role="img" aria-label="Scena animată 9:16 a clipului">
+      <defs>
+        <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#dfe8f4" stroke-width="2"/></pattern>
+        <pattern id="G" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M300 0H0V300" fill="none" stroke="#c6d6ec" stroke-width="3"/></pattern>
+        <pattern id="h" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#ef3b2c" fill-opacity=".12"/><path d="M0 0V24" stroke="#ef3b2c" stroke-opacity=".35" stroke-width="6"/></pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="#fdfdfb"/>
+      <rect width="1080" height="1920" fill="url(#g)"/>
+      <rect width="1080" height="1920" fill="url(#G)"/>
+      <g id="scene"></g>
+      <g id="safe" style="display:none" font-size="34" font-weight="600" fill="#b3261e">
+        <rect width="1080" height="220" fill="url(#h)"/><text x="540" y="125" text-anchor="middle">Interfață sus</text>
+        <rect y="1480" width="1080" height="440" fill="url(#h)"/><text x="540" y="1720" text-anchor="middle">Descriere, sunet, bara de jos</text>
+        <rect x="940" y="640" width="140" height="840" fill="url(#h)"/><text x="1010" y="1060" text-anchor="middle" transform="rotate(-90 1010 1060)">Butoane</text>
+        <rect x="60" y="1290" width="860" height="170" fill="#ffd92e" fill-opacity=".18" stroke="#c99a00" stroke-width="4" stroke-dasharray="16 12"/><text x="490" y="1388" text-anchor="middle" fill="#8a6a00">Bandă subtitrări</text>
+      </g>
+    </svg>
+  </div>
+  <aside class="panel">
+    <header>
+      <h1>1/2 + 1/3 = 2/5. De ce e greșit?</h1>
+      <p class="sub">Capcane de aritmetică, episodul 6. Clip vertical 9:16 în 7 scene: de ce nu aduni numitorii și cum aduci fracțiile la același numitor.</p>
+    </header>
+    <div class="ctrl">
+      <button id="play">Redă</button>
+      <button id="prev">Înapoi</button>
+      <button id="next">Înainte</button>
+      <button id="restart">De la capăt</button>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="time"><span id="tm">0,0</span> din <span id="tot"></span> s</div>
+    <div class="now"><span>Voiceover acum</span><p id="vo"></p></div>
+    <div class="tog">
+      <label><input type="checkbox" id="safeT"> Safe zones</label>
+      <label><input type="checkbox" id="animT" checked> Animații</label>
+      <button id="rec">Mod înregistrare</button>
+    </div>
+    <ol id="list"></ol>
+    <p class="keys">Taste: Spațiu redă sau pune pauză, săgețile schimbă scena, R pornește de la capăt, S arată safe zones, H intră sau iese din Mod înregistrare.</p>
+  </aside>
+</div>
+<div id="hint">Apasă H sau Esc pentru ieșire</div>
+<script>
+{
+const C={ink:'#15171c',soft:'#7b818c',red:'#ef3b2c',blue:'#1a5cff',ok:'#12a150',yel:'#ffd92e'};
+const R=Math.PI/180,X=520;
+const f=v=>Math.round(v*10)/10;
+const P=p=>f(p[0])+' '+f(p[1]);
+const sp=(s,c)=>`<tspan fill="${c}">${s}</tspan>`;
+const tri=(cx,by,w,b)=>{const h=w/2*Math.tan(b*R);return{A:[cx,by-h],B:[cx-w/2,by],C:[cx+w/2,by]}};
+const txt=(x,y,s,o={})=>`<text class="${o.cls||'pop'}" style="--d:${o.d||0}s" x="${f(x)}" y="${f(y)}" text-anchor="${o.a||'middle'}" font-size="${o.size||56}" fill="${o.fill||C.ink}"${o.w?` data-w="${o.w}"`:''}${o.hl?' data-hl="1"':''}${o.weight?` font-weight="${o.weight}"`:''}>${s}</text>`;
+const poly=(t,d,o={})=>`<polygon class="draw" pathLength="1" style="--d:${d}s" points="${P(t.A)} ${P(t.B)} ${P(t.C)}" fill="${o.fill||'#ffffffb0'}" stroke="${o.stroke||C.ink}" stroke-width="${o.sw||10}" stroke-linejoin="round"/>`;
+const line=(a,b,d,o={})=>`<line class="draw" pathLength="1" style="--d:${d}s" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${o.c||C.ink}" stroke-width="${o.sw||10}" stroke-linecap="round"/>`;
+const tick=(Q,S,d)=>{const M=[(Q[0]+S[0])/2,(Q[1]+S[1])/2],dx=S[0]-Q[0],dy=S[1]-Q[1],l=Math.hypot(dx,dy),nx=-dy/l*26,ny=dx/l*26;return line([M[0]-nx,M[1]-ny],[M[0]+nx,M[1]+ny],d,{sw:8})};
+const ang=(V,Q,S,o)=>{
+  const a1=Math.atan2(Q[1]-V[1],Q[0]-V[0]),a2=Math.atan2(S[1]-V[1],S[0]-V[0]);
+  let dd=a2-a1;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;
+  const r=o.r||70,s=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],e=[V[0]+r*Math.cos(a1+dd),V[1]+r*Math.sin(a1+dd)];
+  const sw=dd>0?1:0,m=a1+dd/2,dist=o.dist||r+60,L=[V[0]+dist*Math.cos(m),V[1]+dist*Math.sin(m)],d=o.d||0,size=o.size||52;
+  let out=`<path class="fade" style="--d:${d}s" d="M${P(V)} L${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)} Z" fill="${o.color}" fill-opacity=".2"/>`
+    +`<path class="draw" pathLength="1" style="--d:${d}s" d="M${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)}" fill="none" stroke="${o.color}" stroke-width="8" stroke-linecap="round"/>`;
+  if(o.label)out+=txt(L[0],L[1]+size*.36,o.label,{size,fill:o.color,d:d+.25});
+  return out;
+};
+const pill=(s,c)=>{const w=s.length*26+96;return`<g class="fade"><rect x="${X-w/2}" y="238" width="${w}" height="76" rx="38" fill="${c}"/><text x="${X}" y="290" text-anchor="middle" font-size="40" fill="#fff" font-weight="600">${s}</text></g>`};
+const head=s=>txt(X,428,s,{size:84,w:800,d:.1,cls:'rise'});
+const eq=(y,s,d,o={})=>txt(X,y,s,{size:60,w:800,d,cls:'rise',...o});
+const check=(x,y,d)=>`<path class="draw" pathLength="1" style="--d:${d}s" d="M${x-40} ${y} L${x-12} ${y+30} L${x+42} ${y-36}" fill="none" stroke="${C.ok}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s,d)=>line([x-s,y-s],[x+s,y+s],d,{c:C.red,sw:18})+line([x+s,y-s],[x-s,y+s],d+.15,{c:C.red,sw:18});
+const all=(t,o)=>ang(t.A,t.B,t.C,o.A)+ang(t.B,t.C,t.A,o.B)+ang(t.C,t.A,t.B,o.C);
+
+// === SCENE: înlocuiește doar acest bloc. Fiecare scenă: e = secunda de final, name, vo = voiceover-ul exact, draw() = SVG.
+// Zona sigură: x 120–920 (axa X=520), y 230–1280. Repere: pill y 238–314, head y 428, desen 480–1060, ecuații 1100–1250.
+// Culori: C.red = elementul principal/căutat, C.blue = elementele date/egale, C.yel = marker concluzie (hl:1), C.soft = necunoscute.
+// Helperi: pill, head, txt, eq, poly, line, tick, ang, all, tri, check, cross, sp (tspan colorat). Întârzierile d sunt în secunde de la începutul scenei.
+// Helperi noi (clipul 012): fracții cu linie orizontală pe un rând (A = „1/2 + 1/3”, B = „= 2/5” tăiat), săgețile gri, benzile, acolada. Doar animații CSS.
+document.head.insertAdjacentHTML('beforeend','<style>'
+ +'.st{animation:none}'
+ +'.out{opacity:0;animation:out .25s var(--d,0s) both}@keyframes out{from{opacity:1}}'
+ +'.bump{transform-box:view-box;transform-origin:520px 740px;animation:bump .55s both ease-out}@keyframes bump{40%{transform:scale(1.05)}}'
+ +'.pulse{transform-box:fill-box;transform-origin:center;animation:pulse .5s var(--d,0s) both}@keyframes pulse{50%{transform:scale(1.2)}}'
+ +'.mv{transform-box:view-box;transform-origin:0 0;animation:mv .3s var(--d,0s) both ease-in-out}@keyframes mv{from{transform:var(--from)}}'
+ +'.dn{animation:dn .45s var(--d,0s) both ease-out}@keyframes dn{from{clip-path:inset(0 0 100% 0)}}'
+ +'.gr{animation:gr .5s var(--d,0s) both ease-out}@keyframes gr{from{clip-path:inset(0 100% 0 0)}}'
+ +'</style>');
+document.fonts?.load?.('800 100px Lexend','0123456789+=?');
+const CV=document.createElement('canvas').getContext('2d');
+const mw=(s,size)=>{CV.font=`800 ${size}px Lexend`;return CV.measureText(s).width;};
+const g=(cls,d,s,st='')=>`<g class="${cls}" style="--d:${d}s;${st}">${s}</g>`;
+
+// Rând de bucăți: {f:[numărător, numitor]} sau {t:'+'}; opțiuni pe bucată: c culoare, d, cls, p puls, pn puls pe numărător, ud subliniere numitor, hl marker.
+// ay = linia de fracție; cifrele au înălțimea ~.72 z.
+const GP=.28,OY={'+':.29,'=':.28,'?':.36};
+const pw=(p,z)=>p.f?Math.max(mw(p.f[0],z),mw(p.f[1],z))+.3*z:mw(p.t,z);
+const lay=(cx,z,parts)=>{const ws=parts.map(p=>pw(p,z)),W=ws.reduce((a,b)=>a+b,0)+GP*z*(parts.length-1);let x=cx-W/2;
+  return{W,ws,xs:ws.map(w=>{const m=x+w/2;x+=w+GP*z;return m;})};};
+const frac=(m,w,ay,z,p,c)=>{const bw=w-.1*z;let n=txt(m,ay-.16*z,p.f[0],{size:z,fill:c,cls:'st'});
+  if(p.pn!=null)n=g('pulse',p.pn,n);
+  let s=(p.hl!=null?`<rect class="fade" style="--d:${p.hl}s" x="${f(m-w/2-14)}" y="${f(ay-1.02*z)}" width="${f(w+28)}" height="${f(2.04*z)}" rx="14" fill="${C.yel}" transform="rotate(-1.2 ${f(m)} ${f(ay)})"/>`:'')
+   +n+`<rect x="${f(m-bw/2)}" y="${f(ay-.04*z)}" width="${f(bw)}" height="${f(.08*z)}" rx="${f(.04*z)}" fill="${c}"/>`
+   +txt(m,ay+.88*z,p.f[1],{size:z,fill:c,cls:'st'});
+  if(p.ud!=null)s+=line([m-bw/2,ay+1.03*z],[m+bw/2,ay+1.03*z],p.ud,{c:C.blue,sw:f(.1*z)});
+  return s;};
+const row=(cx,ay,z,parts,o={})=>{const L=lay(cx,z,parts);
+  return parts.map((p,i)=>{const m=L.xs[i],c=p.c||o.c||C.ink;
+    let s=p.f?frac(m,L.ws[i],ay,z,p,c):txt(m,ay+OY[p.t]*z,p.t,{size:z,fill:c,cls:'st'});
+    if(p.p!=null)s=g('pulse',p.p,s);
+    return g(p.cls||o.cls||'st',p.d??o.d??0,s);}).join('');};
+// mutarea unui rând de la (cx1, ay1, z1) la (cx2, ay2, z2)
+const from=([x1,y1,z1],[x2,y2,z2])=>{const k=z1/z2;return`--from:translate(${f(x1-k*x2)}px,${f(y1-k*y2)}px) scale(${k.toFixed(4)})`;};
+
+// Expresia greșită: pe două rânduri (cadrul 0) sau pe unul
+const PA=[{f:['1','2']},{t:'+'},{f:['1','3']}],PB=[{t:'='},{f:['2','5']}];
+const A=p=>row(...p,PA);
+const cut=(p,d)=>{const[cx,ay,z]=p,L=lay(cx,z,PB),m=L.xs[1],h=L.ws[1]/2+.05*z;
+  return`<line class="${d==null?'st':'draw'}" pathLength="1" style="--d:${d||0}s;animation-duration:.5s" x1="${f(m-h)}" y1="${f(ay+.85*z)}" x2="${f(m+h)}" y2="${f(ay-.85*z)}" stroke="${C.red}" stroke-width="${f(.075*z)}" stroke-linecap="round"/>`;};
+const B=(p,d)=>row(...p,PB)+cut(p,d);
+const one=(ay,z)=>{const a=lay(0,z,PA).W,b=lay(0,z,PB).W,w=a+GP*z+b;return[[X-w/2+a/2,ay,z],[X+w/2-b/2,ay,z]];};
+const A1=[X,490,200],B1=[X,950,250];
+const [A2,B2]=one(700,140),[A3,B3]=one(312,86);
+const top3=()=>A(A3)+B(B3);
+// Săgețile gri: numărător → numărător → numărătorul lui 2/5 (sus); la fel pentru numitori (jos)
+const arrows=(dt,db)=>{const z=A2[2],a=lay(A2[0],z,PA).xs,b=lay(B2[0],z,PB).xs,x1=a[0],x2=a[2],x3=b[1];
+  const one=(y,s,d)=>{const h1=95*s,h2=150*s,y0=y;
+    const p=`M${f(x1)} ${f(y0)} C${f(x1)} ${f(y0-h1)} ${f(x2)} ${f(y0-h1)} ${f(x2)} ${f(y0)} C${f(x2)} ${f(y0-h2)} ${f(x3)} ${f(y0-h2)} ${f(x3)} ${f(y0-8*s)}`;
+    const cls=d==null?'st':'draw';
+    return g(d==null?'st':'pulse',2.5,`<path class="${cls}" pathLength="1" style="--d:${d||0}s;animation-duration:.8s" d="${p}" fill="none" stroke="${C.soft}" stroke-width="9" stroke-linecap="round"/>`
+      +g(d==null?'st':'pop',(d||0)+.7,`<path d="M${f(x3-17)} ${f(y0-30*s)} L${f(x3+17)} ${f(y0-30*s)} L${f(x3)} ${f(y0-2*s)} Z" fill="${C.soft}" stroke="${C.soft}" stroke-width="4" stroke-linejoin="round"/>`));};
+  return one(A2[1]-.88*z-16,1,dt)+one(A2[1]+.88*z+16,-1,db);};
+
+// Benzile: aceeași lungime, același capăt stâng
+const BX=140,BW=760,BH=110,T1=560,T2=820;
+const box=(y,h,x=BX,w=BW)=>`x="${x}" y="${y}" width="${w}" height="${h}"`;
+const white=(y,h,x,w,cls='st',d=0)=>`<rect class="${cls}" style="--d:${d}s" ${box(y,h,x,w)} fill="#fff"/>`;
+const edge=(y,h,x,w,d)=>`<rect class="${d==null?'st':'draw'}" pathLength="1" style="--d:${d||0}s" ${box(y,h,x,w)} fill="none" stroke="${C.ink}" stroke-width="8" stroke-linejoin="round"/>`;
+const part=(y,h,a,b,c,x=BX,w=BW,cls='st',d=0)=>`<rect class="${cls}" style="--d:${d}s;animation-duration:.3s" x="${f(x+w*a)}" y="${y}" width="${f(w*(b-a))}" height="${h}" fill="${c}" fill-opacity=".42"/>`;
+const div=(y,h,t,x=BX,w=BW,d,o={})=>line([x+w*t,y],[x+w*t,y+h],d||0,{sw:5,c:o.c}).replace('class="draw"',d==null?'class="st"':'class="draw"').replace('s" x1','s;animation-duration:.35s" x1');
+const lbl=(x,ay,n,dd,c,cls='st',d=0)=>row(x,ay,64,[{f:[n,dd],c}],{cls,d});
+const L12=[BX+BW/4,478],L13=[BX+BW*2/3,478],L25=[BX+BW/5,1012];
+const dashed=()=>`<line x1="520" y1="${T1-14}" x2="520" y2="${T2+BH+18}" stroke="${C.ink}" stroke-width="6" stroke-dasharray="18 14"/>`;
+const brace=d=>{const a=BX+BW*.4,b=BX+BW*.5,m=(a+b)/2,y=T2+BH+14,q=26;
+  return`<path class="${d==null?'st':'draw'}" pathLength="1" style="--d:${d||0}s" d="M${f(a)} ${y} Q${f(a)} ${y+q} ${f(a+12)} ${y+q} L${f(m-10)} ${y+q} Q${f(m)} ${y+q} ${f(m)} ${y+2*q} Q${f(m)} ${y+q} ${f(m+10)} ${y+q} L${f(b-12)} ${y+q} Q${f(b)} ${y+q} ${f(b)} ${y}" fill="none" stroke="${C.red}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;};
+const fifths=(cls,d)=>[1,2,3,4].map(k=>div(T2,BH,k/5,BX,BW,d==null?null:d+k*.05)).join('');
+const bottom=()=>white(T2,BH)+part(T2,BH,0,.4,C.soft)+fifths()+edge(T2,BH)+lbl(...L25,'2','5',C.soft);
+const third=(cls='st',d=0)=>g(cls,d,part(T1,BH,.5,5/6,C.blue));
+const X25=()=>cross(BX+BW*.2,T2+BH/2,42,0).replaceAll('class="draw"','class="st"');
+// Banda mare din scenele 5–6
+const NX=130,NW=780,NY=580,NH=150;
+const mvBand=`--from:translate(${f(BX-NX*BW/NW)}px,${f(T1-NY*BH/NH)}px) scale(${(BW/NW).toFixed(4)},${(BH/NH).toFixed(4)})`;
+const sixths=d=>[1,2,3,4,5].map(k=>div(NY,NH,k/6,NX,NW,d==null?null:d+(k-1)*.25)).join('');
+const six=ds=>[0,1,2,3,4].map(k=>part(NY,NH,k/6,(k+1)/6,C.blue,NX,NW,ds?'fade':'st',ds?ds[k]:0)).join('');
+const S6=[NX+NW/4,NX+NW*4/6],LY1=816,LY2=958;
+const labels=ds=>{const c=ds?'pop':'st',q=ds||[0,0,0,0];
+  return lbl(S6[0],LY1,'3','6',C.blue,c,q[0])+row(S6[0],LY2,64,[{t:'='},{f:['1','2']}],{c:C.blue,cls:c,d:q[1]})
+   +lbl(S6[1],LY1,'2','6',C.blue,c,q[2])+row(S6[1],LY2,64,[{t:'='},{f:['1','3']}],{c:C.blue,cls:c,d:q[3]});};
+const bigBand=()=>white(NY,NH,NX,NW)+six()+sixths()+edge(NY,NH,NX,NW);
+
+const S=[
+ {e:1.1,name:'Hook',vo:'De ce e greșit?',draw(){
+   return g('bump',0,A(A1)+B(B1,-.05));}},
+ {e:4.6,name:'De ce păcălește',vo:'Ai adunat sus cu sus și jos cu jos. Pare corect.',draw(){
+   return g('mv',0,A(A2),from(A1,A2))+g('mv',0,B(B2),from(B1,B2))+arrows(.85,1.65);}},
+ {e:7.7,name:'Benzile',vo:'Uite o jumătate din bandă. Și două cincimi.',draw(){
+   return g('out',0,arrows())+g('mv',0,top3(),from([X,A2[1],A2[2]],[X,A3[1],A3[2]]))
+    +white(T1,BH,BX,BW,'fade',.3)+part(T1,BH,0,.5,C.blue,BX,BW,'fade',.95)+div(T1,BH,.5,BX,BW,.65)+edge(T1,BH,BX,BW,.3)+lbl(...L12,'1','2',C.blue,'pop',1.2)
+    +white(T2,BH,BX,BW,'fade',1.45)+part(T2,BH,0,.4,C.soft,BX,BW,'fade',1.85)+fifths('draw',1.5)+edge(T2,BH,BX,BW,1.45).replace('s" x=','s;animation-duration:.45s" x=')+lbl(...L25,'2','5',C.soft,'pop',1.95)
+    +g('dn',2.0,dashed());}},
+ {e:12.6,name:'Imposibil',vo:'E mai puțin decât jumătatea, deși i-am adăugat o treime. Imposibil.',draw(){
+   return top3()+white(T1,BH)+part(T1,BH,0,.5,C.blue)+third('gr',2.8)+div(T1,BH,.5)+div(T1,BH,5/6,BX,BW,3.1)+edge(T1,BH)
+    +g('pulse',1.6,lbl(...L12,'1','2',C.blue))+lbl(...L13,'1','3',C.blue,'pop',3.2)
+    +bottom()+dashed()+brace(.6)+cross(BX+BW*.2,T2+BH/2,42,3.6);}},
+ {e:18.6,name:'Șesimile',vo:'Împărțim banda în 6 părți egale. O jumătate e 3 șesimi. O treime, 2 șesimi.',draw(){
+   return top3()
+    +g('out',0,bottom()+dashed()+brace()+X25()+lbl(...L12,'1','2',C.blue)+lbl(...L13,'1','3',C.blue))
+    +g('mv',0,white(NY,NH,NX,NW)+six([3.0,3.25,3.5,4.5,4.75])
+      +g('out',.4,part(NY,NH,0,5/6,C.blue,NX,NW)+div(NY,NH,.5,NX,NW)+div(NY,NH,5/6,NX,NW))
+      +sixths(.9)+edge(NY,NH,NX,NW),mvBand)
+    +labels([3.7,4.0,4.9,5.1]);}},
+ {e:25.9,name:'Rezultatul',vo:'Adunăm: 3 șesimi plus 2 șesimi fac 5 șesimi. Întâi același numitor, apoi aduni numărătorii.',draw(){
+   const nd=[.5,.8,1.1,1.8,2.1];
+   const PE=[{f:['3','6'],d:1.2,ud:4.4,pn:6.0},{t:'+',d:1.5},{f:['2','6'],d:2.3,ud:4.6,pn:6.0},{t:'=',d:2.7},{f:['5','6'],d:3.0,hl:3.3}];
+   return g('out',4.0,top3())+row(X,380,108,[{f:['1','2']},{t:'+'},{f:['1','3']},{t:'='},{f:['5','6']}],{cls:'rise',d:4.25})
+    +bigBand()+nd.map((d,k)=>txt(NX+NW*(k+.5)/6,NY+NH/2+23,k+1,{size:64,d})).join('')
+    +labels()+row(X,1150,80,PE,{cls:'rise'});}},
+ {e:30,name:'Întrebarea finală',vo:'Dar asta, cât face? Scrie în comentarii.',draw(){
+   return g('bump',0,row(X,520,200,[{f:['1','2']},{t:'+'},{f:['1','4']}])+row(X,880,250,[{t:'='},{t:'?',c:C.red,p:.7}]))
+    +txt(X,1180,'Scrie în comentarii',{size:80,w:790,fill:C.blue,d:1.4,cls:'rise'});}}
+];
+S.forEach((s,i)=>s.s=i?S[i-1].e:0);
+const TOTAL=S[S.length-1].e;document.getElementById("tot")&&(document.getElementById("tot").textContent=TOTAL);
+
+const $=q=>document.querySelector(q);
+const stage=$('#stage'),G=$('#scene'),list=$('#list'),vo=$('#vo'),tm=$('#tm'),fill=$('#fill'),playB=$('#play'),animT=$('#animT'),safeT=$('#safeT'),hint=$('#hint');
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+list.innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><span class="ts">${mm(s.s)}</span><b>${s.name}</b><span class="v">${s.vo}</span></button></li>`).join('');
+let cur=-1,t=0,playing=false,last=performance.now();
+
+function post(){
+  for(const el of G.querySelectorAll('text[data-w]')){const max=+el.dataset.w,len=el.getComputedTextLength();if(len>max)el.setAttribute('font-size',f(+el.getAttribute('font-size')*max/len));}
+  for(const el of G.querySelectorAll('text[data-hl]')){const b=el.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',b.x-22);r.setAttribute('y',b.y+b.height*.18);r.setAttribute('width',b.width+44);r.setAttribute('height',b.height*.78);r.setAttribute('rx',10);
+    r.setAttribute('fill',C.yel);r.setAttribute('class','fade');r.setAttribute('style',el.getAttribute('style'));r.setAttribute('transform',`rotate(-1.2 ${f(b.x+b.width/2)} ${f(b.y+b.height/2)})`);el.before(r);}
+}
+function render(i){
+  cur=i;stage.classList.remove('paused');G.innerHTML=S[i].draw();post();
+  vo.textContent=S[i].vo;
+  list.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===i));
+}
+function setPlay(p){
+  if(p&&t>=TOTAL)t=0;
+  if(p&&(t===0||cur<0))render(0);
+  playing=p;stage.classList.toggle('paused',!p&&t>0&&t<TOTAL);
+  playB.textContent=p?'Pauză':'Redă';
+}
+function jump(i){i=Math.max(0,Math.min(S.length-1,i));t=S[i].s;render(i);}
+function idxAt(x){const i=S.findIndex(s=>x<s.e);return i<0?S.length-1:i;}
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){t=Math.min(TOTAL,t+dt);const i=idxAt(t);if(i!==cur)render(i);if(t>=TOTAL)setPlay(false);}
+  fill.style.width=(t/TOTAL*100)+'%';tm.textContent=t.toFixed(1).replace('.',',');
+  requestAnimationFrame(loop);
+}
+function rec(on){
+  document.body.classList.toggle('rec',on);
+  if(on){hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),2500);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+  else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+}
+playB.addEventListener('click',()=>setPlay(!playing));
+$('#prev').addEventListener('click',()=>jump(cur-1));
+$('#next').addEventListener('click',()=>jump(cur+1));
+$('#restart').addEventListener('click',()=>{t=0;render(0);setPlay(true);});
+$('#rec').addEventListener('click',()=>rec(true));
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i);});
+safeT.addEventListener('change',()=>{$('#safe').style.display=safeT.checked?'':'none';});
+animT.addEventListener('change',()=>document.body.classList.toggle('noanim',!animT.checked));
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.key===' '&&tag!=='BUTTON'&&tag!=='INPUT'){e.preventDefault();setPlay(!playing);}
+  else if(e.key==='ArrowRight')jump(cur+1);
+  else if(e.key==='ArrowLeft')jump(cur-1);
+  else if(e.key==='r'||e.key==='R'){t=0;render(0);setPlay(true);}
+  else if(e.key==='s'||e.key==='S'){safeT.checked=!safeT.checked;safeT.dispatchEvent(new Event('change'));}
+  else if(e.key==='h'||e.key==='H')rec(!document.body.classList.contains('rec'));
+  else if(e.key==='Escape')rec(false);
+});
+window.clip={total:TOTAL,scenes:S.map(s=>({s:s.s,e:s.e,name:s.name,vo:s.vo})),render:i=>{playing=false;document.body.classList.remove('noanim');render(i);}};
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){animT.checked=false;document.body.classList.add('noanim');}}catch(e){}
+const start=()=>{if(cur<0)render(0);requestAnimationFrame(loop);};
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(start);
+}
+</script>
+</body>
+</html>

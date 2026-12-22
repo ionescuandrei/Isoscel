@@ -48,6 +48,10 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 011-inmultire-zecimale | Shorts | 2026-12-23 18:00 | | | | | | | | | programat |
 | 011-inmultire-zecimale | Instagram | 2026-12-23 18:00 | | | | | | | | | programat |
 | 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 | | | | | | | | | programat |
+| 012-adunare-fractii | TikTok | 2026-12-22 12:30 | 1/2 + 1/3 = 2/5. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 24.12, 12:30 |
+| 012-adunare-fractii | Shorts | 2026-12-24 18:00 | | | | | | | | | programat |
+| 012-adunare-fractii | Instagram | 2026-12-24 18:00 | | | | | | | | | programat |
+| 012-adunare-fractii | Facebook | 2026-12-24 18:00 | | | | | | | | | programat |
 
 ## Analiză 16.12.2026
 

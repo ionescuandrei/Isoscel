@@ -60,7 +60,7 @@ export default { t: 'Fracții ordinare', c: '#1a5cff', l: [
  [3, 'Află numerele naturale x pentru care {3/7} < {x/7} < 1.', '3 < x < 7, deci x este 4, 5 sau 6'],
  [3, 'Compară {14/15} și {15/16} fără să faci calcule lungi. Indiciu: cât îi lipsește fiecăreia până la 1?', 'Lipsesc {1/15} și {1/16}; lui {15/16} îi lipsește mai puțin, deci {14/15} < {15/16}', 14 * 16 < 15 * 15]] },
 
-{ t: 'Adunarea și scăderea fracțiilor', d: [['z', 'Am un sfert de pizza și jumătate de pizza. Adun: 1 + 1 sus, 4 + 2 jos, deci {2/6}!'], ['i', '{2/6} e mai puțin decât jumătatea pe care o aveai deja.'], ['z', 'Cine mi-a mâncat din pizza?!']], b: [
+{ t: 'Adunarea și scăderea fracțiilor', d: [['z', 'Am o treime de pizza și o șesime. Adun: 1 + 1 sus, 3 + 6 jos, deci {2/9}!'], ['i', '{2/9} e mai puțin decât treimea pe care o aveai deja.'], ['z', 'Cine mi-a mâncat din pizza?!']], b: [
  rule('**Același numitor:** aduni sau scazi numărătorii și păstrezi numitorul.', '**Numitori diferiți:** aduci întâi fracțiile la același numitor, prin amplificare. De obicei alegi **cel mai mic multiplu comun** (c.m.m.m.c.) al numitorilor.'),
  'E ca la bani: nu poți aduna direct 3 lei cu 2 euro. Le treci întâi în aceeași monedă. Numitorul comun este „moneda” comună.',
  '**C.m.m.m.c.** pentru 4 și 6: multiplii nenuli ai lui 4 sunt 4, 8, **12**, 16…, iar ai lui 6 sunt 6, **12**, 18… Primul comun este 12.',
@@ -98,7 +98,7 @@ export default { t: 'Fracții ordinare', c: '#1a5cff', l: [
  [2, 'Calculează: {2 1/4} · {1 1/3}.', '{9/4} · {4/3} = 3', eq(9 / 4 * 4 / 3, 3)],
  [2, 'Calculează: 6 : {3/4}.', '6 · {4/3} = 8', eq(6 / .75, 8)],
  [3, 'Câte pahare de {1/5} l se umplu dintr-un vas cu {2 4/5} l de limonadă?', '{14/5} : {1/5} = 14 pahare', eq(2.8 / .2, 14)],
- [3, 'Calculează: ({2/3})^2 : {8/9} + {1/4}.', '{4/9} · {9/8} + {1/4} = {1/2} + {1/4} = {3/4}', eq(4 / 9 / (8 / 9) + .25, .75)]] },
+ [3, 'Calculează: ({2/3})^2 : {8/9} + {1/3}.', '{4/9} · {9/8} + {1/3} = {1/2} + {1/3} = {3/6} + {2/6} = {5/6}', eq(4 / 9 / (8 / 9) + 1 / 3, 5 / 6)]] },
 
 { t: 'Fracții și procente dintr-un număr', d: [['z', 'La testul de ieri am rezolvat {3/4} din probleme!'], ['i', 'Bravo! Câte erau?'], ['z', '4. Dar sună mult mai bine în fracții.']], b: [
  'Cuvântul mic „**din**” ascunde o înmulțire. {3/4} **din** 20 înseamnă {3/4} · 20.',

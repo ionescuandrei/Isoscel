@@ -21,7 +21,11 @@ L.ex.forEach((g, i) => { if (g.v.length !== 2) fail(`ex ${i + 1}: lipsește vari
   if (x.tip === 'alege' && !(x.o.includes(x.r) && Object.keys(x.w).length === x.o.length - 1)) fail(u + ': variantele nu se potrivesc');
 }); });
 const date = { nr: L.nr, ex: L.ex.map(g => ({ n: g.n, h: m(g.h), v: g.v.map(({ ok, ...x }) => ({ ...x, q: m(x.q), f: x.f ? curat(x.f) : '', w: Object.fromEntries(Object.entries(x.w).map(([a, b]) => [a, m(b)])), s: x.s.map(p => p.map(m)) })) })) };
-const [intro, fig, regula, ...rest] = T.b.map(b => curat(html(b))); // fig: desenul din caiet, doar dacă lecția îl cere (L.fig)
+// Teoria din caiet: implicit, primul paragraf e ideea, al doilea e desenul (doar dacă L.fig), al treilea e regula.
+// O lecție poate alege altfel: teorie: { intro: [indici], regula: indice }; restul paragrafelor vin sub ele, în ordine.
+const TB = T.b.map(b => curat(html(b))), TC = L.teorie || { intro: [0], regula: 2 };
+const intro = TC.intro.map(i => TB[i]).join(''), regula = TB[TC.regula], fig = TB[1];
+const rest = TB.filter((_, i) => !TC.intro.includes(i) && i !== TC.regula && (L.teorie || i !== 1));
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${T.t} · lecția ${L.nr}, clasa a V-a · isoscel</title>

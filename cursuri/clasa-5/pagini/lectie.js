@@ -36,6 +36,26 @@ if ($('activ').dataset.tip === 'bare') {
   arata();
 }
 
+/* Activitatea „mută punctul pe axă”: fracția k/n, între 0 și 3 */
+if ($('activ').dataset.tip === 'axa') {
+  let n = 4, k = 7;
+  const fr = (a, b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+  $('activ').innerHTML = `<h3>Mută punctul pe axă</h3><div id="ax"></div>
+    <div class="reglaj"><span>Părți luate (numărătorul)</span><button type="button" id="k-" aria-label="Mută punctul la stânga">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mută punctul la dreapta">+</button></div>
+    <div class="reglaj"><span>Părți într-o unitate (numitorul)</span><button type="button" id="n-" aria-label="Mai puține părți într-o unitate">−</button><output id="no"></output><button type="button" id="n+" aria-label="Mai multe părți într-o unitate">+</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { k = Math.min(k, 3 * n); const X = v => 24 + v * 136; let b = '<path d="M10 46H452m-10-7l10 7l-10 7" fill="none" stroke="#15171c" stroke-width="3"/>';
+    for (let j = 0; j <= 3 * n; j++) b += `<path d="M${X(j / n)} ${j % n ? 39 : 33}v${j % n ? 14 : 26}" stroke="#15171c" stroke-width="${j % n ? 2 : 3}"/>`;
+    for (let u = 0; u <= 3; u++) b += `<text x="${X(u)}" y="84" text-anchor="middle" font-size="20" font-weight="800">${u}</text>`;
+    b += `<circle cx="${X(k / n)}" cy="46" r="9" fill="#d7301f"/>`;
+    $('ax').innerHTML = `<svg viewBox="0 0 460 94" aria-hidden="true">${b}</svg>`; $('ko').textContent = k; $('no').textContent = n;
+    $('k-').disabled = k === 0; $('k+').disabled = k === 3 * n; $('n-').disabled = n === 2; $('n+').disabled = n === 6;
+    const q = Math.floor(k / n), r = k % n;
+    $('spune').innerHTML = k === 0 ? `${fr(0, n)} = 0: punctul cade exact pe 0.` : k < n ? `${fr(k, n)} e mai mică decât 1: punctul stă între 0 și 1.` : r === 0 ? `${fr(k, n)} = ${q}: punctul cade exact pe ${q}.`
+      : `${fr(k, n)} = ${q}<span class="mx"></span>${fr(r, n)}: ${k} = ${n} · ${q} + ${r}, deci ${q === 1 ? 'un întreg' : q + ' întregi'} și încă ${r} ${r === 1 ? 'parte' : 'părți'}.`; };
+  for (const [b, f] of [['k-', () => k--], ['k+', () => k++], ['n-', () => n--], ['n+', () => n++]]) $(b).onclick = () => { f(); arata(); };
+  arata();
+}
+
 /* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };
@@ -51,12 +71,14 @@ const NUM = (id, l) => `<input id="${id}" inputmode="decimal" autocomplete="off"
 function deseneaza(focus) {
   bara(); if (S.i >= E.length) return final();
   const g = E[S.i], x = g.v[S.v];
-  const camp = x.tip === 'frac' ? `<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span>` : x.tip === 'num' ? NUM('a', 'Răspunsul tău') + (x.u ? `<span class="unit">${x.u}</span>` : '') : '';
+  const camp = x.tip === 'mixt' ? `<span class="mixt">${NUM('i', 'Întregii')}<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span></span>` : x.tip === 'frac' ? `<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span>` : x.tip === 'num' ? NUM('a', 'Răspunsul tău') + (x.u ? `<span class="unit">${x.u}</span>` : '') : '';
   $('card').innerHTML = `<h3>${S.v ? 'Unul la fel' : `Exercițiul ${S.i + 1} din ${E.length}`}</h3><p class="enunt">${x.q}</p>${x.f}<form id="f">${camp}</form><div id="fb" aria-live="polite"></div>`;
   if (x.tip === 'alege') for (const o of x.o) { const b = el('button', o); b.type = 'button'; b.onclick = () => verifica(o); $('f').append(b); }
   else $('f').append(el('button', 'Verifică', 'go'));
-  $('f').onsubmit = e => { e.preventDefault(); const v = [$('a'), $('b')].filter(Boolean).map(i => i.value.trim().replace(/\s/g, '').replace(',', '.'));
-    if (v.some(q => q === '' || isNaN(q))) return fb('', x.tip === 'frac' ? '<p>Completează cu numere și numărătorul, și numitorul.</p>' : '<p>Scrie un număr, apoi apasă Verifică.</p>');
+  $('f').onsubmit = e => { e.preventDefault(); const v = [$('i'), $('a'), $('b')].filter(Boolean).map(i => i.value.trim().replace(/\s/g, '').replace(',', '.'));
+    if (v.some(q => q === '' || isNaN(q))) return fb('', x.tip === 'mixt' ? '<p>Completează toate cele trei căsuțe: întregii, numărătorul și numitorul.</p>' : x.tip === 'frac' ? '<p>Completează cu numere și numărătorul, și numitorul.</p>' : '<p>Scrie un număr, apoi apasă Verifică.</p>');
+    if (x.tip === 'mixt' || x.tip === 'frac') { if (!v.every(q => /^\d+$/.test(q))) return fb('', '<p>În căsuțe scrie numere naturale.</p>'); if (+v.at(-1) === 0) return fb('', '<p>Numitorul nu poate fi 0: nu putem împărți un întreg în 0 părți.</p>'); }
+    if (x.tip === 'mixt') return verifica(`${+v[0]} ${+v[1]}/${+v[2]}`);
     if (x.tip === 'frac' && !v.every(q => /^\d+$/.test(q))) return fb('', '<p>La numărător și la numitor scrie numere naturale.</p>');
     if (x.tip === 'frac' && +v[1] === 0) return fb('', '<p>Numitorul nu poate fi 0: nu putem împărți un întreg în 0 părți.</p>');
     verifica(v.map(Number).join('/')); };
@@ -65,6 +87,8 @@ function deseneaza(focus) {
 function verifica(q) {
   const g = E[S.i], x = g.v[S.v], [a, b] = q.split('/').map(Number), [c, d] = x.r.split('/').map(Number);
   if (q === x.r) { $('f').hidden = true; const ajutat = S.v || S.t; gata(ajutat ? 'rec' : 'ok'); fb('bun', `<p><strong>Corect!</strong> ${ajutat ? 'Ai găsit capcana și ai ocolit-o.' : 'Din prima încercare.'}</p>`); return mai(); }
+  if (x.tip === 'mixt') { const [i, m] = q.split(' '), [p, n] = m.split('/').map(Number), [ri, rm] = x.r.split(' '), [rp, rn] = rm.split('/').map(Number);
+    if ((+i * n + p) * rn === (+ri * rn + rp) * n) return fb('', `<p>${p >= n ? 'Valoarea e bună, dar restul trebuie să fie mai mic decât numitorul: mai poți scoate întregi.' : x.e}</p>`); }
   if (x.tip === 'frac' && b > 0 && a * d === b * c) return fb('', `<p>${x.e || 'Fracția ta are aceeași valoare. Scrie-o fără să înmulțești sau să împarți sus și jos: jos pui totalul, sus partea cerută.'}</p>`);
   S.t++; if (S.t > 1) return rezolva(x);
   fb('', `<p><strong>Nu încă.</strong> ${x.w[q] || g.h}</p><p>Mai încearcă o dată.</p>`);

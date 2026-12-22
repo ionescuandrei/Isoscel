@@ -41,3 +41,8 @@ video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-po
 #br{display:grid;gap:14px;margin:16px 0}#br svg{width:100%;height:auto}
 .alege{display:flex;flex-wrap:wrap;gap:10px}.alege button{font-size:18px;padding:6px 16px}.alege [aria-pressed=true]{background:var(--yel)}
 .cuprins a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:4px}
+/* Numărul mixt și axa */
+.mixt{display:flex;align-items:center;gap:8px}.mixt>input{width:80px}
+#ax svg{width:100%;height:auto;margin:6px 0 4px}.mx{display:inline-block;width:.15em}
+/* Desenele din caiet (axa, segmentele): stilurile lor vin de acolo */
+.ln{stroke:var(--ink);stroke-width:2.4;fill:none;stroke-linecap:round}.lectie svg text{font:15px Lexend,sans-serif}

@@ -7,6 +7,7 @@ Site static, fără JavaScript, cookie-uri sau formulare. Fișele PDF se descarc
 - `confidentialitate.html`: politica de confidențialitate. Se actualizează **înainte** să apară orice formular sau instrument de analiză.
 - `stil.css`: identitatea seriei (hârtie de matematică, Lexend, roșu, albastru, galben, gri).
 - `fise/`: PDF-urile publicate.
+- `curs/`: lecțiile online (pilot, clasa a V-a). Se generează, nu se editează de mână: `node cursuri/clasa-5/genereaza.mjs 14 --site` scrie `curs/14.html` și copiază `lectie.css`, `lectie.js` și video-ul în `curs/video/`. Generatorul refuză lecția fără `VERDICT: APROBAT` și `QA: TRECUT`. Sunt singurele pagini cu JavaScript: CSP-ul separat e în `_headers`, la `/curs/*`.
 - `fonts/`: Lexend găzduit local (licența SIL OFL în `fonts/OFL.txt`), ca pagina să nu încarce nimic de la Google.
 - `_headers`: antetele de securitate pentru Cloudflare. Politica CSP blochează orice script și orice resursă externă, ca promisiunea „fără urmărire” să rămână adevărată.
 

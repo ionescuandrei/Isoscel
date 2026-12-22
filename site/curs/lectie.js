@@ -1,0 +1,88 @@
+{
+const $ = i => document.getElementById(i), D = JSON.parse($('date').textContent), E = D.ex, ISO = $('iso').innerHTML;
+const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+const pasi = a => a.map(([e, t]) => `<li><b>${e}</b><span>${t}</span></li>`).join('');
+
+/* Activitatea „taie pizza” */
+if ($('activ').dataset.tip === 'pizza') {
+  let n = 8, k = 3;
+  const felii = (din, luate) => { const P = i => [60 + 50 * Math.sin(2 * Math.PI * i / din), 60 - 50 * Math.cos(2 * Math.PI * i / din)].map(v => v.toFixed(1)); let b = '';
+    for (let i = 0; i < din; i++) b += `<path d="M60 60L${P(i)}A50 50 0 0 1 ${P(i + 1)}Z" fill="${i < luate ? '#ffd92e' : '#fff'}" stroke="#15171c" stroke-width="2.4" stroke-linejoin="round"/>`;
+    return `<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`; };
+  $('activ').innerHTML = `<h3>Taie tu pizza</h3><div id="pz"></div>
+    <div class="reglaj"><span>Felii luate (numărătorul)</span><button type="button" id="k-" aria-label="Mai puține felii luate">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mai multe felii luate">+</button></div>
+    <div class="reglaj"><span>Felii într-o pizza (numitorul)</span><button type="button" id="n-" aria-label="Mai puține felii într-o pizza">−</button><output id="no"></output><button type="button" id="n+" aria-label="Mai multe felii într-o pizza">+</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { k = Math.min(k, 2 * n);
+    $('pz').innerHTML = felii(n, Math.min(k, n)) + (k > n ? felii(n, k - n) : ''); $('ko').textContent = k; $('no').textContent = n;
+    $('k-').disabled = k === 0; $('k+').disabled = k === 2 * n; $('n-').disabled = n === 2; $('n+').disabled = n === 12;
+    $('spune').innerHTML = `<span class="fr"><b>${k}</b><i>${n}</i></span> ` + (k < n ? 'este <strong>subunitară</strong>: mai puțin decât o pizza.' : k === n ? 'este <strong>echiunitară</strong>: exact o pizza.' : 'este <strong>supraunitară</strong>: mai mult decât o pizza.'); };
+  for (const [b, f] of [['k-', () => k--], ['k+', () => k++], ['n-', () => n--], ['n+', () => n++]]) $(b).onclick = () => { f(); arata(); };
+  arata();
+}
+
+/* Activitatea „taie barele”: aceeași bară, cu fiecare parte tăiată în k bucăți */
+if ($('activ').dataset.tip === 'bare') {
+  const F = [[1, 2], [2, 3], [3, 4], [2, 5]]; let f = 0, k = 2;
+  const bara = (n, c) => { let r = ''; for (let i = 0; i < n; i++) r += `<rect x="${2 + i * 396 / n}" y="2" width="${396 / n}" height="56" fill="${i < c ? '#1a5cff' : '#fff'}" stroke="#15171c" stroke-width="2.4"/>`; return `<svg viewBox="0 0 400 60" aria-hidden="true">${r}</svg>`; };
+  const fr = (a, b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+  $('activ').innerHTML = `<h3>Taie fiecare parte</h3><div class="alege" role="group" aria-label="Fracția de pornire">${F.map(([a, b], i) => `<button type="button" data-f="${i}" aria-label="${a} supra ${b}">${fr(a, b)}</button>`).join('')}</div>
+    <div id="br"></div><div class="reglaj"><span>Tai fiecare parte în</span><button type="button" id="k-" aria-label="Mai puține bucăți">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mai multe bucăți">+</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, b] = F[f];
+    $('br').innerHTML = bara(b, a) + bara(b * k, a * k); $('ko').textContent = k; $('k-').disabled = k === 1; $('k+').disabled = k === 6;
+    for (const x of $('activ').querySelectorAll('[data-f]')) x.setAttribute('aria-pressed', String(+x.dataset.f === f));
+    $('spune').innerHTML = k === 1 ? `Nu ai tăiat nimic: rămâne ${fr(a, b)}.` : `${fr(a, b)} = ${fr(a * k, b * k)}: am amplificat cu ${k}. Partea albastră a rămas la fel de mare.`; };
+  $('activ').querySelectorAll('[data-f]').forEach(x => x.onclick = () => { f = +x.dataset.f; arata(); });
+  $('k-').onclick = () => { k--; arata(); }; $('k+').onclick = () => { k++; arata(); };
+  arata();
+}
+
+/* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
+const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
+let S = { i: 0, v: 0, t: 0, log: [] };
+const salveaza = () => { try { const p = JSON.parse(localStorage.getItem('isoscel-curs') || '{}'); p[D.nr] = S.log; localStorage.setItem('isoscel-curs', JSON.stringify(p)); } catch { /* fără stocare, lecția merge la fel */ } };
+const bara = () => { $('pasi').innerHTML = E.map((_, k) => `<li class="${S.log[k] || (k === S.i ? 'now' : '')}"></li>`).join(''); };
+const fb = (c, h) => { $('fb').innerHTML = `<div class="fb ${c}"><div class="say">${ISO}<div>${h}</div></div><ol class="pas" id="rezolvare"></ol><div class="rand" id="rand"></div></div>`; };
+const buton = (t, f) => { const b = el('button', t, 'go'); b.type = 'button'; b.onclick = f; $('rand').append(b); b.focus({ preventScroll: true }); };
+const gata = r => { S.log[S.i] = r; bara(); };
+const inainte = () => { S = { ...S, i: S.i + 1, v: 0, t: 0 }; deseneaza(true); };
+const mai = () => buton(S.i === E.length - 1 ? 'Vezi rezultatul' : 'Mai departe', inainte);
+const NUM = (id, l) => `<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="${l}">`;
+
+function deseneaza(focus) {
+  bara(); if (S.i >= E.length) return final();
+  const g = E[S.i], x = g.v[S.v];
+  const camp = x.tip === 'frac' ? `<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span>` : x.tip === 'num' ? NUM('a', 'Răspunsul tău') + (x.u ? `<span class="unit">${x.u}</span>` : '') : '';
+  $('card').innerHTML = `<h3>${S.v ? 'Unul la fel' : `Exercițiul ${S.i + 1} din ${E.length}`}</h3><p class="enunt">${x.q}</p>${x.f}<form id="f">${camp}</form><div id="fb" aria-live="polite"></div>`;
+  if (x.tip === 'alege') for (const o of x.o) { const b = el('button', o); b.type = 'button'; b.onclick = () => verifica(o); $('f').append(b); }
+  else $('f').append(el('button', 'Verifică', 'go'));
+  $('f').onsubmit = e => { e.preventDefault(); const v = [$('a'), $('b')].filter(Boolean).map(i => i.value.trim().replace(/\s/g, '').replace(',', '.'));
+    if (v.some(q => q === '' || isNaN(q))) return fb('', x.tip === 'frac' ? '<p>Completează cu numere și numărătorul, și numitorul.</p>' : '<p>Scrie un număr, apoi apasă Verifică.</p>');
+    if (x.tip === 'frac' && !v.every(q => /^\d+$/.test(q))) return fb('', '<p>La numărător și la numitor scrie numere naturale.</p>');
+    if (x.tip === 'frac' && +v[1] === 0) return fb('', '<p>Numitorul nu poate fi 0: nu putem împărți un întreg în 0 părți.</p>');
+    verifica(v.map(Number).join('/')); };
+  if (focus) ($('a') || $('f').querySelector('button')).focus({ preventScroll: true });
+}
+function verifica(q) {
+  const g = E[S.i], x = g.v[S.v], [a, b] = q.split('/').map(Number), [c, d] = x.r.split('/').map(Number);
+  if (q === x.r) { $('f').hidden = true; const ajutat = S.v || S.t; gata(ajutat ? 'rec' : 'ok'); fb('bun', `<p><strong>Corect!</strong> ${ajutat ? 'Ai găsit capcana și ai ocolit-o.' : 'Din prima încercare.'}</p>`); return mai(); }
+  if (x.tip === 'frac' && b > 0 && a * d === b * c) return fb('', `<p>${x.e || 'Fracția ta are aceeași valoare. Scrie-o fără să înmulțești sau să împarți sus și jos: jos pui totalul, sus partea cerută.'}</p>`);
+  S.t++; if (S.t > 1) return rezolva(x);
+  fb('', `<p><strong>Nu încă.</strong> ${x.w[q] || g.h}</p><p>Mai încearcă o dată.</p>`);
+  const arata = el('button', 'Arată-mi rezolvarea'); arata.type = 'button'; arata.onclick = () => rezolva(x); $('rand').append(arata);
+}
+function rezolva(x) {
+  $('f').hidden = true; let k = 0; fb('', '<p><strong>Hai să rezolvăm împreună.</strong></p>');
+  const pas = () => { k++; $('rezolvare').innerHTML = pasi(x.s.slice(0, k)); $('rand').innerHTML = '';
+    if (k < x.s.length) buton('Pasul următor', pas);
+    else if (!S.v) buton('Încearcă unul la fel', () => { S = { ...S, v: 1, t: 0 }; deseneaza(true); });
+    else { gata('no'); mai(); } };
+  pas();
+}
+function final() {
+  salveaza(); const nume = r => E.filter((_, k) => S.log[k] === r).map(g => g.n.toLowerCase()).join(', '), no = nume('no'), rec = nume('rec');
+  $('card').innerHTML = `<h3>Ai terminat lecția: ${S.log.filter(x => x === 'ok').length} din ${E.length} din prima încercare</h3><ul class="rez">${E.map((g, k) => `<li><span>${g.n}</span><strong>${TXT[S.log[k]]}</strong></li>`).join('')}</ul>
+    <div class="say">${ISO}<p><strong>Pentru părinți:</strong> ${no ? `merită reluat pe hârtie: ${no}.` : rec ? `a avut nevoie de ajutor la: ${rec}. Peste câteva zile, mai încercați câte un exercițiu.` : 'a rezolvat totul fără ajutor.'}</p></div><p><button type="button" id="iar">Reia exercițiile</button></p>`;
+  $('iar').onclick = () => { S = { i: 0, v: 0, t: 0, log: [] }; deseneaza(true); };
+}
+deseneaza();
+}

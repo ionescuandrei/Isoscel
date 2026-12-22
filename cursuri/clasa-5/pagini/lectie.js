@@ -20,6 +20,22 @@ if ($('activ').dataset.tip === 'pizza') {
   arata();
 }
 
+/* Activitatea „taie barele”: aceeași bară, cu fiecare parte tăiată în k bucăți */
+if ($('activ').dataset.tip === 'bare') {
+  const F = [[1, 2], [2, 3], [3, 4], [2, 5]]; let f = 0, k = 2;
+  const bara = (n, c) => { let r = ''; for (let i = 0; i < n; i++) r += `<rect x="${2 + i * 396 / n}" y="2" width="${396 / n}" height="56" fill="${i < c ? '#1a5cff' : '#fff'}" stroke="#15171c" stroke-width="2.4"/>`; return `<svg viewBox="0 0 400 60" aria-hidden="true">${r}</svg>`; };
+  const fr = (a, b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+  $('activ').innerHTML = `<h3>Taie fiecare parte</h3><div class="alege" role="group" aria-label="Fracția de pornire">${F.map(([a, b], i) => `<button type="button" data-f="${i}" aria-label="${a} supra ${b}">${fr(a, b)}</button>`).join('')}</div>
+    <div id="br"></div><div class="reglaj"><span>Tai fiecare parte în</span><button type="button" id="k-" aria-label="Mai puține bucăți">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mai multe bucăți">+</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, b] = F[f];
+    $('br').innerHTML = bara(b, a) + bara(b * k, a * k); $('ko').textContent = k; $('k-').disabled = k === 1; $('k+').disabled = k === 6;
+    for (const x of $('activ').querySelectorAll('[data-f]')) x.setAttribute('aria-pressed', String(+x.dataset.f === f));
+    $('spune').innerHTML = k === 1 ? `Nu ai tăiat nimic: rămâne ${fr(a, b)}.` : `${fr(a, b)} = ${fr(a * k, b * k)}: am amplificat cu ${k}. Partea albastră a rămas la fel de mare.`; };
+  $('activ').querySelectorAll('[data-f]').forEach(x => x.onclick = () => { f = +x.dataset.f; arata(); });
+  $('k-').onclick = () => { k--; arata(); }; $('k+').onclick = () => { k++; arata(); };
+  arata();
+}
+
 /* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };
@@ -49,7 +65,7 @@ function deseneaza(focus) {
 function verifica(q) {
   const g = E[S.i], x = g.v[S.v], [a, b] = q.split('/').map(Number), [c, d] = x.r.split('/').map(Number);
   if (q === x.r) { $('f').hidden = true; const ajutat = S.v || S.t; gata(ajutat ? 'rec' : 'ok'); fb('bun', `<p><strong>Corect!</strong> ${ajutat ? 'Ai găsit capcana și ai ocolit-o.' : 'Din prima încercare.'}</p>`); return mai(); }
-  if (x.tip === 'frac' && b > 0 && a * d === b * c) return fb('', '<p>Fracția ta are aceeași valoare. Scrie-o fără să înmulțești sau să împarți sus și jos: jos pui totalul, sus partea cerută.</p>');
+  if (x.tip === 'frac' && b > 0 && a * d === b * c) return fb('', `<p>${x.e || 'Fracția ta are aceeași valoare. Scrie-o fără să înmulțești sau să împarți sus și jos: jos pui totalul, sus partea cerută.'}</p>`);
   S.t++; if (S.t > 1) return rezolva(x);
   fb('', `<p><strong>Nu încă.</strong> ${x.w[q] || g.h}</p><p>Mai încearcă o dată.</p>`);
   const arata = el('button', 'Arată-mi rezolvarea'); arata.type = 'button'; arata.onclick = () => rezolva(x); $('rand').append(arata);

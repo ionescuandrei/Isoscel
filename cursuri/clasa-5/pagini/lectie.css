@@ -37,3 +37,7 @@ input{font:800 22px Lexend,sans-serif;width:110px;min-height:48px;padding:4px 12
 .doua.clip{grid-template-columns:minmax(0,380px) minmax(0,1fr)}.clip #activ{margin-top:20px}
 video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:18px;background:#fff}video:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:760px){.doua.clip{grid-template-columns:minmax(0,1fr)}.clip>div:first-child{max-width:380px;width:100%;margin:auto}}
+/* Activitatea cu bare */
+#br{display:grid;gap:14px;margin:16px 0}#br svg{width:100%;height:auto}
+.alege{display:flex;flex-wrap:wrap;gap:10px}.alege button{font-size:18px;padding:6px 16px}.alege [aria-pressed=true]{background:var(--yel)}
+.cuprins a{color:inherit;text-decoration-color:var(--blue);text-underline-offset:4px}

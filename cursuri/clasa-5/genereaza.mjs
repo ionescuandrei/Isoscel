@@ -1,11 +1,11 @@
-// node cursuri/clasa-5/genereaza.mjs 14 → pagini/14.html (local); cu --site → site/curs/14.html, plus CSS, JS și video.
+// node cursuri/clasa-5/genereaza.mjs 14 → pagini/14.html (local); cu --site → site/curs/clasa-5/14.html, plus CSS, JS, video și paginile de cuprins (cuprins.mjs).
 // Oprește la orice răspuns sau explicație incoerentă.
 import fs from 'fs';
 import { mk, html, iso, zero } from '../../fise/caiet-clasa-5/motor.mjs';
 import cap2 from '../../fise/caiet-clasa-5/cap2.mjs';
 const AICI = new URL('./', import.meta.url), nr = process.argv[2] || '14', SITE = process.argv.includes('--site');
-const CURS = new URL('../../site/curs/', AICI);
-const BAZA = SITE ? '../' : '../../../site/'; // pe site, lecția stă în site/curs/
+const CURS = new URL('../../site/curs/clasa-5/', AICI);
+const BAZA = SITE ? '../../' : '../../../site/'; // pe site, lecția stă în site/curs/clasa-5/
 // Video-ul lecției: apare în pagină doar dacă există MP4-ul randat (la publicare, calea se schimbă odată cu BAZA)
 const VIDEO = SITE ? `video/${nr}.mp4` : `../lectii/${nr}/export/video-cu-voce.mp4`, POSTER = SITE ? `video/${nr}.jpg` : `../lectii/${nr}/export/qa/scena-01.jpg`, areVideo = fs.existsSync(new URL(`lectii/${nr}/export/video-cu-voce.mp4`, AICI));
 const L = (await import(new URL(`lectii/${nr}/lectie.mjs`, AICI))).default, T = cap2.l[L.idx];
@@ -26,9 +26,9 @@ const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${T.t} · lecția ${L.nr}, clasa a V-a · isoscel</title>
 <meta name="description" content="Lecție gratuită de matematică pentru clasa a V-a: teorie pe înțeles și exerciții care îți explică greșeala.">
-${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/${nr}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
+${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${nr}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
 <link rel="icon" type="image/png" href="${BAZA}img/favicon.png"><link rel="stylesheet" href="${BAZA}stil.css"><link rel="stylesheet" href="lectie.css"></head><body class="lectie">
-<header class="board"><div class="wrap top"><a class="brand" href="${SITE ? "../" : BAZA + "index.html"}"><img src="${BAZA}img/logo.webp" alt="" width="40" height="40">isoscel</a><span>Clasa a V-a</span></div>
+<header class="board"><div class="wrap top"><a class="brand" href="${SITE ? BAZA : BAZA + "index.html"}"><img src="${BAZA}img/logo.webp" alt="" width="40" height="40">isoscel</a>${SITE ? '<nav class="fir" aria-label="Unde ești"><a href="../">Cursuri</a> › <a href="./">Clasa a V-a</a></nav>' : '<span>Clasa a V-a</span>'}</div>
 <div class="wrap titlu"><h1>${T.t}</h1><p>Lecția ${L.nr} · ${cap2.t} · gratuit, fără cont</p></div></header>
 <main>
 <section class="paper"><div class="wrap">
@@ -40,8 +40,8 @@ ${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video src="${VIDE
 <div class="doua egal"><div class="cutie say">${curat(zero('x'))}<div><h3>Capcana lui Zero</h3><p>${m(T.z)}</p></div></div><div class="cutie say">${curat(iso(''))}<div><h3>Iso repară</h3><p>${m(T.i)}</p></div></div></div>
 </div></section>
 <section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
-<section><div class="wrap"><h2>${cap2.t}</h2><ol class="cuprins">${cap2.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${14 + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${14 + i}.html`, CURS) : new URL(`lectii/${14 + i}/lectie.mjs`, AICI)) ? `<a href="${14 + i}.html">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
-<p><a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
+<section><div class="wrap"><h2>${cap2.t}</h2><ol class="cuprins">${cap2.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${14 + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${14 + i}.html`, CURS) : new URL(`lectii/${14 + i}/lectie.mjs`, AICI)) ? `<a href="${14 + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
+<p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Progresul rămâne doar în acest browser.</span></div></footer>
 <template id="iso">${curat(iso(''))}</template>
 <script type="application/json" id="date">${JSON.stringify(date).replace(/</g, '\\u003c')}</script><script src="lectie.js"></script></body></html>`;
@@ -55,4 +55,5 @@ if (SITE) {
   fs.copyFileSync(new URL(`lectii/${nr}/export/video-cu-voce.mp4`, AICI), new URL(`video/${nr}.mp4`, CURS));
   fs.copyFileSync(new URL(`lectii/${nr}/export/qa/scena-01.jpg`, AICI), new URL(`video/${nr}.jpg`, CURS));
 } else fs.writeFileSync(new URL(`pagini/${nr}.html`, AICI), out);
-console.log(`${SITE ? 'site/curs' : 'pagini'}/${nr}.html: ${L.ex.length} exerciții × 2 variante, verificate`);
+console.log(`${SITE ? 'site/curs/clasa-5' : 'pagini'}/${nr}.html: ${L.ex.length} exerciții × 2 variante, verificate`);
+if (SITE) await import('./cuprins.mjs');

@@ -1,0 +1,7 @@
+/* Paginile de cuprins ale cursurilor (site/curs/); se încarcă după stil.css */
+.top .fir{display:block;color:#c9cdd6;font-size:15px;text-align:right}.fir a{color:#eceef2}
+.titlu{padding-top:10px;padding-bottom:40px}.titlu h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:0 0 10px}.titlu p{margin:0;color:#c9cdd6;max-width:40em;font-size:18px}
+.cuprins{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:0 28px}
+.cuprins li{display:flex;gap:12px;padding:12px;border-top:1px solid var(--grid2);min-width:0}.cuprins b{width:26px;flex:none;color:var(--grey)}
+.cuprins small{display:block;color:var(--grey);font-size:14px}.cuprins .pub{background:#fff3b8;border-radius:10px}.cuprins .pub b{color:var(--ink)}.cuprins a{font-weight:600}
+.steps{margin-bottom:0}

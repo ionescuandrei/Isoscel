@@ -1,6 +1,6 @@
 /* Paginile de lecție; se încarcă după stil.css al site-ului */
 .lectie{overflow-x:clip}.lectie *{min-width:0}
-.top>span{color:#c9cdd6;font-size:15px}
+.top>span,.top .fir{display:block;color:#c9cdd6;font-size:15px;text-align:right}.fir a{color:#eceef2}
 .titlu{padding-top:10px;padding-bottom:34px}.titlu h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;text-wrap:balance}.titlu p{margin:0;color:#c9cdd6}
 .lectie section{padding:44px 0}
 .dialog{display:flex;flex-wrap:wrap;gap:14px 34px;margin-bottom:34px}

@@ -29,4 +29,4 @@ fise/*/fisa.pdf
 site/video/
 
 # Video-urile lecțiilor de pe site: se refac cu node cursuri/clasa-5/genereaza.mjs NN --site
-site/curs/video/
+site/curs/*/video/

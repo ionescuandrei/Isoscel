@@ -74,6 +74,23 @@ if ($('activ').dataset.tip === 'suma') {
   arata();
 }
 
+/* Activitatea „ciocolata”: c/d din coloane, apoi a/b din rânduri; bucățile colorate de două ori dau produsul */
+if ($('activ').dataset.tip === 'produs') {
+  const R = [[1, 2], [1, 3], [2, 3], [3, 4]], K = [[1, 2], [2, 5], [3, 5], [4, 5]]; let x = 2, y = 3;
+  const cmmdc = (p, q) => q ? cmmdc(q, p % q) : p, fr = (p, q) => `<span class="fr"><b>${p}</b><i>${q}</i></span>`;
+  const alege = (id, et, F) => `<p class="et">${et}</p><div class="alege" role="group" aria-label="${et}" id="${id}">${F.map(([p, q], i) => `<button type="button" data-i="${i}" aria-label="${p} supra ${q}">${fr(p, q)}</button>`).join('')}</div>`;
+  $('activ').innerHTML = `<h3>Ciocolata magică</h3>${alege('f1', 'Din rânduri iau', R)}${alege('f2', 'Din coloane iau', K)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, b] = R[x], [c, d] = K[y], w = 396 / d, h = 220 / b; let o = '';
+    for (let i = 0; i < b; i++) for (let j = 0; j < d; j++) o += `<rect x="${(2 + j * w).toFixed(1)}" y="${(2 + i * h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${i < a && j < c ? '#d7301f' : j < c ? '#b9cbff' : i < a ? '#f5c4bd' : '#fff'}" stroke="#15171c" stroke-width="2.4"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 224" aria-hidden="true">${o}</svg>`;
+    for (const [g, v] of [['f1', x], ['f2', y]]) for (const e of $(g).querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === v));
+    const P = a * c, Q = b * d, g = cmmdc(P, Q);
+    $('spune').innerHTML = `${fr(a, b)} · ${fr(c, d)} = ${fr(P, Q)}${g > 1 ? ` = ${fr(P / g, Q / g)}` : ''}: ${P} ${P === 1 ? 'bucată colorată' : 'bucăți colorate'} de două ori, din ${Q}.`; };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { x = +b.dataset.i; arata(); } };
+  $('f2').onclick = e => { const b = e.target.closest('button'); if (b) { y = +b.dataset.i; arata(); } };
+  arata();
+}
+
 /* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };
@@ -84,16 +101,17 @@ const buton = (t, f) => { const b = el('button', t, 'go'); b.type = 'button'; b.
 const gata = r => { S.log[S.i] = r; bara(); };
 const inainte = () => { S = { ...S, i: S.i + 1, v: 0, t: 0 }; deseneaza(true); };
 const mai = () => buton(S.i === E.length - 1 ? 'Vezi rezultatul' : 'Mai departe', inainte);
-const NUM = (id, l) => `<input id="${id}" inputmode="decimal" autocomplete="off" aria-label="${l}">`;
+const NUM = (id, l, m = 'decimal') => `<input id="${id}" inputmode="${m}" autocomplete="off" aria-label="${l}">`;
 
 function deseneaza(focus) {
   bara(); if (S.i >= E.length) return final();
   const g = E[S.i], x = g.v[S.v];
-  const camp = x.tip === 'mixt' ? `<span class="mixt">${NUM('i', 'Întregii')}<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span></span>` : x.tip === 'frac' ? `<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span>` : x.tip === 'num' ? NUM('a', 'Răspunsul tău') + (x.u ? `<span class="unit">${x.u}</span>` : '') : '';
+  const camp = x.tip === 'mixt' ? `<span class="mixt">${NUM('i', 'Întregii')}<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span></span>` : x.tip === 'frac' ? `<span class="fin">${NUM('a', 'Numărătorul')}<hr>${NUM('b', 'Numitorul')}</span>` : x.tip === 'num' ? NUM('a', 'Răspunsul tău', x.fr ? 'text' : 'decimal') + (x.u ? `<span class="unit">${x.u}</span>` : '') : '';
   $('card').innerHTML = `<h3>${S.v ? 'Unul la fel' : `Exercițiul ${S.i + 1} din ${E.length}`}</h3><p class="enunt">${x.q}</p>${x.f}<form id="f">${camp}</form><div id="fb" aria-live="polite"></div>`;
   if (x.tip === 'alege') for (const o of x.o) { const b = el('button', o); b.type = 'button'; b.onclick = () => verifica(o); $('f').append(b); }
   else $('f').append(el('button', 'Verifică', 'go'));
   $('f').onsubmit = e => { e.preventDefault(); const v = [$('i'), $('a'), $('b')].filter(Boolean).map(i => i.value.trim().replace(/\s/g, '').replace(',', '.'));
+    if (x.fr && /^\d+\/\d+$/.test(v[0])) return +v[0].split('/')[1] === 0 ? fb('', '<p>Numitorul nu poate fi 0: nu putem împărți un întreg în 0 părți.</p>') : verifica(v[0].split('/').map(Number).join('/'));
     if (v.some(q => q === '' || isNaN(q))) return fb('', x.tip === 'mixt' ? '<p>Completează toate cele trei căsuțe: întregii, numărătorul și numitorul.</p>' : x.tip === 'frac' ? '<p>Completează cu numere și numărătorul, și numitorul.</p>' : '<p>Scrie un număr, apoi apasă Verifică.</p>');
     if (x.tip === 'mixt' || x.tip === 'frac') { if (!v.every(q => /^\d+$/.test(q))) return fb('', '<p>În căsuțe scrie numere naturale.</p>'); if (+v.at(-1) === 0) return fb('', '<p>Numitorul nu poate fi 0: nu putem împărți un întreg în 0 părți.</p>'); }
     if (x.tip === 'mixt') return verifica(`${+v[0]} ${+v[1]}/${+v[2]}`);
@@ -108,8 +126,11 @@ function verifica(q) {
   if (x.tip === 'mixt') { const [i, m] = q.split(' '), [p, n] = m.split('/').map(Number), [ri, rm] = x.r.split(' '), [rp, rn] = rm.split('/').map(Number);
     if ((+i * n + p) * rn === (+ri * rn + rp) * n) return fb('', `<p>${p >= n ? 'Valoarea e bună, dar restul trebuie să fie mai mic decât numitorul: mai poți scoate întregi.' : x.e}</p>`); }
   if (x.tip === 'frac' && b > 0 && a * d === b * c) return fb('', `<p>${x.e || 'Fracția ta are aceeași valoare. Scrie-o fără să înmulțești sau să împarți sus și jos: jos pui totalul, sus partea cerută.'}</p>`);
+  /* La 'num' cu fr: true se poate scrie și o fracție: valoarea egală cu răspunsul nu e greșeală, iar greșelile se recunosc după valoare (2/20 = 1/10) */
+  const val = t => t.split('/').reduce((p, n) => p / n), k = x.w[q] ? q : x.fr ? Object.keys(x.w).find(t => Math.abs(val(t) - val(q)) < 1e-9) : null;
+  if (x.fr && Math.abs(val(q) - val(x.r)) < 1e-9) return fb('', '<p>Valoarea e bună: scrie rezultatul ca număr, fără fracție.</p>');
   S.t++; if (S.t > 1) return rezolva(x);
-  fb('', `<p><strong>Nu încă.</strong> ${x.w[q] || g.h}</p><p>Mai încearcă o dată.</p>`);
+  fb('', `<p><strong>Nu încă.</strong> ${x.w[k] || g.h}</p><p>Mai încearcă o dată.</p>`);
   const arata = el('button', 'Arată-mi rezolvarea'); arata.type = 'button'; arata.onclick = () => rezolva(x); $('rand').append(arata);
 }
 function rezolva(x) {

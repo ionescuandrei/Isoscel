@@ -134,7 +134,7 @@ export default { t: 'Fracții zecimale și date', c: '#1a5cff', l: [
  [2, 'Calculează: (1,2 + {4/5}) : 0,4.', '2 : 0,4 = 5', eq((1.2 + .8) / .4, 5)],
  [2, 'Calculează: 0,(6) · {3/4} + 1,5.', '{2/3} · {3/4} + 1,5 = 0,5 + 1,5 = 2', eq(2 / 3 * 3 / 4 + 1.5, 2)],
  [2, 'O sticlă are 1,5 l. Bei 3 pahare a câte 250 ml. Câți litri rămân?', '1,5 - 0,75 = 0,75 l', eq(1.5 - 3 * .25, .75)],
- [3, 'Calculează: [({1/2})^2 + 0,5] · (3 - {1/3}).', '{3/4} · {8/3} = 2', eq((.25 + .5) * (3 - 1 / 3), 2)],
+ [3, 'Calculează: [({1/2})^2 + 0,2] · (3 - {1/3}).', '0,45 · {8/3} = {9/20} · {8/3} = {6/5}', eq((.25 + .2) * (3 - 1 / 3), 6 / 5)],
  [3, 'Dan cheltuiește {2/5} din toți banii pe o carte și 0,25 din toți banii pe un suc. Îi rămân 21 de lei. Câți lei a avut?', 'Rămâne 1 - 0,4 - 0,25 = 0,35 din bani; 21 : 0,35 = 60 lei', eq(60 * .35, 21)]] },
 
 { t: 'Date, tabele și grafice', d: [['i', 'Câte ore dormi pe noapte?'], ['z', 'În medie, 9. Opt noaptea și una la ora de istorie.'], ['i', 'Asta nu e medie. Aia e o sumă.']], b: [

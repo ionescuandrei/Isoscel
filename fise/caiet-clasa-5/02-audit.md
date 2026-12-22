@@ -1,12 +1,41 @@
-# Audit matematic: Matematica lui Iso și Zero · clasa a V-a (versiunea: corectura din 22.12.2026, L17, L18, test final)
+# Audit matematic: Matematica lui Iso și Zero · clasa a V-a (versiunea: corectura din 22.12.2026, L17, L18, L26, test final)
 VERDICT: APROBAT
 
 ## Istoric
 - Versiunea anterioară (21.12.2026): APROBAT integral. Lecțiile 1–19 în runda 3 (02-audit-A.md), lecțiile 20–35 și testul final în runda 2 (02-audit-B.md). PDF de 82 de pagini.
 - Corectura din 22.12.2026, L16 (cap2.mjs, p. 34, „Introducem întregii în fracție”: 3 = 15/5, apoi 15/5 + 2/5 = 17/5): APROBAT. Calcule verificate cu `node -e "console.log(3*5, 3*5+2, 17/5===3+2/5, 15/5===3, (15+2)/5===17/5, 4*7+3)"` → `15 17 true true true 31`; ex. 2 din L16 (31/7) rămâne corect; pagina 34 fără nimic tăiat. Corectura este deja în HEAD (commitul b7a6d40).
-- Runda de acum (22.12.2026): reaudit după corectura cerută de utilizator ca, în caiet, să nu mai apară răspunsul la întrebarea clipului 012 („1/2 + 1/4 = ?”): dialogul din L17 (p. 36), L18 ex. 8 (p. 39, răspuns p. 78), testul final ex. 12 (p. 75, răspuns p. 81).
+- Corectura din 22.12.2026, L17 / L18 / test final: reaudit după corectura cerută de utilizator ca, în caiet, să nu mai apară răspunsul la întrebarea clipului 012 („1/2 + 1/4 = ?”): dialogul din L17 (p. 36), L18 ex. 8 (p. 39, răspuns p. 78), testul final ex. 12 (p. 75, răspuns p. 81). APROBAT; detaliile în secțiunile de mai jos (Ce s-a schimbat, punctele 1–3). Corectura este deja în HEAD (commitul 64d8e21).
+- Runda de acum (22.12.2026): reaudit după corectura L26 ex. 7 (cap3.mjs r. 137, p. 55, răspuns p. 79), ultimul loc din caiet cu suma 1/4 + 1/2 (întrebarea deschisă a clipului 012). APROBAT. Detaliile în secțiunea „Corectura L26 ex. 7” de mai jos.
 
-## Ce s-a schimbat (verificat cu git)
+## Corectura L26 ex. 7 (runda de acum)
+**Ce s-a schimbat (verificat cu git).** `git diff HEAD --stat -- fise/caiet-clasa-5/` arată exact trei fișiere urmărite: `cap3.mjs` (1 linie, r. 137), `fisa.html` (2 linii regenerate), `stare.md` (1 linie nouă de jurnal). Diferența la nivel de cuvânt din fisa.html conține doar fragmentele ex. 7: în enunț „+ 0,5]” → „+ 0,2]”, în răspuns „3/4 · 8/3 = 2.” → „0,45 · 8/3 = 9/20 · 8/3 = 6/5.”; nimic altceva. cap1.mjs, cap2.mjs, cap4.mjs, final.mjs, motor.mjs, genereaza.mjs: neschimbate față de HEAD. fisa.pdf și previzualizare/ sunt în .gitignore (nu apar în diff); au fost regenerate la 14:39, odată cu cap3.mjs; previzualizarea are 82 de pagini.
+- Vechi: [(1/2)² + 0,5] · (3 − 1/3) = 3/4 · 8/3 = 2.
+- Nou: [(1/2)² + 0,2] · (3 − 1/3); răspuns „0,45 · 8/3 = 9/20 · 8/3 = 6/5”. Verificarea din sursă: `eq((.25 + .2) * (3 - 1 / 3), 6 / 5)` cu eq = |a − b| < 1e-9 (motor.mjs r. 101): adevărată.
+
+**Calcule verificate.**
+`node -e "const F=(a,b)=>{const g=(x,y)=>y?g(y,x%y):x;const d=g(a,b);return a/d+'/'+b/d}; console.log(0.25+0.2, F(45,100), F(9*8,20*3), (0.25+0.2)*(3-1/3), 6/5, 3-1/3===8/3)"` → `0.45 9/20 6/5 1.2 1.2 true`
+`node -e "console.log((.25 + .2) * (3 - 1 / 3), 6/5, Math.abs((.25+.2)*(3-1/3)-6/5))"` → `1.2 1.2 0`
+- (1/2)² = 1/4 = 0,25 ✔; 0,25 + 0,2 = 0,45 ✔; 0,45 = 45/100 = 9/20 ✔ (simplificare cu 5); 3 − 1/3 = 9/3 − 1/3 = 8/3 ✔; 9/20 · 8/3 = 72/60 = 6/5 ✔ (simplificând 9 cu 3 și 8 cu 20: 3/5 · 2/1 = 6/5). 6/5 = 1 1/5 = 1,2.
+- Ordinea operațiilor: puterea în paranteza rotundă, adunarea în paranteza dreaptă, scăderea în a doua paranteză, apoi înmulțirea ✔.
+- Răspunsul nu mai conține suma 1/4 + 1/2 și nici 3/4 ca rezultat.
+
+**Enunț ↔ răspuns, pe previzualizări.**
+- p. 55: ex. 7 ★★★ „Calculează: [(1/2)² + 0,2] · (3 − 1/3).” — se citește integral, fracțiile randate corect, nimic tăiat; ex. 1–6 și 8 neschimbate; subsolul 55.
+- p. 79: „26. Calcule și probleme cu de toate”, 7. „0,45 · 8/3 = 9/20 · 8/3 = 6/5.” pe un rând, fără suprapuneri; se potrivește cu enunțul de la p. 55. Secțiunile 20–25 și restul L26 neschimbate.
+
+**Nivelul (clasa a V-a).** Transformarea 0,45 → 45/100 → 9/20 este firească: L20 ex. 4 b) cere exact acest tip de transformare (răspuns 7/20), iar simplificarea cu 5 e predată în capitolul fracțiilor. Înmulțirea cu simplificare încrucișată (9 cu 3, 8 cu 20) e predată în L18. Exercițiul rămâne potrivit pentru ★★★, la aceeași dificultate ca varianta veche (care avea și ea un pas de transformare 0,5 → 1/2 implicit). Un elev poate merge și numai în zecimale după primul pas (0,45 · 8 : 3 = 3,6 : 3 = 1,2), rezultat echivalent.
+
+**Căutarea sumei 1/2 + 1/4 în surse.** `grep` în cap1–cap4.mjs și final.mjs după „{1/2} + {1/4}”, „{1/4} + {1/2}”, „1/2 + 1/4”, „1/4 + 1/2”, „0,5 + 0,25”, „0,25 + 0,5”, „.5 + .25”, „.25 + .5”, plus o căutare largă (orice „{1/2}|0,5|{2/4}|.5” urmat de „+” și „{1/4}|0,25|.25”, și invers): zero potriviri. Singurele sume cu 1/2 rămase sunt 1/2 + 1/2 (L17, dialogul „două jumătăți”, cap2 r. 71; L25 exemplul, cap3 r. 123), care nu ating întrebarea clipului 012. Toate aparițiile lui {3/4} rămase (cap2 r. 26, 28, 40, 47, 48, 67, 77, 86, 92, 95, 99, 103–106; cap3 r. 19, 123, 127, 132, 135; cap4 r. 155) sunt fracții date, simplificări, comparații sau produse/câturi, nu suma 1/2 + 1/4. (L26 ex. 2, 3/4 + 0,25 = 1, nu e întrebarea clipului.)
+
+**Ambiguități și riscuri în comentarii (L26 ex. 7).**
+- „Rezultatul e 1,2, nu 6/5.” → Echivalente (6/5 = 1,2 = 1 1/5); oricare formă e corectă.
+- „De ce 0,45 = 9/20?” → 45/100, simplificat cu 5. Observație opțională (nu e motiv de respingere): răspunsul ar putea arăta pasul „0,25 + 0,2 = 0,45”, dar la ★★★ e acceptabil așa.
+
+**Notă de proces.** În această rundă nu am rulat genereaza.mjs și nu am modificat nicio sursă; am citit doar diff-ul, previzualizările și am rulat verificările node de mai sus. Linia din stare.md („268 verificate, 0 picate”) aparține corecturii.
+
+## Corectura L17 / L18 / test final (runda anterioară, păstrată)
+
+### Ce s-a schimbat (verificat cu git)
 `git diff HEAD -- fise/caiet-clasa-5/` arată exact patru fișiere:
 - `cap2.mjs`: două linii (63, dialogul L17; 101, L18 ex. 8);
 - `final.mjs`: o linie (14, ex. 12);
@@ -42,7 +71,7 @@ Cu fracții exacte (c.m.m.d.c.), nu doar în virgulă mobilă:
 - Test final ex. 12: 0,(4) era deja în varianta aprobată; 0,3 → 3/10 e transformarea de bază din programa clasei a V-a. Finalul cere o simplificare (8/10 = 4/5), ca în manual. Potrivit pentru ★★☆; dificultatea e practic aceeași.
 
 ## Întrebările deschise din clipuri
-- Clipul 012 („1/2 + 1/4 = ?”, răspuns 3/4): cele trei locuri corectate nu mai conțin 1/2 + 1/4 sau 3/4 ca sumă. Căutare în surse (`grep` după „1/2} + {1/4}”, „1/4} + {1/2}”, „0,5 + 0,25”, „.5 + .25”, „.25 + .5”): singurul loc rămas este L26 ex. 7 (cap3.mjs r. 137, p. 55, răspuns p. 79), [(1/2)² + 0,5] · (3 − 1/3), unde (1/2)² + 0,5 = 0,25 + 0,5 = 3/4 este chiar suma 1/4 + 1/2. Matematic e corect; rămâne decizia utilizatorului (semnalat deja în stare.md). Nu e motiv de respingere.
+- Clipul 012 („1/2 + 1/4 = ?”, răspuns 3/4): cele trei locuri corectate nu mai conțin 1/2 + 1/4 sau 3/4 ca sumă. Căutare în surse (`grep` după „1/2} + {1/4}”, „1/4} + {1/2}”, „0,5 + 0,25”, „.5 + .25”, „.25 + .5”): singurul loc rămas este L26 ex. 7 (cap3.mjs r. 137, p. 55, răspuns p. 79), [(1/2)² + 0,5] · (3 − 1/3), unde (1/2)² + 0,5 = 0,25 + 0,5 = 3/4 este chiar suma 1/4 + 1/2. Matematic e corect; rămâne decizia utilizatorului (semnalat deja în stare.md). Nu e motiv de respingere. **Actualizare (runda de acum):** L26 ex. 7 a fost corectat; în caiet nu mai rămâne niciun loc cu suma 1/4 + 1/2.
 - L18 ex. 8 dă acum 1/2 + 1/3 = 5/6. Acesta este calculul corect pe care clipul 012 îl arată el însuși (brief: „Corect: 1/2 + 1/3 = 3/6 + 2/6 = 5/6”), nu răspunsul la întrebarea clipului. Nu dezvăluie nimic.
 - Exemplul de pe p. 36, 2 1/3 + 1 1/2 = 14/6 + 9/6 = 23/6, era în varianta aprobată și nu atinge 1/2 + 1/4.
 - Lecția online 17 (site/curs/clasa-5/17.html) are același dialog („o treime de pizza și o șesime… 3 + 6 jos, deci 2/9”), deci caietul și lecția online sunt consecvente.
@@ -56,7 +85,7 @@ Cu fracții exacte (c.m.m.d.c.), nu doar în virgulă mobilă:
 Pentru a citi lista de verificări am rulat o dată `node genereaza.mjs` (fără opțiuni recunoscute), care a regenerat fisa.html din aceleași surse. Diferența față de HEAD a rămas identică (aceleași 33 de fragmente, aceleași 3 linii); fisa.pdf și previzualizările (14:28) nu au fost atinse. Nicio sursă (.mjs) nu a fost modificată.
 
 ## Răspunsul la întrebarea de final
-Nu se aplică: caietul nu are o întrebare de final proprie. Răspunsurile exercițiilor afectate sunt verificate mai sus: L18 ex. 8 = 5/6; test final ex. 12 = 4/5.
+Nu se aplică: caietul nu are o întrebare de final proprie. Răspunsurile exercițiilor afectate sunt verificate mai sus: L18 ex. 8 = 5/6; test final ex. 12 = 4/5. L26 ex. 7 = 6/5 (= 1,2).
 
 ## Corecturi obligatorii
 Niciuna.

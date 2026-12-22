@@ -105,6 +105,12 @@ const FACEBOOK_CAIET = (p => foaie(p, pilula(p, 70, 'Clasa a V-a · PDF gratuit'
   + pers(zero(''), 800, 850, 210) + replica(70, 875, 700, ['Perfect. Azi îmi puteți', 'spune „Rest”.'], '#eef4ff', p.cern)
   + marker(1150, 'isoscel.com', 80) + semnatura(p, 1290)))(HARTIE);
 
+// Postarea despre lecțiile online de clasa a V-a (pilotul cu fracții, lecțiile 14–19).
+const FACEBOOK_CURS = (p => foaie(p, pilula(p, 70, 'Clasa a V-a · gratuit, fără cont') + T(540, 270, 100, 'Lecții online', p.cern) + T(540, 385, 100, 'despre fracții', p.cern)
+  + caseta(p, 470, 520) + [['1.', 'Un video scurt cu teoria'], ['2.', 'Un joc pe ecran'], ['3.', '5 exerciții de rezolvat']].map(([n, t], i) => rand(p, 580 + i * 120, `<tspan fill="${p.rosu}">${n}</tspan> ${t}`, p.cern, 54)).join('')
+  + rand(p, 940, 'La o greșeală, îi explicăm ce a greșit.', p.alb, 40)
+  + marker(1110, 'isoscel.com/curs', 76) + semnatura(p, 1290)))(HARTIE);
+
 const font = [400, 600, 800].flatMap(g => [['latin-ext', 'U+0100-02BA,U+1E00-1EFF,U+20A0-20C0'], ['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2190-2215']].map(([n, r]) =>
   `@font-face{font-family:Lexend;font-weight:${g};src:url(data:font/woff2;base64,${readFileSync(join(ROOT, `site/fonts/lexend-${n}-${g}-normal.woff2`)).toString('base64')}) format("woff2");unicode-range:${r}}`)).join('\n');
 const pagina = (corp, css = '') => `<!DOCTYPE html><html lang="ro"><meta charset="utf-8"><style>${font}\nhtml,body{margin:0}svg{display:block;width:100%}text{font-family:Lexend;font-weight:800;white-space:pre}${css}</style>${corp}</html>`;
@@ -125,6 +131,7 @@ try {
   if (!doar || doar === 'facebook') {
     await poza(pagina(FACEBOOK), join(ROOT, 'facebook', 'postare-fixata.png'), 1080, 1350);
     await poza(pagina(FACEBOOK_CAIET), join(ROOT, 'facebook', 'caiet-clasa-5.png'), 1080, 1350);
+    await poza(pagina(FACEBOOK_CURS), join(ROOT, 'facebook', 'lectii-clasa-5.png'), 1080, 1350);
   }
   // Previzualizare: decupajele reale (cerc, 3:4), în ordinea programării, cele mai noi primele.
   const ordine = ['009', '006', '005', '004', '003', '002', '008', '007', '001', '010'];

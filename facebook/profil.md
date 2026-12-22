@@ -43,3 +43,7 @@ După publicare: ⋯ → Fixează sus.
 ## Postarea despre caietul de clasa a V-a
 Publicată pe 21.12.2026: https://www.facebook.com/122101325679589680/posts/122101440045589680
 Imaginea: `facebook/caiet-clasa-5.png` (se reface cu `node recorder/instagram.mjs facebook`). Textul: `facebook/caiet-clasa-5.txt`
+
+## Postarea despre lecțiile online de clasa a V-a
+Publicată pe 22.12.2026: https://www.facebook.com/122101325679589680/posts/122102574393589680
+Imaginea: `facebook/lectii-clasa-5.png` (se reface cu `node recorder/instagram.mjs facebook`). Textul: `facebook/lectii-clasa-5.txt`

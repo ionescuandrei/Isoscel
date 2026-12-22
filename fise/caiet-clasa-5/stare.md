@@ -8,3 +8,4 @@
 - Runda 2, corecturi obligatorii: L32 triunghiul vizibil isoscel; L32 jocul cere a doua îndoitură perpendiculară; L31 regula împărțirii. Aplicate și observațiile opționale (L2, L8, L9, L10, L15, L18–L20, L23, L26, L30–L32, L35).
 - Runda 3: L19, fracția 1 200/100 (se citea ca număr mixt); L4, câtul și restul sunt unice.
 - Final: APROBAT integral (02-audit.md). PDF: 82 de pagini, publicat pe https://isoscel.com/fise/caiet-clasa-5.pdf (21.12.2026).
+- Corectură 22.12.2026 (cerută de utilizator): L16 „Întregi din fracții. Comparare” (cap2.mjs, p. 34), introducerea întregilor arată întâi 3 = {15/5} (3 · 5 = 15 cincimi), apoi adunăm cele 2 cincimi: {15/5} + {2/5} = {17/5}. Verificare: `node -e "console.log(3*5, 3*5+2)"` → 15 17. PDF regenerat: 82 de pagini, nimic tăiat. Nepublicat încă pe site.

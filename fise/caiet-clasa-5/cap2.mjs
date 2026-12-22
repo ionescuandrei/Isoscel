@@ -41,7 +41,7 @@ export default { t: 'Fracții ordinare', c: '#1a5cff', l: [
 
 { t: 'Întregi din fracții. Comparare', d: [['i', 'Ai mâncat {7/4} de pizza?'], ['z', 'Da. Adică una întreagă și încă trei sferturi.'], ['i', 'Ai scos întregii din fracție!'], ['z', 'I-am scos și din cutie.']], b: [
  '**Scoatem întregii** cu împărțirea cu rest: {17/5}: [[17 = 5 · 3 + 2]], deci {17/5} = {3 2/5}. Câtul devine întregul, restul devine numărătorul, iar numitorul rămâne.',
- '**Introducem întregii în fracție:** {3 2/5} = {3 · 5 + 2/5} = {17/5}.',
+ '**Introducem întregii în fracție** pentru {3 2/5}. Întâi transformăm întregii: un întreg are 5 cincimi, deci 3 întregi au 3 · 5 = 15 cincimi, adică 3 = {15/5}. Apoi adunăm cele 2 cincimi de după întregi: {15/5} + {2/5} = {17/5}. Deci {3 2/5} = {17/5}.',
  '**Pe axă**, împărțim fiecare unitate în atâtea părți egale câte spune numitorul:',
  fig(axis(0, 2, 0.25, [[0.75, 'A', RED], [1.75, 'B', BLUE]], (v, i) => i % 4 ? '' : v)),
  'Punctul A corespunde fracției {3/4}, iar punctul B, fracției {7/4} = {1 3/4}.',

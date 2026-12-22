@@ -36,7 +36,7 @@ ${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${nr}">` 
 <div class="wrap titlu"><h1>${T.t}</h1><p>Lecția ${L.nr} · ${cap2.t} · gratuit, fără cont</p></div></header>
 <main>
 <section class="paper"><div class="wrap">
-<div class="dialog">${T.d.map(([w, t]) => `<div class="say">${curat(w === 'z' ? zero('o') : iso(''))}<p>${m(t)}</p></div>`).join('')}</div>
+<div class="dialog">${(L.dialog || T.d).map(([w, t]) => `<div class="say">${curat(w === 'z' ? zero('o') : iso(''))}<p>${m(t)}</p></div>`).join('')}</div>
 ${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video src="${VIDEO}" poster="${POSTER}" controls playsinline preload="metadata" aria-label="Lecția video: ${T.t}"></video></div>
 <div>` : '<div class="doua"><div>'}<h2>Ideea</h2>${intro}${L.fig ? fig : ""}${regula}${areVideo ? '' : '</div>'}
 <div class="cutie" id="activ" data-tip="${L.activ}"></div>${areVideo ? '</div>' : ''}</div>

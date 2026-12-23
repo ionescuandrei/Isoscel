@@ -1,0 +1,21 @@
+De ce e greșit?
+Ai înmulțit 2 cu 3.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+2 e baza.
+3, cel mic,
+e exponentul.
+Exponentul arată
+de câte ori apare
+baza ca factor.
+3 factori
+2 ori 2 ori 2.
+2 ori 2 fac 4.
+Și încă o dată ori 2.
+2 la puterea a treia
+face 8, nu 6.
+6 e 2 ori 3,
+adică 2 plus 2 plus 2.
+Dar asta, cât face?
+Scrie în comentarii.

@@ -142,6 +142,43 @@ if ($('activ').dataset.tip === 'ciur') {
   arata();
 }
 
+/* Activitatea „suma și diferența pe segmente”: mic = (S − D) : 2, mare = mic + D */
+if ($('activ').dataset.tip === 'segmente') {
+  const SS = [20, 30, 40, 50, 60], DD = [2, 4, 6, 8, 10]; let x = 1, y = 1;
+  const alege = (id, et, A) => `<p class="et">${et}</p><div class="alege" role="group" aria-label="${et}" id="${id}">${A.map((n, i) => `<button type="button" data-i="${i}">${n}</button>`).join('')}</div>`;
+  $('activ').innerHTML = `<h3>Suma și diferența pe segmente</h3>${alege('f1', 'Suma numerelor', SS)}${alege('f2', 'Diferența lor', DD)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const S = SS[x], D = DD[y], m = (S - D) / 2, M = m + D, u = 250 / 35, X = 70;
+    const lin = (yy, a, b, c, t) => `<path d="M${X + a * u} ${yy}H${X + b * u}" stroke="${c}" stroke-width="7"/><path d="M${X + a * u} ${yy - 9}v18M${X + b * u} ${yy - 9}v18" stroke="#15171c" stroke-width="2.4"/>${t ? `<text x="${X + (a + b) / 2 * u}" y="${yy - 14}" text-anchor="middle" font-size="15" font-weight="800" fill="${c}">${t}</text>` : ''}`;
+    const o = `<text x="4" y="45" font-size="16" font-weight="700">mic</text><text x="4" y="95" font-size="16" font-weight="700">mare</text>` + lin(40, 0, m, '#1a5cff', m) + lin(90, 0, m, '#1a5cff', m) + lin(90, m, M, '#d7301f', D)
+      + `<path d="M${X + 35 * u + 18} 30h8V100h-8" fill="none" stroke="#15171c" stroke-width="2.4"/><text x="${X + 35 * u + 32}" y="70" font-size="15" font-weight="700">${S}</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 112" aria-hidden="true">${o}</svg>`;
+    for (const [g, v] of [['f1', x], ['f2', y]]) for (const e of $(g).querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === v));
+    $('spune').innerHTML = `Dăm la o parte diferența (roșu): ${S} − ${D} = ${S - D}. Rămân 2 segmente egale: ${S - D} : 2 = ${m}. Numerele sunt <strong>${m}</strong> și <strong>${M}</strong> (${m} + ${D}). Proba: ${m} + ${M} = ${S}.`; };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { x = +b.dataset.i; arata(); } };
+  $('f2').onclick = e => { const b = e.target.closest('button'); if (b) { y = +b.dataset.i; arata(); } };
+  arata();
+}
+
+/* Activitatea „ograda”: C capete, P picioare; copilul schimbă găini în iepuri până se potrivesc picioarele */
+if ($('activ').dataset.tip === 'ograda') {
+  const O = [[10, 32], [15, 46], [14, 44]]; let o = 0, k = 0;
+  $('activ').innerHTML = `<h3>Ograda</h3><p class="et">Alege ograda:</p><div class="alege" role="group" aria-label="Ograda" id="f1">${O.map(([c, p], i) => `<button type="button" data-i="${i}">${c} capete, ${p} de picioare</button>`).join('')}</div>
+    <div id="br"></div><div class="reglaj"><span>Iepuri</span><button type="button" id="k-" aria-label="Mai puțini iepuri">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mai mulți iepuri">+</button></div><p id="spune" aria-live="polite"></p>`;
+  const gaina = (x, y) => `<circle cx="${x}" cy="${y}" r="11" fill="#ffd92e" stroke="#15171c" stroke-width="2"/><path d="M${x - 4} ${y + 11}v9M${x + 4} ${y + 11}v9" stroke="#15171c" stroke-width="2.2"/>`;
+  const iepure = (x, y) => `<path d="M${x - 5} ${y - 9}v-11M${x + 5} ${y - 9}v-11" stroke="#7b818c" stroke-width="4" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="13" ry="11" fill="#e3e6ec" stroke="#15171c" stroke-width="2"/><path d="M${x - 9} ${y + 9}v10M${x - 3} ${y + 11}v9M${x + 3} ${y + 11}v9M${x + 9} ${y + 9}v10" stroke="#15171c" stroke-width="2.2"/>`;
+  const arata = () => { const [C, P] = O[o]; k = Math.max(0, Math.min(k, C)); let s = '';
+    for (let i = 0; i < C; i++) { const x = 22 + (i % 8) * 48, y = 34 + Math.floor(i / 8) * 54; s += i < k ? iepure(x, y) : gaina(x, y); }
+    $('br').innerHTML = `<svg viewBox="0 0 400 ${30 + Math.ceil(C / 8) * 54}" aria-hidden="true">${s}</svg>`; $('ko').textContent = k;
+    $('k-').disabled = k === 0; $('k+').disabled = k === C;
+    for (const e of $('f1').querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === o));
+    const L = 2 * (C - k) + 4 * k;
+    $('spune').innerHTML = `${C - k} ${C - k === 1 ? 'găină' : 'găini'} și ${k} ${k === 1 ? 'iepure' : 'iepuri'}: ${2 * (C - k)} + ${4 * k} = ${L} de picioare. `
+      + (L === P ? `<strong>Exact ${P}!</strong> Fiecare iepure a adus 2 picioare în plus: (${P} − ${2 * C}) : 2 = ${k}.` : L < P ? `Mai lipsesc ${P - L} picioare. Un iepure în locul unei găini aduce 2 în plus.` : `Sunt cu ${L - P} picioare prea multe. O găină în locul unui iepure scade 2.`); };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { o = +b.dataset.i; k = 0; arata(); } };
+  $('k-').onclick = () => { k--; arata(); }; $('k+').onclick = () => { k++; arata(); };
+  arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

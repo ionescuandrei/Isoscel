@@ -179,6 +179,120 @@ if ($('activ').dataset.tip === 'ograda') {
   arata();
 }
 
+/* Activitățile capitolului „Numere naturale” (lecțiile 1–9). Ajutoare comune: butoane de ales și „de” după numerale de la 20 în sus. */
+const alegeN = (id, et, A, f = String) => `<p class="et">${et}</p><div class="alege" role="group" aria-label="${et}" id="${id}">${A.map((v, i) => `<button type="button" data-i="${i}">${f(v)}</button>`).join('')}</div>`;
+const apasat = (id, v) => { for (const e of $(id).querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === v)); };
+const laClic = (id, f) => { $(id).onclick = e => { const b = e.target.closest('button'); if (b) f(+b.dataset.i); }; };
+const de = n => n % 100 >= 20 || (n >= 100 && n % 100 === 0) ? ' de' : '';
+const nr = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const tip = $('activ').dataset.tip;
+
+/* L1 „rotunjirea pe axă” */
+if (tip === 'rotunjire') {
+  const N = [256, 3718, 6451, 9083], O = [[10, 'zeci', 'unităților'], [100, 'sute', 'zecilor'], [1000, 'mii', 'sutelor']]; let x = 1, y = 1;
+  $('activ').innerHTML = `<h3>Rotunjirea pe axă</h3>${alegeN('f1', 'Numărul', N, nr)}${alegeN('f2', 'Rotunjesc la', O, o => o[1])}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = N[x], [o, nume, cif] = O[y], lo = Math.floor(n / o) * o, hi = lo + o, d = Math.floor(n / (o / 10)) % 10, r = d >= 5 ? hi : lo, X = v => 40 + (v - lo) / o * 320;
+    let s = '<path d="M30 50H370" stroke="#15171c" stroke-width="3"/>';
+    for (let i = 0; i <= 10; i++) s += `<path d="M${40 + i * 32} ${i % 5 ? 44 : 38}v${i % 5 ? 12 : 24}" stroke="#15171c" stroke-width="${i % 5 ? 1.5 : 2.5}"/>`;
+    s += `<text x="40" y="86" text-anchor="middle" font-size="15" font-weight="700">${nr(lo)}</text><text x="360" y="86" text-anchor="middle" font-size="15" font-weight="700">${nr(hi)}</text>`
+      + `<circle cx="${X(n)}" cy="50" r="7" fill="#d7301f"/><text x="${X(n)}" y="26" text-anchor="middle" font-size="15" font-weight="800" fill="#d7301f">${nr(n)}</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 96" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `${nr(n)} este între ${nr(lo)} și ${nr(hi)}. Cifra ${cif} este ${d}: ${d >= 5 ? 'cel puțin 5, deci rotunjim în sus' : 'mai mică decât 5, deci rotunjim în jos'}. <strong>${nr(n)} ≈ ${nr(r)}</strong> (la ${nume}).`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L2 „suma lui Gauss”: două scări de pătrățele formează un dreptunghi n × (n + 1) */
+if (tip === 'gauss') {
+  const N = [4, 5, 6, 8, 10]; let x = 2;
+  $('activ').innerHTML = `<h3>Suma lui Gauss</h3>${alegeN('f1', '1 + 2 + … + n, cu n =', N)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = N[x], c = Math.min(30, 230 / (n + 1)); let s = '';
+    for (let i = 1; i <= n; i++) for (let j = 0; j <= n; j++) s += `<rect x="${(i - 1) * c + 2}" y="${(n - j) * c + 2}" width="${c}" height="${c}" fill="${j < i ? '#1a5cff' : '#f5c4bd'}" stroke="#15171c" stroke-width="1.5"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 ${n * c + 4} ${(n + 1) * c + 4}" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = `Scara albastră are 1 + 2 + … + ${n} pătrățele. Cu încă una la fel, întoarsă (roșu), face un dreptunghi de ${n} · ${n + 1} = ${n * (n + 1)} de pătrățele. Deci <strong>1 + 2 + … + ${n} = ${n * (n + 1)} : 2 = ${n * (n + 1) / 2}</strong>.`.replace(/(\d+) de pătrățele/, (m, k) => `${k}${de(+k)} pătrățele`); };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L3 „dreptunghiul”: a · (b + c) = a · b + a · c */
+if (tip === 'dreptunghi') {
+  const A = [2, 3, 4, 5], B = [2, 3, 4, 5], Cc = [1, 2, 3]; let x = 2, y = 1, z = 1;
+  $('activ').innerHTML = `<h3>Dreptunghiul cu pătrățele</h3>${alegeN('f1', 'Rânduri (a)', A)}${alegeN('f2', 'Coloane albastre (b)', B)}${alegeN('f3', 'Coloane roșii (c)', Cc)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const a = A[x], b = B[y], c = Cc[z], u = 36; let s = '';
+    for (let i = 0; i < a; i++) for (let j = 0; j < b + c; j++) s += `<rect x="${2 + j * u}" y="${2 + i * u}" width="${u}" height="${u}" fill="${j < b ? '#b9cbff' : '#f5c4bd'}" stroke="#15171c" stroke-width="1.5"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 ${(b + c) * u + 4} ${a * u + 4}" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y); apasat('f3', z);
+    $('spune').innerHTML = `Pe bucăți: ${a} · ${b} + ${a} · ${c} = ${a * b} + ${a * c} = ${a * b + a * c}. Tot dreptunghiul: ${a} · (${b} + ${c}) = ${a} · ${b + c} = ${a * (b + c)}. <strong>Același număr de pătrățele</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); laClic('f3', i => { z = i; arata(); }); arata();
+}
+
+/* L4 „grupe egale”: D bile în grupe de câte Î; restul rămâne deoparte */
+if (tip === 'grupe') {
+  const D = [17, 22, 24, 31], I = [3, 4, 5, 6]; let x = 0, y = 1;
+  $('activ').innerHTML = `<h3>Grupe egale</h3>${alegeN('f1', 'Câte bile (deîmpărțitul)', D)}${alegeN('f2', 'Câte într-o grupă (împărțitorul)', I)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const d = D[x], i = I[y], c = Math.floor(d / i), r = d % i; let s = '';
+    for (let k = 0; k < d; k++) { const g = Math.floor(k / i), p = k % i, rest = g >= c; s += `<circle cx="${20 + p * 30}" cy="${16 + g * 24}" r="9" fill="${rest ? '#d7301f' : '#1a5cff'}"/>`; }
+    for (let g = 0; g < c; g++) s += `<rect x="6" y="${4 + g * 24}" width="${i * 30 - 2}" height="24" rx="12" fill="none" stroke="#15171c" stroke-width="1.5"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 200 ${Math.ceil(d / i) * 24 + 8}" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `${d} : ${i} dă <strong>câtul ${c}</strong> (grupe pline) și <strong>restul ${r}</strong> (${r === 1 ? 'bila roșie' : r ? 'bilele roșii' : 'nicio bilă rămasă'}). Proba: ${i} · ${c} + ${r} = ${d}. Restul ${r} e mai mic decât ${i}.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L5 „pătratul”: n² puncte așezate în pătrat */
+if (tip === 'patrat') {
+  const N = [1, 2, 3, 4, 5]; let x = 2;
+  $('activ').innerHTML = `<h3>Pătratul unui număr</h3>${alegeN('f1', 'Latura (n)', N)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = N[x]; let s = '';
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += `<circle cx="${22 + j * 36}" cy="${22 + i * 36}" r="12" fill="#ffd92e" stroke="#15171c" stroke-width="2"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 188 188" width="188" height="188" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = `${n === 1 ? '1 rând a câte 1 punct' : `${n} rânduri a câte ${n} puncte`}: ${n}<sup>2</sup> = ${n} · ${n} = <strong>${n * n}</strong>. De aceea puterea a doua se numește „pătrat”.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L6 „numărăm factorii”: 2^m · 2^n = 2^(m + n) */
+if (tip === 'factori') {
+  const N = [1, 2, 3, 4, 5]; let x = 2, y = 1;
+  $('activ').innerHTML = `<h3>Numărăm factorii</h3>${alegeN('f1', 'Primul exponent (albastru)', N)}${alegeN('f2', 'Al doilea exponent (roșu)', N)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const m = N[x], n = N[y]; let s = '';
+    for (let k = 0; k < m + n; k++) s += `<rect x="${4 + k * 39}" y="6" width="34" height="34" rx="8" fill="${k < m ? '#1a5cff' : '#d7301f'}"/><text x="${21 + k * 39}" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">2</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 46" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `2<sup>${m}</sup> · 2<sup>${n}</sup>: ${m} ${m === 1 ? 'factor' : 'factori'} și încă ${n}, în total ${m + n}. Deci 2<sup>${m}</sup> · 2<sup>${n}</sup> = <strong>2<sup>${m + n}</sup> = ${nr(2 ** (m + n))}</strong>. Exponenții se adună.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L7 „becurile”: patru locuri în baza 2 (8, 4, 2, 1) */
+if (tip === 'binar') {
+  const V = [8, 4, 2, 1], on = [true, false, true, false];
+  $('activ').innerHTML = `<h3>Becurile bazei 2</h3><p class="et">Aprinde sau stinge becurile:</p><div class="alege" role="group" aria-label="Becurile" id="f1">${V.map((v, i) => `<button type="button" data-i="${i}">${v}</button>`).join('')}</div><div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { let s = '';
+    V.forEach((v, i) => { s += `<circle cx="${50 + i * 100}" cy="34" r="24" fill="${on[i] ? '#ffd92e' : '#e3e6ec'}" stroke="#15171c" stroke-width="2.5"/><text x="${50 + i * 100}" y="42" text-anchor="middle" font-size="22" font-weight="800">${on[i] ? 1 : 0}</text><text x="${50 + i * 100}" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#7b818c">${v}</text>`; });
+    $('br').innerHTML = `<svg viewBox="0 0 400 94" aria-hidden="true">${s}</svg>`;
+    for (const e of $('f1').querySelectorAll('button')) e.setAttribute('aria-pressed', String(on[+e.dataset.i]));
+    const n = V.reduce((a, v, i) => a + (on[i] ? v : 0), 0), apr = V.filter((_, i) => on[i]);
+    $('spune').innerHTML = `${on.map(b => b ? 1 : 0).join('')}<sub>(2)</sub> = ${apr.length ? apr.join(' + ') : '0'} = <strong>${n}</strong> în baza 10. Fiecare bec aprins adaugă valoarea locului său.`; };
+  laClic('f1', i => { on[i] = !on[i]; arata(); }); arata();
+}
+
+/* L8 „pas cu pas”: un calcul făcut în ordinea operațiilor */
+if (tip === 'ordine') {
+  const P = [[['7 + 2 · 5', ''], ['7 + 10', 'Înmulțirea înaintea adunării: 2 · 5 = 10.'], ['17', 'Apoi adunarea.']],
+    [['(7 + 2) · 5', ''], ['9 · 5', 'Întâi paranteza: 7 + 2 = 9.'], ['45', 'Apoi înmulțirea.']],
+    [['45 − 2<sup>2</sup> · 7', ''], ['45 − 4 · 7', 'Întâi puterea: 2<sup>2</sup> = 4.'], ['45 − 28', 'Apoi înmulțirea: 4 · 7 = 28.'], ['17', 'La urmă scăderea.']],
+    [['20 : 4 · 3 − 1', ''], ['5 · 3 − 1', 'Împărțirea și înmulțirea, de la stânga: întâi 20 : 4 = 5.'], ['15 − 1', 'Apoi 5 · 3 = 15.'], ['14', 'La urmă scăderea.']]];
+  let x = 0, k = 0;
+  $('activ').innerHTML = `<h3>Calculul pas cu pas</h3>${alegeN('f1', 'Alege calculul', P, p => p[0][0])}<ol class="pas" id="br"></ol><div class="rand"><button type="button" class="go" id="urm">Pasul următor</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const p = P[x]; apasat('f1', x);
+    $('br').innerHTML = p.slice(0, k + 1).map(([e, t]) => `<li><b>${e}</b><span>${t || 'Calculul de la care pornim.'}</span></li>`).join('');
+    $('urm').hidden = k >= p.length - 1; $('spune').innerHTML = k >= p.length - 1 ? `Rezultatul: <strong>${p.at(-1)[0]}</strong>.` : ''; };
+  laClic('f1', i => { x = i; k = 0; arata(); }); $('urm').onclick = () => { k++; arata(); }; arata();
+}
+
+/* L9 „reducerea la unitate”: prețul unei bucăți, apoi al mai multora */
+if (tip === 'unitate') {
+  const P = [[3, 24, 'caiete', 'caiet'], [2, 22, 'bilete', 'bilet'], [4, 52, 'mingi', 'minge']]; let x = 0, k = 5;
+  $('activ').innerHTML = `<h3>Reducerea la unitate</h3>${alegeN('f1', 'Știu că', P, ([q, p, pl]) => `${q} ${pl} costă ${p}${de(p)} lei`)}<div class="reglaj"><span>Vreau să cumpăr</span><button type="button" id="k-" aria-label="Mai puține">−</button><output id="ko"></output><button type="button" id="k+" aria-label="Mai multe">+</button></div><ol class="pas" id="br"></ol>`;
+  const arata = () => { const [q, p, pl, sg] = P[x], u = p / q, buc = n => n === 1 ? `1 ${sg}` : `${n} ${pl}`; apasat('f1', x); $('ko').textContent = k; $('k-').disabled = k === 1; $('k+').disabled = k === 10;
+    $('br').innerHTML = [[`${buc(q)} … ${p}${de(p)} lei`, 'Ce știm.'], [`1 ${sg} … ${p} : ${q} = ${u} lei`, 'Reducem la unitate: împărțim.'], [`${buc(k)} … ${u} · ${k} = ${u * k}${de(u * k)} lei`, 'Apoi înmulțim cu câte vrem.']].map(([e, t]) => `<li><b>${e}</b><span>${t}</span></li>`).join(''); };
+  laClic('f1', i => { x = i; arata(); }); $('k-').onclick = () => { k--; arata(); }; $('k+').onclick = () => { k++; arata(); }; arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

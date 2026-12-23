@@ -10,6 +10,8 @@ const pub = lectii.flatMap(c => c.l).filter(x => fs.existsSync(new URL(`${x.nr}.
 // Testele de final ale capitolelor: apar în cuprins după capitolul lor, dacă pagina există pe site.
 const TESTE = { 1: { slug: 'test-fractii', t: 'Testul de final: Fracții ordinare' } };
 const test = k => TESTE[k] && fs.existsSync(new URL(`${TESTE[k].slug}.html`, CLASA)) ? `<p><a class="btn btn-ink" href="${TESTE[k].slug}">${TESTE[k].t}</a></p><p class="note">10 itemi, ca la o evaluare, cu rezolvări după predare. Părintele poate pune o recompensă.</p>` : '';
+// Capitolele cu toate lecțiile publicate, pentru textul de pe pagina „Cursuri”
+const gata = lectii.filter(c => c.l.every(x => pub.includes(x))).map(c => c.t);
 const ram = x => x === 1 ? '1 lecție' : `${x} lecții`;
 const pagina = (baza, titlu, desc, canon, fir, cap, corp) => `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +26,7 @@ const cursuri = pagina('../', 'Cursuri online', 'Cursuri online gratuite de mate
   '<h1>Cursuri online</h1><p>Lecții gratuite, fără cont: un clip scurt, teoria pe înțeles și exerciții care îți arată unde ai greșit.</p>',
   `<section class="paper"><div class="wrap"><div class="grid">
   <article class="card"><span class="tag tag-blue">Clasa a V-a</span><h3>Matematica lui Iso și Zero</h3>
-  <p>Toată materia clasei a V-a, în ${n} de lecții. Le publicăm pe rând, începând cu fracțiile ordinare.</p>
+  <p>Toată materia clasei a V-a, în ${n} de lecții. ${gata.length ? `${gata.length === 1 ? 'Este online capitolul' : 'Sunt online capitolele'} ${gata.map(t => `„${t}”`).join(gata.length === 2 ? ' și ' : ', ')}; celelalte urmează.` : 'Le publicăm pe rând.'}</p>
   <div class="foot"><span class="meta">${ram(pub.length)} din ${n} · gratuit</span><a class="btn btn-ink" href="clasa-5/">Vezi lecțiile</a></div></article>
 </div><p class="note">Pentru clasele 6–8 și pentru Evaluarea Națională găsești deocamdată <a href="../#fise">fișele gratuite în PDF</a>.</p></div></section>`);
 

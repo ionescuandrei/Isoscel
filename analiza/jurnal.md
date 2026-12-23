@@ -40,7 +40,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Instagram | 2026-12-29 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Facebook | 2026-12-24 12:00 | | | | | | | | | programat |
-| 010-impartire-la-jumatate | TikTok | 2026-12-21 10:37 |  | 4464 |  | ~26,1% (calculat din 11,1 s) | 4,66% | 6 | 15 | 2 | publicat; citit pe 22.12, 09:36 (~23 h, TikTok Studio): 45 aprecieri, +9 urmăritori, timp total 13h42m21s, timp mediu 11,1 s, durata 42,54 s; pe 21.12, 11:15: 176 vizualizări (captură); pe 22.12, 09:33: 4417 vizualizări (captură de profil); pe 23.12, 13:09: 6875 vizualizări (captură de profil, ~51 h) |
+| 010-impartire-la-jumatate | TikTok | 2026-12-21 10:37 |  | 4464 | 42% | ~26,1% (calculat din 11,1 s) | 4,66% | 6 | 15 | 2 | publicat; citit pe 22.12, 09:36 (~23 h, TikTok Studio): 45 aprecieri, +9 urmăritori, timp total 13h42m21s, timp mediu 11,1 s, durata 42,54 s; pe 21.12, 11:15: 176 vizualizări (captură); pe 22.12, 09:33: 4417 vizualizări (captură de profil); pe 23.12, 13:09: 6875 vizualizări (captură de profil, ~51 h); rămași la 3 s: 42% (dat de utilizator pe 23.12) |
 | 010-impartire-la-jumatate | Shorts | 2026-12-22 18:00 | Cât face 6 împărțit la o jumătate? | 1147 |  |  |  | 2 |  |  | publicat |
 | 010-impartire-la-jumatate | Instagram | 2026-12-21 09:35 | | | | | | | | | publicat |
 | 010-impartire-la-jumatate | Facebook | 2026-12-21 09:33 | | | | | | | | | publicat |

@@ -401,6 +401,20 @@ if (tip === 'ceas') {
   laClic('f1', i => { x = i; arata(); }); arata();
 }
 
+/* L27 „numărătoarea”: răspunsurile intră unul câte unul în tabelul de frecvență și în bare; la final, media cu frecvențe */
+if (tip === 'frecventa') {
+  const S = [['Câți frați ai?', [1, 0, 2, 1, 1, 3, 0, 1, 2, 1], 'numărul de frați'], ['Ce notă ai luat?', [9, 10, 8, 9, 7, 9, 10, 9, 8, 9], 'nota'], ['Câte minute faci până la școală?', [10, 5, 15, 10, 20, 10, 5, 15], 'minute']]; let x = 0, k = 1;
+  $('activ').innerHTML = `<h3>Numărătoarea</h3>${alegeN('f1', 'Întrebarea', S, s => s[0])}<p class="et" id="lista"></p><div id="br"></div><div class="rand"><button type="button" class="go" id="urm">Următorul răspuns</button><button type="button" id="tot">Toate odată</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [, D, u] = S[x], V = [...new Set(D)].sort((a, b) => a - b), n = D.length, gata = k >= n, F = V.map(v => D.slice(0, k).filter(d => d === v).length), h = 26, y0 = 160, W = 400 / V.length; let s = `<path d="M8 ${y0}H392" stroke="#15171c" stroke-width="2"/>`;
+    V.forEach((v, i) => { const X = i * W + W / 2, nou = D[k - 1] === v; s += `<rect x="${X - 26}" y="${y0 - F[i] * h}" width="52" height="${F[i] * h}" fill="${nou && !gata ? '#f5c4bd' : '#b9cbff'}" stroke="#15171c" stroke-width="1.5"/><text x="${X}" y="${y0 - F[i] * h - 6}" text-anchor="middle" font-weight="800">${F[i]}</text><text x="${X}" y="${y0 + 22}" text-anchor="middle">${v}</text>`; }); s += `<text x="392" y="${y0 + 44}" text-anchor="end" fill="#7b818c">${u} →</text><text x="8" y="16" fill="#7b818c">câți elevi ↑</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 212" aria-hidden="true">${s}</svg>`; apasat('f1', x); $('urm').hidden = $('tot').hidden = gata;
+    $('lista').innerHTML = 'Răspunsurile: ' + D.map((d, i) => i < k - 1 || (gata && i === k - 1) ? `<strong>${d}</strong>` : i === k - 1 ? `<mark>${d}</mark>` : `<span class="gri">${d}</span>`).join(', ');
+    const t = V.reduce((a, v, i) => a + v * F[i], 0), fals = V.reduce((a, v) => a + v, 0) / V.length;
+    $('spune').innerHTML = !gata ? `Răspunsul ${k} din ${n}: ${D[k - 1]}. Bara lui crește cu 1. Frecvența fiecărei valori e înălțimea barei.`
+      : `Frecvențele: ${V.map((v, i) => `${v} → ${F[i]}`).join('; ')}. Suma lor: ${F.join(' + ')} = ${n}, cât toate răspunsurile. Media: (${V.map((v, i) => `${v} · ${F[i]}`).join(' + ')}) : ${n} = ${t} : ${n} = <strong>${vg(t / n)}</strong>. Fără frecvențe ar ieși (${V.join(' + ')}) : ${V.length} = ${vg(fals)}: greșit, fiecare valoare ar conta o singură dată.`; };
+  laClic('f1', i => { x = i; k = 1; arata(); }); $('urm').onclick = () => { k++; arata(); }; $('tot').onclick = () => { k = S[x][1].length; arata(); }; arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

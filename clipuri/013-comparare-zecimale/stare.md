@@ -9,6 +9,6 @@
 | Distribuție | 6 | gata | varianta 1: „Ce e mai mare: 0,5 sau 0,45?”; TikTok la 12:30 |
 | Voce | 8 | GATA | 27,5 s, 392 car.; voce-text.json scenele 2, 4, 5, 6; voce-pauze.json { "7": 1.1 } |
 | Video și QA | 7 | TRECUT | runda 1; 27,5 s, video-cu-voce.mp4 |
-| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 25.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: de postat de utilizator la 12:30 |
+| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 25.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: publicat de utilizator 23.12, 13:10 |
 Artifact: https://claude.ai/artifact/DLrxAU5j2m2nSAtu3SEBMj (slug 63f39439-8824-4b58-8ce2-c076e540b972)
 Drive: 013-comparare-zecimale.mp4 și 013-comparare-zecimale-tiktok.txt în folderul Isocel (23.12)

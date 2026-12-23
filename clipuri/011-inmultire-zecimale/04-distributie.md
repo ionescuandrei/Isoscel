@@ -57,3 +57,23 @@ Cum citim testul:
 - Postăm la o oră apropiată de 005 (09:00) sau 006 (13:50) și notăm în jurnal ora exactă.
 - Notăm în jurnal: rămași la 3 s, % vizionat, timp mediu, complete, vizualizări, comentarii, salvări, distribuiri, plus câte comentarii dau răspunsul corect și câte cad în capcană.
 - Un singur clip dă un semnal orientativ, nu o dovadă. 009 a fost citit la ~3 zile, 005–006 la ~1 zi, iar 004 e un singur clip viral, deci comparațiile sunt aproximative.
+
+## Analiză după publicare (23.12.2026)
+
+TikTok, citit la ~48,7 h (Studio): 10.147 de vizualizări. Analiza completă e în `analiza/jurnal.md`, secțiunea „Analiză 23.12.2026”.
+
+| Metrică | Rezultat | Față de prag | Ce facem |
+|---|---|---|---|
+| Rămași la 3 s | 54% | 49–54%: ușor pozitiv (primul clip peste 48%) | Repetăm începutul: 012, 013 și 014 |
+| Procent vizionat / timp mediu | ~42,0% / 12,0 s | Ambele sub prag (44% / 13,2 s) | Procentul crește doar din durată. Cerem curba din Studio, la 5 s și 10 s |
+| Vizionări complete | 9,47% | Sub 16,43% (locul 2, după 002) | Întrebarea de final rămâne scurtă |
+| Comentarii la 1.000 | ~0,69 | Mult sub ~6,4 | La 014: întrebare de scris imediat după 3 s |
+| Salvări la 1.000 | ~2,3 | Sub ~4,2 (informativ) | Nimic |
+| Distribuiri la 1.000 | ~0,59 | Sub ~1,6 | Titlul pentru părinți rămâne de testat |
+
+Ce a mers: cadrul 0 cu greșeala tăiată și întrebarea gata la ~1,1 s (54% la 3 s), plus durata de ~30 s (procentul vizionat). Unde au plecat spectatorii: 46% în primele 3 s. Mai departe nu avem curba, deci nu putem numi scena.
+
+Schimbări pentru clipul următor (014):
+1. Păstrăm primele ~3 s exact ca la 011, dacă 012 și 013 confirmă la 48 h.
+2. Imediat după secunda 3, o întrebare cu răspuns numeric, de scris în comentarii („Tu cât zici că e corect?”), cu răspunsul dat abia la concluzie.
+3. Subiect cu o capcană la care răspunsul greșit e un număr crezut de mulți (ca 3 la 004), ca să apară dezacord în comentarii.

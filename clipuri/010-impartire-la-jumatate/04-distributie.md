@@ -43,3 +43,22 @@ La întrebarea de final, în primele 48 de ore nu confirmăm și nu corectăm r�
 | Distribuiri la 1.000 de vizualizări | ~0,6 (reper: 004, calculat din 29 la 45.500) | Testăm titlul pentru părinți (varianta 3) |
 
 Reperele sunt de pe TikTok. Cele de la 004 vin dintr-un singur clip viral, deci sunt orientative. Notăm în jurnal și ora postării, plus câte comentarii dau răspunsul corect și câte cad în capcană.
+
+## Analiză după publicare (23.12.2026)
+
+TikTok, citit la ~23 h (Studio, nu la 48 h): 4.464 de vizualizări, iar la ~51 h 6.875 (captură de profil). Analiza completă e în `analiza/jurnal.md`, secțiunea „Analiză 23.12.2026”.
+
+| Metrică | Rezultat | Față de prag |
+|---|---|---|
+| Rămași la 3 s | lipsă | nu se poate compara |
+| Procent vizionat | ~26,1% (11,1 s din 42,54 s) | sub 38,6% |
+| Vizionări complete | 4,66% | sub 16,43% |
+| Comentarii la 1.000 | ~1,34 | sub ~6,4 (dar dublu față de 011) |
+| Salvări la 1.000 | ~3,4 | peste ~1,5 |
+| Distribuiri la 1.000 | ~0,45 | sub ~0,6 |
+
+Ce a mers: salvările (caseta cu regula rămâne pe ecran) și urmăritorii (9, ~2,0 la 1.000). Unde au plecat spectatorii: curba nu e în jurnal. Timpul mediu de 11,1 s dintr-un clip de 42,54 s arată că majoritatea nu ajung la regulă și la întrebarea de final (~37,7 s în script).
+
+Schimbări pentru clipul următor:
+1. Întrebarea cu răspuns numeric de la început (ca aici și la 004) pare să aducă mai multe comentarii decât verdictul dat din cadrul 0 (011). Testăm la 014 o întrebare de scris imediat după secunda 3.
+2. Dacă se mai vede în Studio, completăm retenția la 3 s și citim din nou la 7 zile (28.12).

@@ -107,6 +107,41 @@ if ($('activ').dataset.tip === 'parte') {
   arata();
 }
 
+/* Activitatea „tabla multiplilor”: multiplii lui a și ai lui b până la 60; cei comuni ies în evidență */
+if ($('activ').dataset.tip === 'multipli') {
+  const N = [2, 3, 4, 5, 6, 8, 9, 10]; let x = 0, y = 1;
+  const cmmdc = (p, q) => q ? cmmdc(q, p % q) : p;
+  const alege = (id, et) => `<p class="et">${et}</p><div class="alege" role="group" aria-label="${et}" id="${id}">${N.map((n, i) => `<button type="button" data-i="${i}">${n}</button>`).join('')}</div>`;
+  $('activ').innerHTML = `<h3>Tabla multiplilor</h3>${alege('f1', 'Multiplii lui (albastru)')}${alege('f2', 'Multiplii lui (roșu)')}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const a = N[x], b = N[y]; let o = '';
+    for (let n = 1; n <= 60; n++) { const i = (n - 1) % 10, j = Math.floor((n - 1) / 10), ma = n % a === 0, mb = n % b === 0;
+      o += `<rect x="${2 + i * 39.6}" y="${2 + j * 39.6}" width="39.6" height="39.6" fill="${ma && mb ? '#ffd92e' : ma ? '#b9cbff' : mb ? '#f5c4bd' : '#fff'}" stroke="#15171c" stroke-width="1.5"/><text x="${21.8 + i * 39.6}" y="${28 + j * 39.6}" text-anchor="middle" font-size="16" font-weight="${ma && mb ? 800 : 600}">${n}</text>`; }
+    $('br').innerHTML = `<svg viewBox="0 0 400 242" aria-hidden="true">${o}</svg>`;
+    for (const [g, v] of [['f1', x], ['f2', y]]) for (const e of $(g).querySelectorAll('button')) e.setAttribute('aria-pressed', String(+e.dataset.i === v));
+    const c = Array.from({ length: 60 }, (_, i) => i + 1).filter(n => n % a === 0 && n % b === 0);
+    $('spune').innerHTML = a === b ? `Ai ales de două ori ${a}: toți multiplii lui sunt comuni.` : c.length ? `Multiplii comuni nenuli până la 60 (galben): ${c.join(', ')}. Cel mai mic: <strong>[${a}, ${b}] = ${c[0]}</strong>.` : `Până la 60 nu e niciun multiplu comun <strong>nenul</strong>. Primul nenul vine mai târziu: <strong>[${a}, ${b}] = ${a * b / cmmdc(a, b)}</strong>.`; };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { x = +b.dataset.i; arata(); } };
+  $('f2').onclick = e => { const b = e.target.closest('button'); if (b) { y = +b.dataset.i; arata(); } };
+  arata();
+}
+
+/* Activitatea „ciurul lui Eratostene”, de la 1 la 60: tai multiplii lui 2, 3, 5, 7 (fără numărul însuși); ce rămâne, în afară de 1, e prim */
+if ($('activ').dataset.tip === 'ciur') {
+  const P = [2, 3, 5, 7], taiat = new Set();
+  $('activ').innerHTML = `<h3>Ciurul lui Eratostene</h3><p class="et">Taie multiplii (fără numărul însuși):</p><div class="alege" role="group" aria-label="Taie multiplii" id="f1">${P.map(p => `<button type="button" data-p="${p}">${p}</button>`).join('')}</div><div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { let o = '';
+    const sters = n => [...taiat].some(p => n !== p && n % p === 0);
+    for (let n = 1; n <= 60; n++) { const i = (n - 1) % 10, j = Math.floor((n - 1) / 10), t = sters(n), pr = taiat.size === 4 && n > 1 && !t;
+      o += `<rect x="${2 + i * 39.6}" y="${2 + j * 39.6}" width="39.6" height="39.6" fill="${n === 1 ? '#e3e6ec' : pr ? '#ffd92e' : '#fff'}" stroke="#15171c" stroke-width="1.5"/><text x="${21.8 + i * 39.6}" y="${28 + j * 39.6}" text-anchor="middle" font-size="16" font-weight="${pr ? 800 : 600}" fill="${t ? '#a9aeb8' : '#15171c'}">${n}</text>${t ? `<line x1="${8 + i * 39.6}" y1="${36 + j * 39.6}" x2="${36 + i * 39.6}" y2="${8 + j * 39.6}" stroke="#d7301f" stroke-width="2.5"/>` : ''}`; }
+    $('br').innerHTML = `<svg viewBox="0 0 400 242" aria-hidden="true">${o}</svg>`;
+    for (const e of $('f1').querySelectorAll('button')) e.setAttribute('aria-pressed', String(taiat.has(+e.dataset.p)));
+    const ramase = Array.from({ length: 59 }, (_, i) => i + 2).filter(n => !sters(n));
+    $('spune').innerHTML = taiat.size === 4 ? `Au rămas netăiate ${ramase.length} numere: ${ramase.join(', ')}. Acestea sunt <strong>numerele prime</strong> până la 60. Ne-am oprit la 7: următorul număr prim este 11, iar 11 · 11 = 121 trece de 60.`
+      : taiat.size ? `Au rămas netăiate ${ramase.length} numere de la 2 la 60. Mai taie multiplii lui ${P.filter(p => !taiat.has(p)).join(', ')}.` : 'Apasă pe 2 ca să tai multiplii lui 2: 4, 6, 8… Numărul 1 nu e nici prim, nici compus (gri).'; };
+  $('f1').onclick = e => { const b = e.target.closest('button'); if (b) { const p = +b.dataset.p; taiat.has(p) ? taiat.delete(p) : taiat.add(p); arata(); } };
+  arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

@@ -31,9 +31,9 @@ const cursuri = pagina('../', 'Cursuri online', 'Cursuri online gratuite de mate
 const clasa = pagina('../../', 'Clasa a V-a · cursuri online', 'Lecții online gratuite de matematică pentru clasa a V-a: clip, teorie și exerciții care îți explică greșeala.', 'curs/clasa-5/', '<nav class="fir" aria-label="Unde ești"><a href="../">Cursuri</a> › Clasa a V-a</nav>',
   `<h1>Clasa a V-a</h1><p>${n} de lecții după programa clasei a V-a, cu Iso și Zero. Publicate până acum: ${ram(pub.length)}.</p>`,
   `<section class="paper"><div class="wrap"><h2>Cum lucrezi o lecție</h2><ol class="steps">
-  <li><h3>Vezi clipul</h3><p>Sub un minut. Încearcă să răspunzi la întrebare înainte de explicație.</p></li>
+  <li><h3>Vezi clipul sau citește ideea</h3><p>Clipul are în jur de un minut; unele lecții au doar teorie. Încearcă să răspunzi la întrebare înainte de explicație.</p></li>
   <li><h3>Înțelege regula</h3><p>Teoria e scurtă, cu desene și cu capcana în care cade Zero.</p></li>
-  <li><h3>Exersează</h3><p>Cinci exerciții. Dacă greșești, îți arătăm unde și primești unul asemănător.</p></li></ol></div></section>
+  <li><h3>Exersează</h3><p>Întâi cinci exerciții rezolvate pas cu pas, apoi cinci de lucrat. Dacă greșești, îți arătăm unde și primești unul asemănător.</p></li></ol></div></section>
 <section><div class="wrap">${lectii.map((c, k) => `<h2>${c.t}</h2><ol class="cuprins">${c.l.map(x => pub.includes(x)
     ? `<li class="pub"><b>${x.nr}</b><span><a href="${x.nr}">${x.t}</a></span></li>`
     : `<li><b>${x.nr}</b><span>${x.t}<small>în pregătire</small></span></li>`).join('')}</ol>${test(k)}`).join('')}

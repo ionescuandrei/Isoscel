@@ -20,7 +20,7 @@ const date = { slug: T.slug, o, itemi: T.itemi.map(it => ({ p: it.p, v: it.v.map
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${T.titlu} · clasa a V-a · isoscel</title>
-<meta name="description" content="Test gratuit de matematică pentru clasa a V-a, ca la o evaluare: fracții ordinare. Cu rezolvări și cu o recompensă stabilită de părinte.">
+<meta name="description" content="Test gratuit de matematică pentru clasa a V-a, ca la o evaluare: ${T.capitol}. Cu rezolvări și cu o recompensă stabilită de părinte.">
 ${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${T.slug}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
 <link rel="icon" type="image/png" href="${BAZA}img/favicon.png"><link rel="stylesheet" href="${BAZA}stil.css"><link rel="stylesheet" href="lectie.css"></head><body class="lectie">
 <header class="board"><div class="wrap top"><a class="brand" href="${SITE ? BAZA : BAZA + 'index.html'}"><img src="${BAZA}img/logo.webp" alt="" width="40" height="40">isoscel</a>${SITE ? '<nav class="fir" aria-label="Unde ești"><a href="../">Cursuri</a> › <a href="./">Clasa a V-a</a></nav>' : '<span>Clasa a V-a</span>'}</div>

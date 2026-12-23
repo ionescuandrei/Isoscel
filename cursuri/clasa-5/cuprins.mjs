@@ -8,7 +8,7 @@ let n = 0;
 const lectii = cap.map(c => ({ t: c.t, l: c.l.map(x => ({ nr: ++n, t: x.t })) }));
 const pub = lectii.flatMap(c => c.l).filter(x => fs.existsSync(new URL(`${x.nr}.html`, CLASA)));
 // Testele de final ale capitolelor: apar în cuprins după capitolul lor, dacă pagina există pe site.
-const TESTE = { 1: { slug: 'test-fractii', t: 'Testul de final: Fracții ordinare' } };
+const TESTE = { 0: { slug: 'test-naturale', t: 'Testul de final: Numere naturale' }, 1: { slug: 'test-fractii', t: 'Testul de final: Fracții ordinare' } };
 const test = k => TESTE[k] && fs.existsSync(new URL(`${TESTE[k].slug}.html`, CLASA)) ? `<p><a class="btn btn-ink" href="${TESTE[k].slug}">${TESTE[k].t}</a></p><p class="note">10 itemi, ca la o evaluare, cu rezolvări după predare. Părintele poate pune o recompensă.</p>` : '';
 // Capitolele cu toate lecțiile publicate, pentru textul de pe pagina „Cursuri”
 const gata = lectii.filter(c => c.l.every(x => pub.includes(x))).map(c => c.t);

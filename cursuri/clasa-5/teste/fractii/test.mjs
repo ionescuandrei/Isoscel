@@ -6,7 +6,7 @@
 // Nicăieri 1/2 + 1/4: e întrebarea deschisă din clipul 012.
 const F = (a, b) => a / b, eq = (x, y) => Math.abs(x - y) < 1e-9;
 export default {
-  titlu: 'Testul de final: Fracții ordinare', slug: 'test-fractii', lectii: [14, 19],
+  titlu: 'Testul de final: Fracții ordinare', capitol: 'fracții ordinare', slug: 'test-fractii', lectii: [14, 19],
   itemi: [
     { p: 1, n: 'Forma ireductibilă', v: [
       { q: 'Fracția {12/18}, adusă la forma ireductibilă, este:', tip: 'alege', o: ['{2/3}', '{6/9}', '{3/2}', '{4/6}'], r: '{2/3}',

@@ -14,6 +14,8 @@ const VIDEO = SITE ? `video/${nr}.mp4` : `../lectii/${nr}/export/video-cu-voce.m
 // L.cap = capitolul din caiet (0 = Numere naturale, 1 = Fracții ordinare…), L.idx = lecția din capitol; numerotarea lecțiilor continuă de la un capitol la altul.
 // L.video === false: lecție fără clip (se publică doar cu VERDICT: APROBAT, fără QA video).
 const L = (await import(new URL(`lectii/${nr}/lectie.mjs`, AICI))).default, CAPS = [cap1, cap2, cap3, cap4], C = CAPS[L.cap], T = C.l[L.idx];
+// Testul de final al capitolului: [pagina, dosarul din teste/]
+const TEST = { 0: ['test-naturale', 'naturale'], 1: ['test-fractii', 'fractii'] };
 const START = CAPS.slice(0, L.cap).reduce((n, c) => n + c.l.length, 1);
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 // CSP-ul site-ului interzice stilurile inline: lățimea desenelor trece în atribut
@@ -57,7 +59,7 @@ ${pregatire}${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video
 </div></section>
 ${rezolvate}<section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
 <section><div class="wrap"><h2>${C.t}</h2><ol class="cuprins">${C.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${START + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${START + i}.html`, CURS) : new URL(`lectii/${START + i}/lectie.mjs`, AICI)) ? `<a href="${START + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
-${L.cap === 1 && fs.existsSync(SITE ? new URL('test-fractii.html', CURS) : new URL('teste/fractii/test.mjs', AICI)) ? `<p><a class="btn btn-ink" href="test-fractii${SITE ? '' : '.html'}">Testul de final: Fracții ordinare</a></p>` : ''}
+${TEST[L.cap] && fs.existsSync(SITE ? new URL(`${TEST[L.cap][0]}.html`, CURS) : new URL(`teste/${TEST[L.cap][1]}/test.mjs`, AICI)) ? `<p><a class="btn btn-ink" href="${TEST[L.cap][0]}${SITE ? '' : '.html'}">Testul de final: ${C.t}</a></p>` : ''}
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Progresul rămâne doar în acest browser.</span></div></footer>
 <template id="iso">${curat(iso(''))}</template>

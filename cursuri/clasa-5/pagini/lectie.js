@@ -293,6 +293,114 @@ if (tip === 'unitate') {
   laClic('f1', i => { x = i; arata(); }); $('k-').onclick = () => { k--; arata(); }; $('k+').onclick = () => { k++; arata(); }; arata();
 }
 
+/* Activitățile capitolului „Fracții zecimale” (lecțiile 20–26). vg: zecimala cu virgulă; zec(a, b): a : b cu perioada în paranteză și împărțirile făcute. */
+const vg = s => String(s).replace('.', ',');
+const frc = (a, b) => `<span class="fr"><b>${a}</b><i>${b}</i></span>`;
+const cmmdc = (a, b) => b ? cmmdc(b, a % b) : a;
+const zec = (a, b) => { const q = Math.floor(a / b), vaz = new Map(), c = [], pasi = [[a, b, q, a % b]]; let r = a % b;
+  while (r && !vaz.has(r)) { vaz.set(r, c.length); const d = Math.floor(r * 10 / b), r2 = r * 10 % b; pasi.push([r * 10, b, d, r2]); c.push(d); r = r2; }
+  const p = r ? vaz.get(r) : -1, s = !c.length ? String(q) : r ? `${q},${c.slice(0, p).join('')}(${c.slice(p).join('')})` : `${q},${c.join('')}`;
+  return { s, c, pasi, rep: r || 0, p }; };
+
+/* L20 „pătratul cu 100 de căsuțe”: zecimi = rânduri, sutimi = căsuțe */
+if (tip === 'sutimi') {
+  const Z = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; let x = 3, y = 5;
+  $('activ').innerHTML = `<h3>Pătratul cu 100 de căsuțe</h3>${alegeN('f1', 'Zecimi (rânduri întregi, albastru)', Z)}${alegeN('f2', 'Sutimi (căsuțe în plus, roșu)', Z)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = 10 * x + y, u = 22, z = `0,${x}${y}`; let s = '';
+    for (let k = 0; k < 100; k++) s += `<rect x="${2 + k % 10 * u}" y="${2 + Math.floor(k / 10) * u}" width="${u}" height="${u}" fill="${k < 10 * x ? '#b9cbff' : k < n ? '#f5c4bd' : '#fff'}" stroke="#15171c" stroke-width="1"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 224 224" width="224" height="224" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = !n ? 'Nicio căsuță colorată: 0.' : `${x} ${x === 1 ? 'zecime' : 'zecimi'} și ${y} ${y === 1 ? 'sutime' : 'sutimi'} înseamnă ${n}${de(n)} ${n === 1 ? 'sutime' : 'sutimi'} din 100: ${frc(n, 100)} = <strong>${z}</strong>.`
+      + (n && y === 0 ? ` Zeroul de la coadă nu schimbă valoarea: ${z} = 0,${x}.` : n && x === 0 ? ` Fără zecimi, pe locul lor stă 0: 0,0${y} nu este 0,${y}.` : ''); };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L21 „cifră cu cifră”: completăm cu zerouri (gri), apoi căutăm prima diferență (roșu) */
+if (tip === 'compara') {
+  const P = [['3,5', '3,14'], ['0,12', '0,9'], ['2,08', '2,3'], ['0,407', '0,41'], ['6,40', '6,4']], LOC = ['zecimi', 'sutimi', 'miimi']; let x = 0;
+  $('activ').innerHTML = `<h3>Cifră cu cifră</h3>${alegeN('f1', 'Compară', P, p => `${p[0]} și ${p[1]}`)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const N = P[x].map(t => t.split(',')), d = Math.max(...N.map(n => n[1].length)), I = Math.max(...N.map(n => n[0].length)), W = 76;
+    const L = N.map(([a, b]) => ({ a: a.padStart(I, ' '), b: b.padEnd(d, '0'), z: d - b.length })), ia = +N[0][0], ib = +N[1][0];
+    let k = -1, semn = '=';
+    if (ia !== ib) { k = 'i'; semn = ia < ib ? '&lt;' : '&gt;'; } else for (let j = 0; j < d; j++) if (L[0].b[j] !== L[1].b[j]) { k = j; semn = L[0].b[j] < L[1].b[j] ? '&lt;' : '&gt;'; break; }
+    let s = `<text x="${40 + (I - 1) * W / 2}" y="22" text-anchor="middle" font-size="18" fill="#7b818c">întregi</text>`;
+    for (let j = 0; j < d; j++) s += `<text x="${40 + (I + 1 + j) * W}" y="22" text-anchor="middle" font-size="18" fill="#7b818c">${LOC[j]}</text>`;
+    L.forEach((l, r) => [...l.a, ',', ...l.b].forEach((c, j) => { if (c === ' ') return; const zc = j - I - 1, pad = zc >= d - l.z, dif = (k === 'i' && j < I) || zc === k;
+      s += `<text x="${40 + j * W}" y="${76 + r * 60}" text-anchor="middle" class="c" fill="${dif ? '#d7301f' : pad ? '#9aa1ad' : '#15171c'}">${c}</text>`; }));
+    $('br').innerHTML = `<svg viewBox="0 0 400 150" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    const T = L.map(l => `${l.a.trim()},${l.b}`);
+    $('spune').innerHTML = `${L.some(l => l.z) ? `Completăm cu zerouri (gri): ${T[0]} și ${T[1]}. ` : ''}${k === 'i' ? `Întregii diferă: ${ia} ${semn} ${ib}.` : k === -1 ? 'Toate cifrele sunt la fel.' : `Întregii sunt egali; prima diferență e la ${LOC[k]}: ${L[0].b[k]} ${semn} ${L[1].b[k]}.`} Deci <strong>${P[x][0]} ${semn} ${P[x][1]}</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L22 „în coloană”: virgula sub virgulă, zerourile completate (albastru), rezultatul (roșu) */
+if (tip === 'coloana') {
+  const P = [['12,7', '+', '3,45'], ['2,5', '+', '1,25'], ['8', '−', '2,36'], ['9,4', '−', '5,75']]; let x = 0, k = 0;
+  $('activ').innerHTML = `<h3>În coloană</h3>${alegeN('f1', 'Alege calculul', P, p => p.join(' '))}<div id="br"></div><div class="rand"><button type="button" class="go" id="urm">Pasul următor</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, op, b] = P[x], N = [a, b].map(t => t.split(',')), d = Math.max(...N.map(n => (n[1] || '').length)), u = 10 ** d;
+    const V = N.map(([i, f = '']) => +i * u + +(f.padEnd(d, '0'))), R = op === '+' ? V[0] + V[1] : V[0] - V[1], rez = `${Math.floor(R / u)},${String(R % u).padStart(d, '0')}`;
+    const I = Math.max(...N.map(n => n[0].length), rez.split(',')[0].length), W = 60; let s = '';
+    const rand = (i, f, y, cul, plin) => { [...i.padStart(I, ' ')].forEach((c, j) => { if (c !== ' ') s += `<text x="${70 + j * W}" y="${y}" text-anchor="middle" class="c" fill="${cul}">${c}</text>`; });
+      if (f.length || plin) s += `<text x="${70 + I * W}" y="${y}" text-anchor="middle" class="c" fill="${f.length ? cul : '#1a5cff'}">,</text>`;
+      for (let j = 0; j < (plin ? d : f.length); j++) s += `<text x="${70 + (I + 1 + j) * W}" y="${y}" text-anchor="middle" class="c" fill="${j < f.length ? cul : '#1a5cff'}">${j < f.length ? f[j] : 0}</text>`; };
+    rand(N[0][0], N[0][1] || '', 50, '#15171c', k >= 1); rand(N[1][0], N[1][1] || '', 110, '#15171c', k >= 1);
+    s += `<text x="14" y="110" class="c">${op}</text><path d="M6 132H${70 + (I + d) * W + 26}" stroke="#15171c" stroke-width="3"/>`;
+    if (k >= 2) rand(rez.split(',')[0], rez.split(',')[1], 186, '#d7301f', true);
+    $('br').innerHTML = `<svg viewBox="0 0 400 200" aria-hidden="true">${s}</svg>`; apasat('f1', x); $('urm').hidden = k >= 2;
+    const nat = N.find(n => !n[1]);
+    $('spune').innerHTML = [`Scriem numerele cu virgula sub virgulă: unitățile sub unități, zecimile sub zecimi${nat ? `. Numărul natural ${nat[0]} are virgula ascunsă la coadă` : ''}.`,
+      `Completăm cu zerouri (albastru), ca amândouă să aibă ${d} zecimale. Zerourile de la coadă nu schimbă valoarea.`,
+      `${op === '+' ? 'Adunăm' : 'Scădem'} ca la numerele naturale (${nr(V[0])} ${op} ${nr(V[1])} = ${nr(R)}), iar virgula coboară dreaptă: <strong>${a} ${op} ${b} = ${rez}</strong>.`][k]; };
+  laClic('f1', i => { x = i; k = 0; arata(); }); $('urm').onclick = () => { k++; arata(); }; arata();
+}
+
+/* L23 „virgula rătăcită”: 27 · 14 = 378; zecimalele factorilor se adună */
+if (tip === 'virgula') {
+  const A = ['27', '2,7', '0,27'], B = ['14', '1,4', '0,14']; let x = 1, y = 1;
+  $('activ').innerHTML = `<h3>Virgula rătăcită</h3><p class="et">Știm că 27 · 14 = 378.</p>${alegeN('f1', 'Primul factor', A)}${alegeN('f2', 'Al doilea factor', B)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = x + y, c = String(378).padStart(n + 1, '0'), rez = n ? `${c.slice(0, -n)},${c.slice(-n)}` : c, W = 78; let s = '', j = 0;
+    [...rez].forEach(ch => { if (ch === ',') { s += `<text x="${8 + j * W - 9}" y="68" text-anchor="middle" class="c" fill="#d7301f">,</text>`; return; }
+      const z = j >= rez.replace(',', '').length - n; s += `<rect x="${8 + j * W}" y="8" width="${W - 18}" height="70" rx="8" fill="${z ? '#ffd92e' : '#fff'}" stroke="#15171c" stroke-width="2"/><text x="${8 + j * W + (W - 18) / 2}" y="57" text-anchor="middle" class="c" fill="${j < c.length - 3 ? '#9aa1ad' : '#15171c'}">${ch}</text>`; j++; });
+    $('br').innerHTML = `<svg viewBox="0 0 400 86" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `Fără virgule: 27 · 14 = 378. Zecimale: ${x} + ${y} = ${n}. ${n ? `Despărțim ${n === 1 ? 'o cifră' : `${n} cifre`} de la dreapta (galben)${c.length > 3 ? `, completând cu ${c.length === 4 ? 'un zero' : 'zerouri'} în față (gri)` : ''}` : 'Niciun factor nu are zecimale, deci nici rezultatul'}: <strong>${A[x]} · ${B[y]} = ${rez}</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L24 „media”: barele se nivelează la aceeași înălțime (linia roșie) */
+if (tip === 'media') {
+  const S = [[6, 9, 12], [4, 6, 11], [10, 4], [7, 8, 9, 10]]; let x = 0;
+  $('activ').innerHTML = `<h3>Media, ca nivelare</h3>${alegeN('f1', 'Numerele', S, v => v.join(', '))}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const v = S[x], t = v.reduce((a, b) => a + b, 0), m = t / v.length, h = 13, y0 = 176; let s = `<path d="M10 ${y0}H310" stroke="#15171c" stroke-width="2"/>`;
+    v.forEach((n, i) => { const X = 30 + i * 70; s += `<rect x="${X}" y="${y0 - n * h}" width="50" height="${n * h}" fill="#b9cbff" stroke="#15171c" stroke-width="1.5"/><text x="${X + 25}" y="${y0 - n * h - 6}" text-anchor="middle" font-size="15" font-weight="800">${n}</text>`; });
+    s += `<path d="M10 ${y0 - m * h}H310" stroke="#d7301f" stroke-width="3" stroke-dasharray="8 6"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 320 186" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = `(${v.join(' + ')}) : ${v.length} = ${t} : ${v.length} = <strong>${vg(m)}</strong>. Dacă toate barele ar avea aceeași înălțime (linia roșie), fiecare ar avea ${vg(m)}: ce e peste linie umple exact ce lipsește sub ea.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L25 „restul care se repetă”: împărțirea pas cu pas, până revine un rest sau rămâne 0 */
+if (tip === 'perioada') {
+  const F = [[1, 3], [5, 6], [3, 11], [1, 7], [7, 20]]; let x = 0, k = 0;
+  $('activ').innerHTML = `<h3>Restul care se repetă</h3>${alegeN('f1', 'Fracția', F, ([a, b]) => `${a}/${b}`)}<ol class="pas" id="br"></ol><div class="rand"><button type="button" class="go" id="urm">Următoarea cifră</button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [a, b] = F[x], Z = zec(a, b), P = Z.pasi, gata = k >= P.length - 1; apasat('f1', x);
+    $('br').innerHTML = P.slice(0, k + 1).map(([d, i, q, r], j) => { const rr = Z.rep && gata && (j === Z.p || j === P.length - 1) ? `<mark>rest ${r}</mark>` : `rest ${r}`;
+      return `<li><b>${d} : ${i} = ${q}, ${rr}</b><span>${!j ? (q ? 'Întâi întregii.' : `${i} nu încape în ${d}: scriem 0 și virgula.`) : 'Adăugăm un zero la rest și împărțim.'}${gata && j === P.length - 1 ? (Z.rep ? ` Restul ${r} a mai apărut: de aici cifrele se repetă la nesfârșit.` : ' Restul 0: împărțirea s-a terminat.') : ''}</span></li>`; }).join('');
+    $('urm').hidden = gata;
+    $('spune').innerHTML = gata ? `${frc(a, b)} = <strong>${Z.s}</strong>: ${!Z.rep ? 'zecimală finită.' : Z.p ? 'periodică mixtă (o parte nu se repetă).' : 'periodică simplă (perioada începe imediat după virgulă).'}` : `Până acum: ${P[0][2]},${Z.c.slice(0, k).join('')}…`; };
+  laClic('f1', i => { x = i; k = 0; arata(); }); $('urm').onclick = () => { k++; arata(); }; arata();
+}
+
+/* L26 „ora are 60 de minute”: minutele ca fracție de oră, apoi cu virgulă */
+if (tip === 'ceas') {
+  const M = [6, 12, 15, 20, 30, 45, 50]; let x = 2;
+  $('activ').innerHTML = `<h3>Ora are 60 de minute</h3>${alegeN('f1', 'Minute', M)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const m = M[x], g = cmmdc(m, 60), a = m / g, b = 60 / g, z = zec(a, b).s, W = 5; let s = `<rect x="20" y="20" width="${m * W}" height="36" fill="#ffd92e"/>`;
+    for (let i = 0; i <= 12; i++) s += `<path d="M${20 + i * 25} ${i % 3 ? 20 : 12}V${i % 3 ? 56 : 64}" stroke="#15171c" stroke-width="${i % 3 ? 1 : 2.5}"/>`;
+    s += `<rect x="20" y="20" width="300" height="36" fill="none" stroke="#15171c" stroke-width="2.5"/>` + [0, 15, 30, 45, 60].map((t, i) => `<text x="${20 + i * 75}" y="82" text-anchor="middle" font-size="14" font-weight="700">${t}</text>`).join('');
+    $('br').innerHTML = `<svg viewBox="0 0 340 90" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = `${m} min = ${frc(m, 60)} h = ${frc(a, b)} h = <strong>${z} h</strong>. Deci 1 h ${m} min = 1${z.slice(1)} h, nu 1,${m} h.${z.includes('(') ? ' Zecimala e periodică: la calcule păstrează fracția.' : ''}`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

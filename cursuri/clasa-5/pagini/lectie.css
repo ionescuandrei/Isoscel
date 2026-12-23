@@ -64,3 +64,4 @@ sup.ns{font-size:.68em;font-weight:800;color:var(--blue);vertical-align:.9em;mar
 .prep{margin:18px 0;background:#f3f7ff}.prep h2{margin-top:0;font-size:22px}.prep details{border-top:1px solid var(--grid2);padding:8px 0}.prep summary{cursor:pointer;font-weight:700}.prep details p{margin:6px 0 0}
 .rezolvat{margin:16px 0}.rezolvat h3{margin:0 0 6px}.rezolvat .fig{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.rezolvat .rand{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pas li[hidden]{display:none}
 .rezolvat .fig svg{width:100%;max-width:440px;height:auto}
+#br svg text.c{font-weight:800;font-size:40px}

@@ -1,49 +1,37 @@
-# Audit matematic: Lecția 17, Adunarea și scăderea fracțiilor (runda 3, 2026-12-22)
+# Audit matematic: Lecția 17, Adunarea și scăderea fracțiilor (runda 5, 2026-12-23: exemplul din caseta „Ce trebuie să știi deja”, [6, 10] = 30)
 VERDICT: APROBAT
 
-## Runda 3: verificarea corecturii din runda 2
-Am verificat doar ce s-a schimbat de la runda 2. Restul raportului din runda 2, rezumat mai jos, rămâne valabil.
+## Istoric
+- Runda 1: RESPINS. Runda 2 (2026-12-22): APROBAT, cu o corectură (activitatea „Adună pe bandă” simplifică rezultatul). Runda 3 (2026-12-22): APROBAT, după verificarea simplificării pe toate cele 36 de perechi și a scenei 7.
+- Runda 4 (2026-12-23): APROBAT. Adăugirile (`pregatire`, `rezolvate`, trimiterile din indicii), cu observația că exemplul din casetă, [6, 9] = 18, era chiar primul pas al ex. 4.1.
+- Runda 5 (acum): caseta folosește [6, 10] = 30. Am verificat textul, câmpul `ok`, suprapunerile și pagina regenerată `pagini/17.html`. Restul nu s-a schimbat și rămâne verificat în runda 4.
 
-### Activitatea „Adună pe bandă” (`pagini/lectie.js`, blocul `suma`, r. 70–71)
-- Codul: `g = cmmdc(S, L)`, iar dacă `g > 1 && S !== L`, textul adaugă „= (S/g)/(L/g)”. Fracția rezultată e ireductibilă, pentru că se împarte la c.m.m.d.c. ✔
-- Am verificat toate cele 36 de perechi, reproducând logica din `lectie.js` cu `node -e "…"`: 11 perechi primesc simplificarea, iar 0 au probleme. Valoarea simplificată e egală cu a/b + c/d în toate cazurile, fracția finală e ireductibilă și nu apare niciodată un numitor 1 cu S ≠ L. Cazurile:
-  - 1/2 + 1/6 = 4/6 = 2/3;
-  - 1/3 + 1/6 = 3/6 = 1/2 (starea de pornire);
-  - 1/6 + 1/6 = 2/6 = 1/3;
-  - 1/2 + 5/6 = 8/6 = 4/3: mai mult decât un întreg;
-  - 2/3 + 5/6 = 9/6 = 3/2: mai mult…;
-  - 5/6 + 5/6 = 10/6 = 5/3: mai mult…;
-  - 3/4 + 3/4 = 6/4 = 3/2: mai mult…;
-  - perechile în ordine inversă ✔.
-- Suma egală cu L nu primește o simplificare în plus și rămâne „2/2 = 1: un întreg”, „3/3 = 1”, „6/6 = 1” ✔. Sumele ireductibile (de exemplu 5/4, 7/6, 13/12, 19/12) rămân neschimbate ✔.
-- Nicio pereche nu dă 1/2 + 1/4 sau suma 3/4 ✔. Opțiunile nu s-au schimbat.
-
-### Animația, scena 7
-- 2/6 din calcul are acum culoarea `C.soft` (gri), la fel ca cele 2 părți scoase de pe bandă ✔. Numerele nu s-au schimbat: 5/6 − 1/3 = 5/6 − 2/6, bara de 6 părți (3 rămân, 2 scoase), = 3/6 = 1/2 ✔. Textul `vo` e identic cu `video.md`.
-- Planșa QA (`export/qa`) e încă cea veche. O reface Agentul 7 la randare; e o poartă separată, nu ține de audit.
-
-## Rezumat runda 2 (rămâne valabil)
-- Dialogul propriu (1/3 + 1/6, greșeala 2/9 < 1/3) e corect, iar dialogul din caiet (sfertul și jumătatea) nu mai apare în `pagini/17.html`.
-- Ex. 4.1: 5/6 − 2/9 = 15/18 − 4/18 = 11/18; '3/3' și '3/18' sunt bine diagnosticate.
-- Video, scena 7: „…adică trei șesimi, adică o jumătate”, iar pe ecran 3/6 = 1/2.
-- Animația corespunde cu `video.md`: barele 7 (3 + 2), 12 (4 + 3), 6 (5, din care se scot 2); multiplii nenuli în scena 5.
-- Toate cele 10 variante de exerciții: `ok` = `true`, răspunsuri ireductibile, diagnosticele `w` reproduc greșeala descrisă, iar mesajele e și SIMPLU sunt adevărate pentru orice echivalentă.
-- Terminologia (c.m.m.m.c., numitor comun, amplificare), pronunția („doisprezecimi”, „șesimi”, „cincisprezecimi”) și acordurile sunt corecte.
+## Calcule verificate
+- `node -e "console.log([1,2,3,4,5].map(k=>6*k),[1,2,3].map(k=>10*k),[10,20].map(n=>n%6),30%6,30%10)"` → `[6, 12, 18, 24, 30] [10, 20, 30] [4, 2] 0 0`. Multiplii nenuli ai lui 6: 6, 12, 18, 24, 30 ✔; ai lui 10: 10, 20, 30 ✔. 10 și 20 nu sunt multipli ai lui 6, 30 este, deci [6, 10] = 30 ✔.
+- Noul `ok`: `20 % 4 === 0 && 10 % 4 !== 0 && 30 % 6 === 0 && 30 % 10 === 0 && [10, 20].every(n => n % 6 !== 0) && …` verifică exact afirmațiile din casetă și din întrebări ✔.
+- `node --input-type=module -e "import B from './lectii/17/lectie.mjs'; console.log(B.pregatire.ok, B.rezolvate.map(r=>r.ok).join())"` (din `cursuri/clasa-5`) → `true true,true,true,true,true` ✔.
+- Întrebările din casetă, neschimbate: 5, 10, 15, 20; [4, 10] = 20; [2, 7] = 14 ✔.
 
 ## Condiții și cazuri particulare
-- Numitorii sunt nenuli peste tot. Scăderile au rezultat pozitiv. În activitate, x = y e tratat corect, la fel sumele egale cu 1 și cele mai mari decât 1.
-
-## Întrebările deschise ale clipurilor
-Suma 1/2 + 1/4 nu apare în lecție, video, animație, pagină sau activitate ✔. Celelalte întrebări deschise (001–011) nu au legătură cu lecția. Caietul PDF conține încă suma 1/4 + 1/2 în dialogul de la lecția 4 și rezolvarea 1/2 + 1/4 = 3/4 la lecția 5. Decizia îi aparține utilizatorului; contează și pentru lecția 18.
-
-## Răspunsul la întrebarea de final (video, scena 8)
-4/5 − 1/2 = 8/10 − 5/10 = 3/10, cu c.m.m.m.c.(5, 2) = 10. Răspunsul e unic și ireductibil.
+- „Cel mai mic multiplu comun nenul” e păstrat, deci 0 e exclus ✔.
+- Regula din a treia întrebare (numere cu singurul divizor comun 1 → c.m.m.m.c. este produsul) nu e contrazisă de exemplu: 6 și 10 au divizorul comun 2, iar [6, 10] = 30 ≠ 60. Exemplul arată chiar de ce regula cere numere fără alt divizor comun.
+- Suprapuneri, verificate pentru 30 și pentru perechea 6 și 10:
+  - exercițiile interactive au numitorii comuni 11, 7, 8, 12, 15, 18, 36 (perechile (3, 5), (3, 4), (6, 9), (9, 12), (5, 3), (4, 3)); nu apare nici perechea (6, 10), nici 30 ✔;
+  - activitatea „Adună pe bandă” are numitorii 2, 3, 4, 6, deci nu poate da 10 sau 30 ✔;
+  - teoria din caiet (cap2.mjs, lecția 4) folosește 12, 24, 6 și 7; nici 6 cu 10, nici 30 ✔;
+  - video-ul (1/2 + 1/2, 1/3 + 1/4, 5/6 − 1/3, întrebarea 4/5 − 1/2) nu folosește 30. Numitorul 10 din răspunsul 3/10 nu se leagă de [6, 10] ✔;
+  - rezolvatele ([6, 8] = 24, numitorii 9, 24, 10, 6) nu folosesc 30 ✔.
+- În pagina 17: o apariție pentru „[6, 10] =”, nicio apariție pentru vechiul [6, 9]. 1/2 + 1/4 și 1/4 + 1/2 nu apar ✔.
 
 ## Ambiguități și riscuri în comentarii
-- „Cel mai mic multiplu comun e 0.” → se iau multiplii nenuli, ca pe ecran și în teorie.
-- „3/6 nu e rezultat final.” → scena 7 și activitatea simplifică acum.
+- „Cel mai mic multiplu comun al lui 6 și 10 e 0.” → Caseta spune „nenul”.
+- „Caseta scrie multiplii lui 10 (10, 20, 30…) chiar înainte de întrebarea [4, 10].” → Lista nu dă răspunsul: elevul tot trebuie să verifice care multiplu se împarte la 4, iar 20 nu e marcat în casetă ca multiplu comun. E un ajutor acceptabil la o întrebare de pregătire.
+
+## Răspunsul la întrebarea de final
+Neschimbat: 4/5 − 1/2 = 8/10 − 5/10 = 3/10, cu [5, 2] = 10. Răspunsul e unic și ireductibil.
 
 ## Observații (nu blochează)
-- Activitatea, la sume mai mari decât 1: ar putea afișa și forma cu întregi (de exemplu 3/2 = 1 1/2), ca în lecția 16. E opțional.
-- Scena 6: `video.md` spune „7/12 pe galben”, dar în animație 7/12 nu are marcaj.
-- Rămân observațiile mai vechi: ex. 1.1, 4.2 și 5.1 sunt identice cu exercițiile din caietul PDF; parantezele de prisos la ex. 5; ordinea din „Ideea”.
+- Rezolvatul 1: „Ce parte rămâne din întreg?” e puțin vagă. Mai clar: „Ce parte din întreg nu e colorată?” sau „Cât mai lipsește până la un întreg?”. Rezultatul 2/9 coincide cu primul termen și cu greșeala lui Zero din dialog (1/3 + 1/6 = 2/9).
+- Rezolvatul 2 repetă perechea 6 și 8 din problema cu farurile din caiet (lecția 12, ex. 8). Nu e un exercițiu al lecției online.
+- Notația 3) / (5 apare doar în rezolvatele 3 și 4. E consecventă ca sens, nu ca formă.
+- Rezolvatul 1 are o singură bară, toată roșie. Cu 2 părți albastre și 5 roșii ar fi mai clar, dar `bar()` colorează doar primele k părți, cu o singură culoare.

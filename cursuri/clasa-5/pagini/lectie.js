@@ -107,6 +107,15 @@ if ($('activ').dataset.tip === 'parte') {
   arata();
 }
 
+/* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
+for (const r of document.querySelectorAll('.rezolvat')) {
+  const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;
+  urm.type = tot.type = 'button';
+  const arata = () => { li.forEach((l, i) => { l.hidden = i >= k; }); urm.textContent = k ? 'Arată pasul următor' : 'Arată primul pas'; urm.hidden = tot.hidden = k >= li.length; };
+  urm.onclick = () => { k++; arata(); }; tot.onclick = () => { k = li.length; arata(); };
+  r.querySelector('.rand').append(urm, tot); arata();
+}
+
 /* Exercițiile: greșeala 1 → indiciu; greșeala 2 → rezolvare pas cu pas → unul la fel */
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };

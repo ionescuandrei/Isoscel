@@ -59,3 +59,8 @@ video{display:block;width:100%;aspect-ratio:1080/1480;object-fit:cover;object-po
 .mic{font-size:15px;color:var(--soft)}.diploma{text-align:center}.diploma.da{background:#fff3b0;border-width:4px}.diploma h2{margin:4px 0;font-size:40px}.cod b{font-size:24px;letter-spacing:2px}
 details.item summary{cursor:pointer;font-weight:700}details.bun{border-color:#1a5cff}details.gresit{border-color:#d7301f}
 .test .fin{display:inline-grid;vertical-align:middle}.test .mixt{display:inline-flex}.test .unit{margin-left:10px}
+/* Exercițiile rezolvate și pregătirea */
+sup.ns{font-size:.68em;font-weight:800;color:var(--blue);vertical-align:.9em;margin:0 .05em}
+.prep{margin:18px 0;background:#f3f7ff}.prep h2{margin-top:0;font-size:22px}.prep details{border-top:1px solid var(--grid2);padding:8px 0}.prep summary{cursor:pointer;font-weight:700}.prep details p{margin:6px 0 0}
+.rezolvat{margin:16px 0}.rezolvat h3{margin:0 0 6px}.rezolvat .fig{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0}.rezolvat .rand{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.pas li[hidden]{display:none}
+.rezolvat .fig svg{width:100%;max-width:440px;height:auto}

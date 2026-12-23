@@ -13,6 +13,12 @@ const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 // CSP-ul site-ului interzice stilurile inline: lățimea desenelor trece în atribut
 const curat = h => h.replace(/\(<span class="nb">/g, '<span class="nb">(').replace(/<svg([^>]*?) ?style="[^"]*"([^>]*)>/g, '<svg$1$2>').replace(/<svg([^>]*)viewBox="0 0 (\d+) (\d+)"/g, '<svg$1width="$2" height="$3" viewBox="0 0 $2 $3"').replace(/ style="[^"]*"/g, '');
 const m = s => curat(mk(s.replace(/\(\{([^}]+)\}\)/g, '{$1}').replace(/==<==/g, '⟨LT⟩')).replace(/==(.+?)==/g, '<mark>$1</mark>').replace('⟨LT⟩', '<mark>&lt;</mark>'));
+// Notația din manual: «3)» înaintea fracției (amplificăm cu 3), «(2» după ea (simplificăm cu 2)
+const R = x => m(x).replace(/«([^»]+)»/g, '<sup class="ns">$1</sup>');
+if (L.pregatire && L.pregatire.ok !== true) fail('pregătirea: verificarea calculată a picat');
+(L.rezolvate || []).forEach((x, i) => { if (x.ok !== true) fail(`exercițiul rezolvat ${i + 1}: verificarea calculată a picat`); });
+const pregatire = L.pregatire ? `<div class="cutie prep"><h2>${L.pregatire.t}</h2>${L.pregatire.p.map(x => `<p>${R(x)}</p>`).join('')}<p class="et">Încearcă, apoi deschide răspunsul:</p>${L.pregatire.q.map(([a, b]) => `<details><summary>${R(a)}</summary><p>${R(b)}</p></details>`).join('')}<p class="et">Mai multe, în lecția ${L.pregatire.lectie} din <a href="${BAZA}fise/caiet-clasa-5.pdf">caietul PDF</a>.</p></div>` : '';
+const rezolvate = L.rezolvate ? `<section class="paper" id="rezolvate"><div class="ingust"><h2>Exerciții rezolvate</h2><p>Încearcă singur fiecare pas, apoi apasă „Arată pasul următor” și compară.</p>${L.rezolvate.map((x, i) => `<div class="cutie rezolvat"><h3>${i + 1}. ${x.t}</h3><p class="enunt">${R(x.q)}</p>${x.f ? curat(x.f.h || x.f) : ''}<ol class="pas">${x.s.map(([a, b]) => `<li><b>${R(a)}</b><span>${R(b)}</span></li>`).join('')}</ol><div class="rand"></div></div>`).join('')}</div></section>` : '';
 L.ex.forEach((g, i) => { if (g.v.length !== 2) fail(`ex ${i + 1}: lipsește varianta a doua`); g.v.forEach((x, k) => {
   const u = `ex ${i + 1}.${k + 1}`;
   if (x.ok !== true) fail(u + ': verificarea calculată a picat');
@@ -37,13 +43,13 @@ ${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${nr}">` 
 <main>
 <section class="paper"><div class="wrap">
 <div class="dialog">${(L.dialog || T.d).map(([w, t]) => `<div class="say">${curat(w === 'z' ? zero('o') : iso(''))}<p>${m(t)}</p></div>`).join('')}</div>
-${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video src="${VIDEO}" poster="${POSTER}" controls playsinline preload="metadata" aria-label="Lecția video: ${T.t}"></video></div>
+${pregatire}${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video src="${VIDEO}" poster="${POSTER}" controls playsinline preload="metadata" aria-label="Lecția video: ${T.t}"></video></div>
 <div>` : '<div class="doua"><div>'}<h2>Ideea</h2>${intro}${L.fig ? fig : ""}${regula}${areVideo ? '' : '</div>'}
 <div class="cutie" id="activ" data-tip="${L.activ}"></div>${areVideo ? '</div>' : ''}</div>
 <div class="rest">${rest.join('')}</div>
 <div class="doua egal"><div class="cutie say">${curat(zero('x'))}<div><h3>Capcana lui Zero</h3><p>${m(T.z)}</p></div></div><div class="cutie say">${curat(iso(''))}<div><h3>Iso repară</h3><p>${m(T.i)}</p></div></div></div>
 </div></section>
-<section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
+${rezolvate}<section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
 <section><div class="wrap"><h2>${cap2.t}</h2><ol class="cuprins">${cap2.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${14 + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${14 + i}.html`, CURS) : new URL(`lectii/${14 + i}/lectie.mjs`, AICI)) ? `<a href="${14 + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
 ${fs.existsSync(SITE ? new URL('test-fractii.html', CURS) : new URL('teste/fractii/test.mjs', AICI)) ? `<p><a class="btn btn-ink" href="test-fractii${SITE ? '' : '.html'}">Testul de final: Fracții ordinare</a></p>` : ''}
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>

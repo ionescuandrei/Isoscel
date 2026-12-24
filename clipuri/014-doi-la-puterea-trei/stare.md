@@ -9,6 +9,6 @@
 | Distribuție | 6 | gata | varianta 1: „2³ = 6. De ce e greșit?”; TikTok la 12:30 |
 | Voce | 8 | GATA | 31,2 s, 398 car.; voce-text.json scenele 5, 6, 8 („doi ori doi”); voce-pauze.json { "3": 0.8, "9": 1.1 } |
 | Video și QA | 7 | TRECUT | runda 2 (runda 1 PICAT: sincronizarea scenelor 5, 6); 31,2 s, video-cu-voce.mp4 |
-| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 26.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: de postat de utilizator la 12:30. Proba Instagram a picat de 2 ori (ERROR la Meta), a trecut la a 3-a și a 4-a |
+| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 26.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: publicat de utilizator 24.12, 19:27. Proba Instagram a picat de 2 ori (ERROR la Meta), a trecut la a 3-a și a 4-a |
 Artifact: https://claude.ai/artifact/8nQkgd2nfkE5naeJ4hLsXn (slug 3f071423-edb5-4221-b842-689606b3fe19)
 Drive: 014-doi-la-puterea-trei.mp4 și 014-doi-la-puterea-trei-tiktok.txt în folderul Isocel (23.12)

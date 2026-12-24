@@ -56,7 +56,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 013-comparare-zecimale | Shorts | 2026-12-25 18:00 | | | | | | | | | programat |
 | 013-comparare-zecimale | Instagram | 2026-12-25 18:00 | | | | | | | | | programat |
 | 013-comparare-zecimale | Facebook | 2026-12-25 18:00 | | | | | | | | | programat |
-| 014-doi-la-puterea-trei | TikTok | | 2³ = 6. De ce e greșit? | | | | | | | | de publicat; TikTok la 12:30 |
+| 014-doi-la-puterea-trei | TikTok | 2026-12-24 19:27 | 2³ = 6. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 26.12, 19:27 |
 | 014-doi-la-puterea-trei | Shorts | 2026-12-26 18:00 | | | | | | | | | programat |
 | 014-doi-la-puterea-trei | Instagram | 2026-12-26 18:00 | | | | | | | | | programat |
 | 014-doi-la-puterea-trei | Facebook | 2026-12-26 18:00 | | | | | | | | | programat |

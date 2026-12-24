@@ -15,7 +15,7 @@ const VIDEO = SITE ? `video/${nr}.mp4` : `../lectii/${nr}/export/video-cu-voce.m
 // L.video === false: lecție fără clip (se publică doar cu VERDICT: APROBAT, fără QA video).
 const L = (await import(new URL(`lectii/${nr}/lectie.mjs`, AICI))).default, CAPS = [cap1, cap2, cap3, cap4], C = CAPS[L.cap], T = C.l[L.idx];
 // Testul de final al capitolului: [pagina, dosarul din teste/]
-const TEST = { 0: ['test-naturale', 'naturale'], 1: ['test-fractii', 'fractii'] };
+const TEST = { 0: ['test-naturale', 'naturale'], 1: ['test-fractii', 'fractii'], 2: ['test-zecimale', 'zecimale'] };
 const START = CAPS.slice(0, L.cap).reduce((n, c) => n + c.l.length, 1);
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 // CSP-ul site-ului interzice stilurile inline: lățimea desenelor trece în atribut

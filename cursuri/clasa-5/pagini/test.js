@@ -26,7 +26,7 @@ const camp = (id, x) => x.tip === 'mixt' ? `<span class="mixt"><input id="${id}i
   : x.tip === 'frac' ? `<span class="fin"><input id="${id}a" inputmode="numeric" autocomplete="off" aria-label="Numărătorul"><hr><input id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Numitorul"></span>`
   : `<input id="${id}a" class="nr" inputmode="decimal" autocomplete="off" aria-label="Răspunsul">${x.u ? `<span class="unit">${x.u}</span>` : ''}`;
 const raspuns = (id, x) => { const v = k => ($(id + k)?.value || '').trim();
-  return x.tip === 'mixt' ? (v('i') || v('a') || v('b') ? `${v('i') || 0} ${v('a')}/${v('b')}` : '') : x.tip === 'frac' ? (v('a') || v('b') ? `${v('a')}/${v('b')}` : '') : v('a').replace(/\s*(de\s+)?[a-zăâîșţț]+\.?$/i, ''); }; // „120 lei”, „90 de pagini” → 120, 90
+  return x.tip === 'mixt' ? (v('i') || v('a') || v('b') ? `${v('i') || 0} ${v('a')}/${v('b')}` : '') : x.tip === 'frac' ? (v('a') || v('b') ? `${v('a')}/${v('b')}` : '') : v('a').replace(/\s*[a-zăâîșşțţ][a-zăâîșşțţ\s.]*$/i, ''); }; // „120 lei”, „90 de pagini”, „2,55 cărți pe elev” → 120, 90, 2,55
 /* Corect = aceeași valoare. La numărul mixt, restul trebuie să fie mai mic decât numitorul. */
 const corect = (x, t) => { if (x.tip === 'alege') return t === x.r; const a = val(t), b = val(x.r); if (!(Math.abs(a - b) < 1e-9)) return false;
   if (x.tip === 'mixt') { const m = /^\d+ (\d+)\/(\d+)$/.exec(t.trim()); return !!m && +m[1] < +m[2]; } return true; };

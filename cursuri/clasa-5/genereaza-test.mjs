@@ -15,6 +15,8 @@ T.itemi.forEach((it, i) => { if (it.v.length !== 3) fail(`itemul ${i + 1}: trebu
   if (x.tip === 'alege') { if (x.o.length !== 4 || !x.o.includes(x.r) || new Set(x.o).size !== 4) fail(u + ': variantele nu sunt bune'); x.o.forEach(v => arata(v)); }
   else if (x.parti) x.parti.forEach(p => arata(p.r, p.tip)); else arata(x.r, x.tip);
   if (/1\/2\} \+ \{1\/4|1\/4\} \+ \{1\/2/.test(x.q + JSON.stringify(x.s))) fail(u + ': apare 1/2 + 1/4 (întrebarea clipului 012)');
+  const tot = x.q + JSON.stringify(x.s) + JSON.stringify(x.o || []) + JSON.stringify(x.parti || []);
+  (T.evita || []).forEach(re => { if (re.test(tot)) fail(`${u}: apare ${re} (întrebarea deschisă a unui clip)`); });
 }); });
 const date = { slug: T.slug, o, itemi: T.itemi.map(it => ({ p: it.p, v: it.v.map(({ ok, ...x }) => ({ ...x, q: m(x.q), s: x.s.map(p => p.map(m)), ...(x.parti ? { parti: x.parti.map(p => ({ ...p, q: m(p.q) })) } : {}) })) })) };
 const out = `<!DOCTYPE html>

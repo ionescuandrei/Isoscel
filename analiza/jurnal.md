@@ -10,11 +10,11 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 001-isoscel-40 | Facebook | 2026-12-21 12:00 |  | 334 |  | 10.9% |  | 0 |  |  | publicat |
 | 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s; pe 21.12, 11:15: 5295 vizualizări |
 | 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | Desenează triunghiul cu laturile 3, 4 și 8 cm. Se poate? | 1385 |  | 68.4% |  | 5 | 0 | 0 | publicat |
-| 002-triunghi-3-4-8 | Instagram | 2026-12-24 12:00 | | | | | | | | | programat |
+| 002-triunghi-3-4-8 | Instagram | 2026-12-25 12:00 | | | | | | | | | programat |
 | 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 |  | 2 |  | 9.2% |  | 0 |  |  | publicat |
 | 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s; pe 21.12, 11:15: 2627 vizualizări |
 | 003-patrat-dreptunghi | Shorts | 2026-12-17 12:00 | Pătratul e dreptunghi? Primul instinct te păcălește | 1684 |  | 71.2% |  | 5 | 0 | 0 | publicat |
-| 003-patrat-dreptunghi | Instagram | 2026-12-25 12:00 | | | | | | | | | programat |
+| 003-patrat-dreptunghi | Instagram | 2026-12-25 12:30 | | | | | | | | | programat |
 | 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 |  | 1 |  | 8.7% |  | 0 |  |  | publicat |
 | 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s; pe 21.12, 11:15: 74633 vizualizări; pe 22.12, 09:33: 74765 vizualizări (captură de profil) |
 | 004-ordinea-operatiilor | Shorts | 2026-12-16 12:00 | Cât face 8 − 3 + 2? Mulți greșesc | 19 |  | 133% |  | 1 | 0 | 0 | publicat |
@@ -50,7 +50,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 |  | 204 |  | 30.2% |  | 0 |  |  | publicat |
 | 012-adunare-fractii | TikTok | 2026-12-22 12:30 | 1/2 + 1/3 = 2/5. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 24.12, 12:30; pe 23.12, 13:09: 415 vizualizări (captură de profil, ~24,5 h) |
 | 012-adunare-fractii | Shorts | 2026-12-24 18:00 | | | | | | | | | programat |
-| 012-adunare-fractii | Instagram | 2026-12-24 18:00 | | | | | | | | | programat |
+| 012-adunare-fractii | Instagram | 2026-12-25 12:15 | | | | | | | | | programat |
 | 012-adunare-fractii | Facebook | 2026-12-24 18:00 | | | | | | | | | programat |
 | 013-comparare-zecimale | TikTok | 2026-12-23 13:10 | Ce e mai mare: 0,5 sau 0,45? | | | | | | | | publicat; de citit la 48 h: 25.12, 13:10 |
 | 013-comparare-zecimale | Shorts | 2026-12-25 18:00 | | | | | | | | | programat |

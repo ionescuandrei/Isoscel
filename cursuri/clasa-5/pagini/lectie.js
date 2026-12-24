@@ -428,6 +428,15 @@ for (const r of document.querySelectorAll('.rezolvat')) {
 const TXT = { ok: 'Știe', rec: 'A greșit, apoi a reușit', no: 'De reluat' };
 let S = { i: 0, v: 0, t: 0, log: [] };
 const salveaza = () => { try { const p = JSON.parse(localStorage.getItem('isoscel-curs') || '{}'); p[D.nr] = S.log; localStorage.setItem('isoscel-curs', JSON.stringify(p)); } catch { /* fără stocare, lecția merge la fel */ } };
+/* Jocul: stelele (se păstrează cel mai bun rezultat), capcanele prinse (greșit, apoi reușit) și ultima lecție deschisă.
+   Totul rămâne în acest browser, lângă rezultatele lecțiilor; pagina cu toate lecțiile (progres.js) le citește de aici. */
+const citeste = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch { return {}; } };
+const scrieJoc = j => { try { localStorage.setItem('isoscel-joc', JSON.stringify(j)); } catch { /* fără stocare, lecția merge la fel */ } };
+const stele = log => !log || !log.length ? 0 : log.every(r => r === 'ok') ? 3 : log.includes('no') ? 1 : 2;
+const steleDe = n => Math.max(citeste('isoscel-joc').stele?.[n] || 0, stele(citeste('isoscel-curs')[n]));
+const desen = s => `<span class="stele" role="img" aria-label="${s === 1 ? 'o stea' : s + ' stele'} din 3">${[1, 2, 3].map(i => `<span${i <= s ? ' class="da"' : ''}>★</span>`).join('')}</span>`;
+const cuprins = () => { for (const li of document.querySelectorAll('.cuprins li')) { const s = steleDe(+li.querySelector('b')?.textContent); li.querySelector('.stele')?.remove(); if (s) li.insertAdjacentHTML('beforeend', desen(s)); } };
+{ const j = citeste('isoscel-joc'); j.ultima = D.nr; scrieJoc(j); cuprins(); }
 const bara = () => { $('pasi').innerHTML = E.map((_, k) => `<li class="${S.log[k] || (k === S.i ? 'now' : '')}"></li>`).join(''); };
 const fb = (c, h) => { $('fb').innerHTML = `<div class="fb ${c}"><div class="say">${ISO}<div>${h}</div></div><ol class="pas" id="rezolvare"></ol><div class="rand" id="rand"></div></div>`; };
 const buton = (t, f) => { const b = el('button', t, 'go'); b.type = 'button'; b.onclick = f; $('rand').append(b); b.focus({ preventScroll: true }); };
@@ -475,9 +484,18 @@ function rezolva(x) {
   pas();
 }
 function final() {
-  salveaza(); const nume = r => E.filter((_, k) => S.log[k] === r).map(g => g.n.toLowerCase()).join(', '), no = nume('no'), rec = nume('rec');
-  $('card').innerHTML = `<h3>Ai terminat lecția: ${S.log.filter(x => x === 'ok').length} din ${E.length} din prima încercare</h3><ul class="rez">${E.map((g, k) => `<li><span>${g.n}</span><strong>${TXT[S.log[k]]}</strong></li>`).join('')}</ul>
-    <div class="say">${ISO}<p><strong>Pentru părinți:</strong> ${no ? `merită reluat pe hârtie: ${no}.` : rec ? `a avut nevoie de ajutor la: ${rec}. Peste câteva zile, mai încercați câte un exercițiu.` : 'a rezolvat totul fără ajutor.'}</p></div><p><button type="button" id="iar">Reia exercițiile</button></p>`;
+  const vechi = steleDe(D.nr), s = stele(S.log), bune = Math.max(vechi, s); salveaza();
+  const j = citeste('isoscel-joc'), prinse = { ...j.capcane?.[D.nr] }, noi = E.map((g, k) => S.log[k] === 'rec' && !prinse[k] ? g.n : '').filter(Boolean);
+  E.forEach((g, k) => { if (S.log[k] === 'rec') prinse[k] = g.n; });
+  j.stele = { ...j.stele, [D.nr]: bune }; if (Object.keys(prinse).length) j.capcane = { ...j.capcane, [D.nr]: prinse }; scrieJoc(j); cuprins();
+  const urm = [...document.querySelectorAll('.cuprins li')].find(li => +li.querySelector('b')?.textContent === D.nr + 1)?.querySelector('a') || document.querySelector('a.btn-ink[href^="test-"]'), harta = document.querySelector('a[href="./"]');
+  const pas = b => b === 3 ? 'Toate exercițiile din prima, fără ajutor.' : b === 2 ? 'Pentru a treia stea: reia exercițiile peste o zi sau două și fă-le pe toate din prima.' : 'Pentru a doua stea: reia exercițiile până nu mai rămâne niciunul „de reluat”.';
+  const sfat = bune > s ? `De data asta: ${s === 1 ? 'o stea' : s + ' stele'}. Păstrezi ${bune === 3 ? 'cele trei stele' : bune + ' stele'}, cel mai bun rezultat al tău.${bune < 3 ? ' ' + pas(bune) : ''}` : pas(s);
+  const joc = `<div class="joc">${desen(bune)}<p>${sfat}</p>
+    ${noi.length ? `<p class="prinse"><strong>${noi.length === 1 ? 'Ai prins o capcană' : `Ai prins ${noi.length} capcane`}:</strong> ${noi.map(n => n.toLowerCase()).join(', ')}. Ai greșit, apoi ai găsit drumul bun${harta ? '; le găsești în colecția ta, pe pagina cu toate lecțiile' : ''}.</p>` : ''}</div>`;
+  const nume = r => E.filter((_, k) => S.log[k] === r).map(g => g.n.toLowerCase()).join(', '), no = nume('no'), rec = nume('rec');
+  $('card').innerHTML = `<h3>Ai terminat lecția: ${S.log.filter(x => x === 'ok').length} din ${E.length} din prima încercare</h3>${joc}<ul class="rez">${E.map((g, k) => `<li><span>${g.n}</span><strong>${TXT[S.log[k]]}</strong></li>`).join('')}</ul>
+    <div class="say">${ISO}<p><strong>Pentru părinți:</strong> ${no ? `merită reluat pe hârtie: ${no}.` : rec ? `a avut nevoie de ajutor la: ${rec}. Peste câteva zile, mai încercați câte un exercițiu.` : 'a rezolvat totul fără ajutor.'}</p></div><p class="rand">${urm ? `<a class="btn btn-ink" href="${urm.getAttribute('href')}">${/^test-/.test(urm.getAttribute('href')) ? 'Testul de final' : 'Lecția următoare'}</a>` : ''}<button type="button" id="iar">Reia exercițiile</button>${harta ? '<a href="./">Toate lecțiile și stelele tale</a>' : ''}</p>`;
   $('iar').onclick = () => { S = { i: 0, v: 0, t: 0, log: [] }; deseneaza(true); };
 }
 deseneaza();

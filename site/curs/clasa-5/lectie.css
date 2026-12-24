@@ -66,3 +66,9 @@ sup.ns{font-size:.68em;font-weight:800;color:var(--blue);vertical-align:.9em;mar
 .rezolvat .fig svg{width:100%;max-width:440px;height:auto}
 #br svg text.c{font-weight:800;font-size:40px}
 #lista .gri{color:#9aa1ad}
+/* Jocul: stelele lecției, capcanele prinse, butoanele de la final */
+.stele{display:inline-flex;gap:2px;color:#c9cdd6;font-size:18px;line-height:1;white-space:nowrap}.stele .da{color:#e5a500}
+.cuprins li .stele{margin-left:auto;align-self:center}
+.joc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px;padding:14px 16px;background:#fff8d6;border:2px solid var(--ink);border-radius:12px}
+.joc .stele{font-size:34px}.joc p{margin:0;flex:1 1 16em}.joc .prinse{flex-basis:100%}
+#card .rand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}

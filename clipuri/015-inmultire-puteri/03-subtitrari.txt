@@ -1,0 +1,21 @@
+De ce e greșit?
+Ai înmulțit exponenții.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Prima putere
+are 2 factori:
+2 ori 2.
+A doua are 3:
+2 ori 2 ori 2.
+Le înmulțim,
+deci punem toți factorii
+la rând: 1, 2, 3, 4, 5.
+5 factori, nu 6.
+Adică 2
+la puterea a cincea.
+Când înmulțești puteri
+cu aceeași bază,
+exponenții se adună.
+Dar asta, cât face?
+Scrie în comentarii.

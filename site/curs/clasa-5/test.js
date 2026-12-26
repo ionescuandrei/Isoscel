@@ -26,7 +26,7 @@ const camp = (id, x) => x.tip === 'mixt' ? `<span class="mixt"><input id="${id}i
   : x.tip === 'frac' ? `<span class="fin"><input id="${id}a" inputmode="numeric" autocomplete="off" aria-label="Numărătorul"><hr><input id="${id}b" inputmode="numeric" autocomplete="off" aria-label="Numitorul"></span>`
   : `<input id="${id}a" class="nr" inputmode="decimal" autocomplete="off" aria-label="Răspunsul">${x.u ? `<span class="unit">${x.u}</span>` : ''}`;
 const raspuns = (id, x) => { const v = k => ($(id + k)?.value || '').trim();
-  return x.tip === 'mixt' ? (v('i') || v('a') || v('b') ? `${v('i') || 0} ${v('a')}/${v('b')}` : '') : x.tip === 'frac' ? (v('a') || v('b') ? `${v('a')}/${v('b')}` : '') : v('a').replace(/\s*[a-zăâîșşțţ][a-zăâîșşțţ\s.]*$/i, ''); }; // „120 lei”, „90 de pagini”, „2,55 cărți pe elev” → 120, 90, 2,55
+  return x.tip === 'mixt' ? (v('i') || v('a') || v('b') ? `${v('i') || 0} ${v('a')}/${v('b')}` : '') : x.tip === 'frac' ? (v('a') || v('b') ? `${v('a')}/${v('b')}` : '') : v('a').replace(/\s*(°|[a-zăâîșşțţ][a-zăâîșşțţ\s.²³23]*)\.?$/i, ''); }; // „120 lei”, „90 de pagini”, „2,55 cărți pe elev”, „81°”, „31,5 m²” → 120, 90, 2,55, 81, 31,5
 /* Corect = aceeași valoare. La numărul mixt, restul trebuie să fie mai mic decât numitorul. */
 const corect = (x, t) => { if (x.tip === 'alege') return t === x.r; const a = val(t), b = val(x.r); if (!(Math.abs(a - b) < 1e-9)) return false;
   if (x.tip === 'mixt') { const m = /^\d+ (\d+)\/(\d+)$/.exec(t.trim()); return !!m && +m[1] < +m[2]; } return true; };
@@ -80,7 +80,7 @@ function corecteaza() {
     <p>${p >= S.prag ? (castig ? `Ai câștigat: <strong>${esc(S.premiu)}</strong>` : 'Ai trecut pragul. Bravo!') : `Pragul era ${S.prag}. Îți mai trebuia${S.prag - p > 1 ? 'u' : ''} ${puncte(S.prag - p)}.`}</p>
     <p class="mic">Încercarea ${inc} · ${data(z)}</p><p class="cod">Codul pentru părinte: <b>${c}</b></p></div>
     <h2>Rezolvările</h2>${lista.map(({ x, ok, pct }, i) => `<details class="cutie item ${ok ? 'bun' : 'gresit'}"${ok ? '' : ' open'}><summary><b>${i + 1}.</b> ${ok ? 'Corect' : pct ? 'Parțial' : 'Greșit'} · ${nota(pct / 2)} p</summary><p class="enunt">${x.q}</p>
-      ${x.parti ? x.parti.map(q => `<p>${q.q} Răspuns: <strong>${D.o[q.r] || q.r}</strong>${q.u ? ' ' + q.u : ''}</p>`).join('') : `<p>Răspunsul corect: <strong>${D.o[x.r] || x.r}</strong>${x.u ? ' ' + x.u : ''}</p>`}<ol class="pas">${pasi(x.s)}</ol></details>`).join('')}
+      ${x.parti ? x.parti.map(q => `<p>${q.q} Răspuns: <strong>${D.o[q.r] || q.r}</strong>${q.u ? (q.u === '°' ? '' : ' ') + q.u : ''}</p>`).join('') : `<p>Răspunsul corect: <strong>${D.o[x.r] || x.r}</strong>${x.u ? (x.u === '°' ? '' : ' ') + x.u : ''}</p>`}<ol class="pas">${pasi(x.s)}</ol></details>`).join('')}
     <button type="button" class="go" id="reiau">Reiau testul cu alte numere</button>`;
   $('test').hidden = true; $('rez').hidden = false; $('rez').scrollIntoView({ block: 'start' });
   $('reiau').onclick = intelegere;

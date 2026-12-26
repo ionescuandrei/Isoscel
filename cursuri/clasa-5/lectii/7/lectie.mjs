@@ -1,8 +1,8 @@
-// Lecția 7, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 7); aici stau exercițiile.
+// Lecția 7. Teoria și capcana vin din caiet (cap1.mjs, lecția 7); aici stau exercițiile.
 // Activitatea: patru becuri (8, 4, 2, 1), deci numere de la 0 la 15; exercițiile folosesc numere mai mari, ca activitatea să nu le dea gata.
 const b2 = n => n.toString(2), din2 = s => parseInt(s, 2);
 export default {
-  nr: 7, cap: 0, idx: 6, activ: 'binar', video: false, teorie: { intro: [0, 2], regula: 5 },
+  nr: 7, cap: 0, idx: 6, activ: 'binar', teorie: { intro: [0, 2], regula: 5 },
   pregatire: { t: 'Ce trebuie să știi deja: puterile lui 2 și împărțirea cu rest', lectie: 5, p: [
     'Puterile lui 2 se dublează mereu: 2^0 = 1, 2^1 = 2, 2^2 = 4, 2^3 = 8, 2^4 = 16, 2^5 = 32.',
     'La împărțirea la 2, restul poate fi doar 0 sau 1.'],

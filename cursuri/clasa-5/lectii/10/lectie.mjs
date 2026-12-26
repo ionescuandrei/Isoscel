@@ -1,8 +1,8 @@
-// Lecția 10, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 10); aici stau exercițiile.
+// Lecția 10. Teoria și capcana vin din caiet (cap1.mjs, lecția 10); aici stau exercițiile.
 // Formatul: vezi lectii/12–19. Activitatea: suma și diferența pe segmente.
 import { seg, fig } from '../../../../fise/caiet-clasa-5/motor.mjs';
 export default {
-  nr: 10, cap: 0, idx: 9, activ: 'segmente', video: false, teorie: { intro: [0, 4], regula: 6 },
+  nr: 10, cap: 0, idx: 9, activ: 'segmente', teorie: { intro: [0, 4], regula: 6 },
   pregatire: { t: 'Ce trebuie să știi deja: operațiile inverse', lectie: 2, p: [
     'Fiecare operație are o operație care o **desface**: adunarea se desface prin scădere, iar înmulțirea, prin împărțire.',
     'Dacă 15 + x = 22, atunci x = 22 − 15 = 7. Dacă 4 · x = 28, atunci x = 28 : 4 = 7.'],

@@ -1,7 +1,40 @@
-# Audit matematic: Lecția 5, Puterile (runda 2, 2026-12-23)
+# Audit matematic: Lecția 5, Puterile, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av1-`): `node av1-len.mjs 1 … 7` (suma coloanei Voce, fără bare și spații de margine; aceeași numărătoare dă 885 la L20, ca în auditul ei) și `node av1-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–2: 9² = 9 · 9 = 81; varianta lui Zero 9 · 2 = 18 ✔. Capcana e cea din caiet (2³ = 2 · 3, alte numere) și e corectată explicit ✔.
+- Sc. 3: aⁿ = a · a · … · a, n factori, cu exponentul cel puțin 2, ca în caiet (n ≥ 2) ✔.
+- Sc. 4: 5⁴ = 625 ✔. Sc. 5: 9² = 81 de puncte în 9 rânduri a câte 9 ✔.
+- Sc. 6: a¹ = a; a⁰ = 1 cu a ≠ 0 („orice număr nenul”, iar ecranul arată a ≠ 0); 23⁰ = 1 ✔.
+- Sc. 7: 10⁹ = 1 000 000 000, nouă zerouri, un miliard ✔.
+- Sc. 8: 3⁵ = 243 ✔.
+
+## Video: lungimea vocii
+- 852 de caractere (74, 116, 126, 97, 116, 157, 123, 43): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Termenii din caiet: bază, exponent, putere, pătrat ✔. Puterile sunt rostite corect: „nouă la puterea a doua”, „cinci la puterea a patra”, „zece la puterea a noua”, „douăzeci și trei la puterea zero”, „trei la puterea a cincea”; „puterea întâi” ✔.
+- Numerele rostite = cele afișate ✔. Genul: „optzeci și unu de puncte”, „nouă rânduri a câte nouă”, „un unu urmat de nouă zerouri” ✔.
+- Activitatea `patrat` (n = 1…5, doar pătrate) nu conține 3⁵ ✔. Rezolvatele (7³; 7¹, 7⁰, 0⁵; 10⁵; 49/50; 5² − 2⁴) și exercițiile (4³; 6³; 9⁰ + 9¹; 6¹ + 6⁰; 10⁴; 10⁷; 196; 225; 4² + 2⁴; 3² + 2³) nu conțin calculele din video ✔. Caietul (2⁵; 2³; 3⁴ = 81; 5⁰ + 5¹ + 5²; 2⁶ − 6²; 10³; 10⁶) nici el ✔.
+- Clipul 014 (întrebarea 2³): video-ul nu folosește 2³ nicăieri; capcana are aceeași idee (bază ori exponent), dar cu 9² ✔. Clipul 015 (3² · 3 = 3³): 3⁵ nu e identic ✔ (fișierele clipului 015 nu au fost deschise).
+- Întrebările deschise ale clipurilor (12 : 3 · 2; −2⁴; 2³; 3² · 3; 10% scumpire/ieftinire; 0,5 · 0,2; 0,6 vs 0,61; 8 : 1/4; 1/2 + 1/4): 0 apariții în voce și pe ecran ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 6: „orice număr la puterea întâi e chiar numărul” include și 0¹ = 0. Adevărat.
+- 9² = 81 apare în sc. 2 și în sc. 5; caietul are 3⁴ = 81 la exerciții. Alt calcul, același rezultat. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+3⁵ = 3 · 3 · 3 · 3 · 3 = 243. Răspuns unic; nu apare pe ecran, în voce sau pe pagina lecției 5.
+
+## Video: observații (nu blochează)
+1. Pagina lecției 6 are, la ex. 3 v2, diagnosticul cheii `243`: „Ai calculat 3^5.” Se vede doar dacă elevul tastează 243 acolo și e în lecția următoare. Nu blochează.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 5, Puterile (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, cu 5 corecturi. (1) Caseta făcea 3 · 3 · 3 · 3 = 81, adică ex. 2 din caiet. (2) Ex. 1 v2 (5^3 = 125) dădea ex. 5 din caiet. (3) Ex. 3 v2 (10^6) era scris textual în teorie. (4) Ex. 4 (81, 36) se reducea la lista de pătrate perfecte din teorie. (5) Activitatea afișa „1 rânduri a câte 1 puncte”.
 - Runda 2: toate cele 5 corecturi sunt aplicate. Au fost preluate și observațiile 1 (rezolvatul 1 nu mai trece prin 81) și 2 (cuvântul „cub” a dispărut).
 

@@ -1,7 +1,7 @@
-// Lecția 4, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 4); aici stau exercițiile.
+// Lecția 4. Teoria și capcana vin din caiet (cap1.mjs, lecția 4); aici stau exercițiile.
 // Activitatea: împărțirea în grupe egale, cu restul la vedere.
 export default {
-  nr: 4, cap: 0, idx: 3, activ: 'grupe', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 4, cap: 0, idx: 3, activ: 'grupe', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: tabla înmulțirii', lectie: 3, p: [
     'Împărțirea e înmulțirea „pe dos”: dacă 6 · 7 = 42, atunci 42 : 6 = 7 și 42 : 7 = 6.',
     'Ca să împarți, cauți în tabla înmulțirii: „de câte ori încape 6 în 42?”'],

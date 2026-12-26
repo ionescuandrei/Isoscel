@@ -1,7 +1,7 @@
-// Lecția 6, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 6); aici stau exercițiile.
+// Lecția 6. Teoria și capcana vin din caiet (cap1.mjs, lecția 6); aici stau exercițiile.
 // Activitatea: numărăm factorii la înmulțirea puterilor lui 2.
 export default {
-  nr: 6, cap: 0, idx: 5, activ: 'factori', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 6, cap: 0, idx: 5, activ: 'factori', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: puterile', lectie: 5, p: [
     '2^4 = 2 · 2 · 2 · 2 = 16: **baza** este 2, iar **exponentul** 4 arată câți factori de 2 sunt.',
     'Orice număr nenul la puterea 0 este 1, iar la puterea 1 este chiar numărul.'],

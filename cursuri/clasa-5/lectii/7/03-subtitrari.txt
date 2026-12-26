@@ -1,0 +1,55 @@
+Zero scrie
+treizeci și nouă
+în baza doi.
+Împarte mereu la doi
+și scrie resturile
+cum vin:
+unu, unu, unu,
+zero, zero, unu.
+E bine?
+Nu.
+În baza doi,
+locurile valorează,
+de la dreapta,
+unu, doi, patru,
+opt, șaisprezece,
+treizeci și doi.
+Numărul lui Zero face
+cincizeci și șapte,
+nu treizeci și nouă.
+Regula:
+împarți la doi
+până când câtul e zero,
+apoi citești resturile
+de la ultimul la primul:
+unu, zero, zero,
+unu, unu, unu.
+Proba:
+treizeci și doi
+plus patru plus doi
+plus unu
+fac treizeci și nouă.
+E ca în baza zece,
+unde locurile
+sunt puteri ale lui zece:
+două mii nouă sute cinci
+înseamnă doi ori o mie,
+plus nouă ori o sută,
+plus zero ori zece,
+plus cinci.
+Scurtătură:
+ultima cifră în baza doi
+e restul împărțirii
+la doi.
+Numerele pare
+se termină cu zero,
+cele impare cu unu.
+Iar un unu
+urmat de șase zerouri,
+în baza doi,
+este doi
+la puterea a șasea,
+adică șaizeci și patru.
+Acum tu:
+scrie patruzeci și unu
+în baza doi.

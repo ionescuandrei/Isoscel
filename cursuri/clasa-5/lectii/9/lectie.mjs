@@ -1,7 +1,7 @@
-// Lecția 9, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 9); aici stau exercițiile.
+// Lecția 9. Teoria și capcana vin din caiet (cap1.mjs, lecția 9); aici stau exercițiile.
 // Activitatea: tabelul reducerii la unitate (prețul unei bucăți, apoi al mai multora).
 export default {
-  nr: 9, cap: 0, idx: 8, activ: 'unitate', video: false, teorie: { intro: [0, 1], regula: 3 },
+  nr: 9, cap: 0, idx: 8, activ: 'unitate', teorie: { intro: [0, 1], regula: 3 },
   pregatire: { t: 'Ce trebuie să știi deja: împărțirea exactă', lectie: 4, p: [
     'Dacă 6 · 8 = 48, atunci 48 : 6 = 8: împărțirea „desface” înmulțirea.',
     'În multe probleme din lecție, împărțirea îți spune cât costă o singură bucată.'],

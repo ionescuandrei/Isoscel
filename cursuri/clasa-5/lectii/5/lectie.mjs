@@ -1,7 +1,7 @@
-// Lecția 5, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 5); aici stau exercițiile.
+// Lecția 5. Teoria și capcana vin din caiet (cap1.mjs, lecția 5); aici stau exercițiile.
 // Activitatea: pătratul unui număr, cu puncte așezate în pătrat (de la 1 la 5).
 export default {
-  nr: 5, cap: 0, idx: 4, activ: 'patrat', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 5, cap: 0, idx: 4, activ: 'patrat', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: înmulțirea repetată', lectie: 3, p: [
     'Putem înmulți un număr cu el însuși de mai multe ori: 3 · 3 · 3.',
     'Calculăm pe rând, de la stânga: 3 · 3 = 9, apoi 9 · 3 = 27.'],

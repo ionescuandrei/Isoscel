@@ -1,0 +1,51 @@
+Zero împarte
+treizeci și opt la șapte.
+Îi iese câtul patru
+și restul zece.
+E bine?
+Nu.
+Restul zece e mai mare
+decât șapte,
+deci mai încape
+o grupă de șapte.
+Corect:
+câtul cinci,
+restul trei.
+Regula:
+deîmpărțitul
+e împărțitorul ori câtul,
+plus restul.
+Iar restul e mereu mai mic
+decât împărțitorul.
+Proba:
+șapte ori cinci fac
+treizeci și cinci,
+plus trei,
+treizeci și opt.
+Iese exact deîmpărțitul.
+De aceea,
+la împărțirea la șapte,
+resturile posibile
+sunt doar zero, unu, doi,
+trei, patru,
+cinci și șase.
+Și invers:
+împărțind
+un număr la nouă,
+obții câtul șapte
+și restul doi.
+Numărul este
+nouă ori șapte plus doi,
+adică șaizeci și cinci.
+Atenție:
+la zero nu se împarte.
+Dacă opt împărțit la zero
+ar da un număr,
+acel număr ori zero
+ar trebui să dea opt.
+Dar orice număr
+ori zero dă zero.
+Acum tu:
+află câtul și restul
+împărțirii
+lui cincizeci la șase.

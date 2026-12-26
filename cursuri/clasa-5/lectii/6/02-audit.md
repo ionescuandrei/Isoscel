@@ -1,5 +1,42 @@
-# Audit matematic: Lecția 6, Reguli de calcul cu puteri (runda 1, 2026-12-23)
+# Audit matematic: Lecția 6, Reguli de calcul cu puteri, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av1-`): `node av1-len.mjs 1 … 7` (suma coloanei Voce, fără bare și spații de margine; aceeași numărătoare dă 885 la L20, ca în auditul ei) și `node av1-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–2: 10² + 10³ = 100 + 1 000 = 1 100 ≠ 100 000 = 10⁵ ✔. Capcana e cea din caiet (2³ + 2⁴ = 2⁷, alte numere) și e corectată explicit ✔.
+- Sc. 3: 10² · 10³ = (10 · 10) · (10 · 10 · 10) = 10⁵ ✔.
+- Sc. 4: 7⁹ : 7⁷ = 7² = 49 ✔; condiția „aceeași bază nenulă” e spusă (caietul: bazele nenule, m ≥ n; aici 9 ≥ 7) ✔.
+- Sc. 5: (5²)⁴ = 5⁸ ✔. Sc. 6: 2⁶ · 5⁶ = 10⁶ = 1 000 000 ✔.
+- Sc. 7: 25⁶ = (5²)⁶ = 5¹² < 5¹⁴ ✔.
+- Sc. 8: 8³ · 8⁹ = 8¹² ✔.
+
+## Video: lungimea vocii
+- 902 de caractere (115, 85, 99, 139, 118, 107, 155, 84): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Regulile sunt cele din caiet: aduni exponenții doar la înmulțire cu aceeași bază, scazi la împărțire, înmulțești la putere la putere, grupezi bazele la același exponent ✔. Nicio generalizare falsă: sc. 7 nu enunță o regulă generală de comparare, doar compară 5¹² cu 5¹⁴ ✔.
+- Puterile sunt rostite corect: „a doua”, „a treia”, „a cincea”, „a șaptea”, „a noua”, „a opta”, „a șasea”, „a douăsprezecea”, „a paisprezecea” ✔.
+- Numerele rostite = cele afișate (sc. 4 rostește rezultatul 49 fără pasul 7², care e pe ecran; acceptabil) ✔.
+- Activitatea `factori` (2ᵐ · 2ⁿ, m, n ≤ 5) nu conține baza 8 sau exponentul 12 ✔. Rezolvatele (3² · 3⁵; 2⁹ : 2⁴; (5²)³; 2³ · 5³; 2¹² vs 4⁵) și exercițiile (7⁴ · 7⁶; 5³ · 5⁸; 9¹⁰ : 9³; 4¹⁵ : 4⁶; (3⁴)²; (2³)⁵; 2⁵ · 5⁵; 4² · 25²; 3²⁰ vs 9⁹; 2³⁰ vs 8¹¹) nu conțin calculele din video ✔. Caietul (2³ · 2⁴; 5⁹ : 5⁷; (3²)³; 2⁴ · 5⁴; 7⁵ · 7³; 6¹¹ : 6⁴; (2⁵)⁴; 4³ · 25³) nici el ✔.
+- Clipul 015 (3² · 3): nici baza 3, nici o putere cu exponentul 1 nu apar în video ✔ (fișierele clipului nu au fost deschise). Clipul 014 (2³): nu apare ✔.
+- Întrebările deschise ale clipurilor (12 : 3 · 2; −2⁴; 2³; 3² · 3; 10% scumpire/ieftinire; 0,5 · 0,2; 0,6 vs 0,61; 8 : 1/4; 1/2 + 1/4): 0 apariții în voce și pe ecran ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 7: vocea nu spune explicit ce se compară („25⁶ cu 5¹⁴”); concluzia 25⁶ < 5¹⁴ reiese din frază. Ecranul nu scrie 25⁶ < 5¹⁴ ca rezultat final. Acceptabil.
+- Sc. 3: „Exponenții se adună doar la înmulțire, cu aceeași bază” → corect; la 2⁶ · 5⁶ (sc. 6) exponenții nu se adună, iar video-ul o arată.
+
+## Video: răspunsul la întrebarea de final
+8³ · 8⁹ = 8³⁺⁹ = 8¹². Răspuns unic; nu apare pe ecran, în voce sau pe pagină.
+
+## Video: observații (nu blochează)
+1. Sc. 7 folosește 5¹⁴, care apare și în caiet (ex. „Compară 5¹⁴ și 5¹⁷”), în alt calcul. Nu blochează.
+2. Sc. 7: dacă se vrea mai clar, ecranul poate termina cu „deci 25⁶ < 5¹⁴”.
+
+## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 6, Reguli de calcul cu puteri (runda 1, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat.
 
 ## Calcule verificate
 `node -e "const B=BigInt;console.log(3**2*3**5===3**7,2**9/2**4,(5**2)**3===5**6,2**3*5**3,4**5===2**10&&2**12>4**5,7**4*7**6===7**10,9n**10n/9n**3n===9n**7n,15-6,(3**4)**2===3**8,4**2,(2**3)**5===2**15,3**5,2n**5n*5n**5n,4**2*25**2,3n**20n>9n**9n,9n**9n===3n**18n,2n**30n<8n**11n)"` → toate `true`, plus `32 1000 9 16 243 100000n 10000` ✔ (comparațiile mari sunt făcute cu BigInt).

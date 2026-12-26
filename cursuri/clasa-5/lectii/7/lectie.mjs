@@ -68,9 +68,9 @@ export default {
         '10111 (în baza 2)': 'Are mai multe cifre de 1, dar valorează 16 + 4 + 2 + 1 = 23, iar 11000<sub>(2)</sub> valorează 16 + 8 = 24.',
         'sunt egale': 'Valorează 24 și 23, deci nu sunt egale.' },
         s: [['11000<sub>(2)</sub> = 16 + 8 = 24', 'Primul număr.'], ['10111<sub>(2)</sub> = 16 + 4 + 2 + 1 = 23', 'Al doilea.'], ['24 > 23', 'Primul este mai mare.']], ok: din2('11000') === 24 && din2('10111') === 23 },
-      { q: 'Care număr este mai mare: 100000<sub>(2)</sub> sau 11111<sub>(2)</sub>?', tip: 'alege', o: ['100000 (în baza 2)', '11111 (în baza 2)', 'sunt egale'], r: '100000 (în baza 2)', z: '11111 (în baza 2)', w: {
+      { q: 'Care număr este mai mare: 11111<sub>(2)</sub> sau 100000<sub>(2)</sub>?', tip: 'alege', o: ['11111 (în baza 2)', '100000 (în baza 2)', 'sunt egale'], r: '100000 (în baza 2)', z: '11111 (în baza 2)', w: {
         '11111 (în baza 2)': 'Are mai multe cifre de 1, dar valorează 16 + 8 + 4 + 2 + 1 = 31, iar 100000<sub>(2)</sub> valorează 32.',
-        'sunt egale': 'Valorează 32 și 31, deci nu sunt egale.' },
-        s: [['100000<sub>(2)</sub> = 32', 'Primul număr: un singur loc aprins, al șaselea.'], ['11111<sub>(2)</sub> = 31', 'Al doilea.'], ['32 > 31', 'Primul este mai mare.']], ok: din2('100000') === 32 && din2('11111') === 31 }] }
+        'sunt egale': 'Valorează 31 și 32, deci nu sunt egale.' },
+        s: [['11111<sub>(2)</sub> = 31', 'Primul număr: 16 + 8 + 4 + 2 + 1.'], ['100000<sub>(2)</sub> = 32', 'Al doilea: un singur loc aprins, al șaselea.'], ['31 < 32', 'Al doilea este mai mare.']], ok: din2('100000') === 32 && din2('11111') === 31 }] }
   ]
 };

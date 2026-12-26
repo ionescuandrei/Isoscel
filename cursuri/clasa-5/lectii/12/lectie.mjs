@@ -45,7 +45,7 @@ export default {
         '16': '16 nu se împarte exact la 6: [[6 · 2 = 12]], [[6 · 3 = 18]].',
         '62': 'Se termină în 2, ca 12, dar 62 : 6 nu e exactă: [[6 · 10 = 60]], rest 2.' },
         s: [['42 : 6 = 7', 'Împărțirea e exactă.'], ['[[42 = 6 · 7]]', 'Deci 42 este multiplu al lui 6.']], ok: 42 % 6 === 0 && [3, 16, 62].every(n => n % 6 !== 0) },
-      { q: 'Care dintre numere este multiplu al lui 8?', tip: 'alege', o: ['4', '18', '56', '84'], r: '56', z: '4', w: {
+      { q: 'Care dintre numere este multiplu al lui 8?', tip: 'alege', o: ['84', '18', '4', '56'], r: '56', z: '4', w: {
         '4': '4 este un **divizor** al lui 8, nu un multiplu. Multiplii lui 8 sunt 0, 8, 16, 24… (8 înmulțit cu ceva).',
         '18': '18 nu se împarte exact la 8: [[8 · 2 = 16]], [[8 · 3 = 24]].',
         '84': '84 : 8 nu e exactă: [[8 · 10 = 80]], rest 4.' },

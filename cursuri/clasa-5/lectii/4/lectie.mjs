@@ -55,12 +55,12 @@ export default {
         '26': 'Ai adunat toate numerele. Împărțitorul și câtul se **înmulțesc**: 11 · 9, apoi aduni restul.' },
         s: [['D = 11 · 9 + 6', 'Teorema împărțirii cu rest.'], ['99 + 6 = 105', 'Calculul.'], ['Proba: 105 : 11 = 9, rest 6', 'Se potrivește.']], ok: 11 * 9 + 6 === 105 }] },
     { n: 'Resturile posibile', h: 'Restul este mereu mai mic decât împărțitorul.', v: [
-      { q: 'Care dintre numere poate fi restul unei împărțiri la 5?', tip: 'alege', o: ['3', '5', '6', '8'], r: '3', z: '5', w: {
+      { q: 'Care dintre numere poate fi restul unei împărțiri la 5?', tip: 'alege', o: ['6', '3', '8', '5'], r: '3', z: '5', w: {
         '5': 'Dacă rămân 5, mai încape o dată 5. Restul trebuie să fie mai mic decât 5.',
         '6': '6 e mai mare decât împărțitorul 5: din el mai încape un 5.',
         '8': '8 e mai mare decât împărțitorul 5: din el mai încape un 5.' },
         s: [['La împărțirea la 5, resturile sunt 0, 1, 2, 3, 4', 'Mai mici decât 5.'], ['3', 'Singurul din listă.']], ok: 3 < 5 },
-      { q: 'Care dintre numere poate fi restul unei împărțiri la 8?', tip: 'alege', o: ['7', '8', '9', '12'], r: '7', z: '8', w: {
+      { q: 'Care dintre numere poate fi restul unei împărțiri la 8?', tip: 'alege', o: ['9', '12', '7', '8'], r: '7', z: '8', w: {
         '8': 'Dacă rămân 8, mai încape o dată 8. Restul trebuie să fie mai mic decât 8.',
         '9': '9 e mai mare decât împărțitorul 8: din el mai încape un 8.',
         '12': '12 e mai mare decât împărțitorul 8: din el mai încape un 8.' },

@@ -33,7 +33,7 @@ export default {
       ['{25/90}«(5» = {5/18}', 'Verificare: 5 : 18 = 0,2777…']], ok: 27 - 2 === 25 && 25 / 5 === 5 && 90 / 5 === 18 && Math.abs(5 / 18 - 0.2777777777) < 1e-9 }],
   ex: [
     { n: 'Scriem cu perioadă', h: 'Grupul de cifre care se repetă este perioada: îl scrii o singură dată, în paranteză. Ce stă între virgulă și perioadă rămâne în afara parantezei. Vezi exercițiul rezolvat 2.', v: [
-      { q: 'Cum se scrie 0,515151…?', tip: 'alege', o: ['0,(51)', '0,5(1)', '0,(515)', '0,51'], r: '0,(51)', z: '0,5(1)', w: {
+      { q: 'Cum se scrie 0,515151…?', tip: 'alege', o: ['0,5(1)', '0,51', '0,(51)', '0,(515)'], r: '0,(51)', z: '0,5(1)', w: {
         '0,5(1)': '0,5(1) = 0,5111…: s-ar repeta doar 1. Aici se repetă grupul 51.',
         '0,(515)': '0,(515) = 0,515515…, alt număr. Perioada este grupul cel mai scurt care se repetă: 51.',
         '0,51': '0,51 se oprește după două zecimale. Aici cifrele continuă la nesfârșit.' },
@@ -44,12 +44,12 @@ export default {
         '2,38': '2,38 se oprește după două zecimale. Aici 8 continuă la nesfârșit.' },
         s: [['2,3 888…', '3 apare o dată, apoi se repetă 8.'], ['Perioada: 8', 'Între virgulă și perioadă stă 3: periodică mixtă.'], ['2,3888… = 2,3(8)', 'Doar perioada intră în paranteză.']], ok: true }] },
     { n: 'Din fracție în periodică', h: 'Împarte numărătorul la numitor și urmărește resturile: când un rest se repetă, se repetă și cifrele. Vezi exercițiul rezolvat 1.', v: [
-      { q: 'Transformă {1/9} în fracție zecimală.', tip: 'alege', o: ['0,(1)', '0,1', '0,(19)', '0,11'], r: '0,(1)', z: '0,1', w: {
+      { q: 'Transformă {1/9} în fracție zecimală.', tip: 'alege', o: ['0,1', '0,11', '0,(19)', '0,(1)'], r: '0,(1)', z: '0,1', w: {
         '0,1': '0,1 = {1/10}, nu {1/9}. Împarte: 10 : 9 = 1, rest 1; restul se repetă la nesfârșit, deci 0,111… = 0,(1).',
         '0,(19)': 'Nu se repetă numărătorul și numitorul, ci cifrele câtului. 10 : 9 = 1, rest 1, mereu la fel: 0,(1).',
         '0,11': '0,11 se oprește. Restul 1 se repetă, deci cifra 1 continuă: 0,(1).' },
         s: [['1 : 9 = 0, rest 1', 'Scriem 0, virgula și adăugăm un zero la rest.'], ['10 : 9 = 1, rest 1', 'Restul 1 se repetă.'], ['{1/9} = 0,(1)', 'Cifra 1 se repetă la nesfârșit.']], ok: 9 * 1 + 1 === 10 && Math.abs(1 / 9 - 0.1111111111) < 1e-9 },
-      { q: 'Transformă {2/15} în fracție zecimală.', tip: 'alege', o: ['0,1(3)', '0,(13)', '0,(3)', '0,13'], r: '0,1(3)', z: '0,(13)', w: {
+      { q: 'Transformă {2/15} în fracție zecimală.', tip: 'alege', o: ['0,(13)', '0,1(3)', '0,13', '0,(3)'], r: '0,1(3)', z: '0,(13)', w: {
         '0,(13)': '0,(13) = 0,131313…. Împarte: 20 : 15 = 1, rest 5; 50 : 15 = 3, rest 5; se repetă doar 3.',
         '0,(3)': '0,(3) = {1/3}. Prima cifră este 1 (20 : 15 = 1, rest 5); abia apoi se repetă 3.',
         '0,13': '0,13 se oprește. Restul 5 se repetă, deci 3 continuă: 0,1333… = 0,1(3).' },

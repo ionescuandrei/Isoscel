@@ -34,23 +34,23 @@ export default {
       ['89 este prim', 'Are doar divizorii 1 și 89.']], ok: prim(89) && 89 % 7 === 5 && 11 * 11 > 89 }],
   ex: [
     { n: 'Divizibil cu 5 sau cu 10', h: 'Pentru 2, 5 și 10 te uiți doar la ultima cifră. Vezi exercițiul rezolvat 1.', v: [
-      { q: 'Care dintre numere este divizibil cu 5?', tip: 'alege', o: ['352', '505', '551', '806'], r: '505', z: '551', w: {
+      { q: 'Care dintre numere este divizibil cu 5?', tip: 'alege', o: ['352', '551', '806', '505'], r: '505', z: '551', w: {
         '352': 'Ultima cifră este 2: numărul e divizibil cu 2, dar nu cu 5.',
         '551': 'Pentru 5 contează doar **ultima** cifră: 1 nu este 0 sau 5. Prima cifră nu ajută.',
         '806': 'Ultima cifră este 6: numărul e divizibil cu 2, dar nu cu 5.' },
         s: [['505: ultima cifră 5', 'Un număr se împarte la 5 dacă ultima cifră este 0 sau 5.'], ['505 : 5 = 101', 'Verificare.']], ok: 505 % 5 === 0 && [352, 551, 806].every(n => n % 5 !== 0) },
-      { q: 'Care dintre numere este divizibil cu 10?', tip: 'alege', o: ['505', '370', '703', '228'], r: '370', z: '505', w: {
+      { q: 'Care dintre numere este divizibil cu 10?', tip: 'alege', o: ['370', '505', '703', '228'], r: '370', z: '505', w: {
         '505': 'Se termină în 5: e divizibil cu 5, dar pentru 10 ultima cifră trebuie să fie 0.',
         '703': 'Are un 0 la mijloc, dar pentru 10 contează doar **ultima** cifră.',
         '228': 'Ultima cifră este 8, nu 0.' },
         s: [['370: ultima cifră 0', 'Un număr se împarte la 10 dacă se termină în 0.'], ['370 : 10 = 37', 'Verificare.']], ok: 370 % 10 === 0 && [505, 703, 228].every(n => n % 10 !== 0) }] },
     { n: 'Divizibil cu 3 sau cu 9', h: 'Pentru 3 și 9 aduni toate cifrele; ultima cifră nu ajută. Vezi exercițiul rezolvat 2.', v: [
-      { q: 'Care dintre numere este divizibil cu 3?', tip: 'alege', o: ['133', '243', '413', '523'], r: '243', z: '133', w: {
+      { q: 'Care dintre numere este divizibil cu 3?', tip: 'alege', o: ['413', '133', '243', '523'], r: '243', z: '133', w: {
         '133': 'Se termină în 3, dar pentru 3 aduni cifrele: 1 + 3 + 3 = 7, care nu se împarte la 3.',
         '413': '4 + 1 + 3 = 8, care nu se împarte la 3.',
         '523': '5 + 2 + 3 = 10, care nu se împarte la 3. Ultima cifră 3 nu ajută.' },
         s: [['2 + 4 + 3 = 9', 'Adunăm cifrele lui 243.'], ['9 se împarte la 3', 'Deci 243 este divizibil cu 3: 243 : 3 = 81.']], ok: 243 % 3 === 0 && [133, 413, 523].every(n => n % 3 !== 0) },
-      { q: 'Care dintre numere este divizibil cu 9?', tip: 'alege', o: ['559', '576', '579', '969'], r: '576', z: '559', w: {
+      { q: 'Care dintre numere este divizibil cu 9?', tip: 'alege', o: ['576', '559', '969', '579'], r: '576', z: '559', w: {
         '559': '5 + 5 + 9 = 19, care nu se împarte la 9. Ultima cifră 9 nu ajută.',
         '579': '5 + 7 + 9 = 21: se împarte la 3, dar nu la 9.',
         '969': '9 + 6 + 9 = 24: se împarte la 3, dar nu la 9.' },
@@ -67,12 +67,12 @@ export default {
         '0': '5 + 0 + 1 = 6, care nu se împarte la 9.' },
         s: [['5 + x + 1 = 6 + x', 'Suma cifrelor.'], ['6 + x = 9, deci x = 3', '6 + x e între 6 și 15; singurul multiplu al lui 9 de acolo este 9.'], ['531', 'Verificare: 531 : 9 = 59.']], ok: [...Array(10).keys()].filter(x => (501 + 10 * x) % 9 === 0).join() === '3' && 531 / 9 === 59 }] },
     { n: 'Numărul prim', h: 'Un număr prim are exact doi divizori: 1 și el însuși. Încearcă împărțirea la 2, 3, 5, 7. Vezi exercițiile rezolvate 4 și 5.', v: [
-      { q: 'Care dintre numere este prim?', tip: 'alege', o: ['63', '71', '81', '91'], r: '71', z: '63', w: {
+      { q: 'Care dintre numere este prim?', tip: 'alege', o: ['91', '63', '81', '71'], r: '71', z: '63', w: {
         '63': '6 + 3 = 9 se împarte la 3 și la 9: [[63 = 7 · 9]].',
         '81': '8 + 1 = 9: [[81 = 9 · 9]].',
         '91': '[[91 = 7 · 13]]. Pare prim, dar nu e.' },
         s: [['71: nu se împarte la 2, 3, 5 sau 7', 'Impar; 7 + 1 = 8; nu se termină în 0 sau 5; [[7 · 10 = 70]], rest 1.'], ['[[11 · 11 = 121]] trece de 71', 'Ne putem opri: 71 este prim.']], ok: prim(71) && [63, 81, 91].every(n => !prim(n)) },
-      { q: 'Care dintre numere este prim?', tip: 'alege', o: ['65', '73', '77', '95'], r: '73', z: '77', w: {
+      { q: 'Care dintre numere este prim?', tip: 'alege', o: ['73', '65', '95', '77'], r: '73', z: '77', w: {
         '65': 'Se termină în 5: [[65 = 5 · 13]].',
         '77': '[[77 = 7 · 11]]. Pare prim, dar nu e.',
         '95': 'Se termină în 5: [[95 = 5 · 19]].' },

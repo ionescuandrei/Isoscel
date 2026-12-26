@@ -64,7 +64,7 @@ export default {
         '200': '14 · 14 = 196 și 15 · 15 = 225: 200 e între ele, deci nu este pătrat perfect.',
         '210': '14 · 14 = 196 și 15 · 15 = 225: 210 e între ele, deci nu este pătrat perfect.' },
         s: [['14 · 14 = 196', '196 = 14^2, deci este pătrat perfect.']], ok: 14 * 14 === 196 && ![180, 200, 210].some(n => Number.isInteger(Math.sqrt(n))) },
-      { q: 'Care dintre numere este pătrat perfect?', tip: 'alege', o: ['220', '225', '240', '250'], r: '225', z: '250', w: {
+      { q: 'Care dintre numere este pătrat perfect?', tip: 'alege', o: ['220', '240', '250', '225'], r: '225', z: '250', w: {
         '220': '14 · 14 = 196 și 15 · 15 = 225: 220 e între ele, deci nu este pătrat perfect.',
         '240': '15 · 15 = 225 și 16 · 16 = 256: 240 e între ele, deci nu este pătrat perfect.',
         '250': '15 · 15 = 225 și 16 · 16 = 256: 250 e între ele, deci nu este pătrat perfect.' },

@@ -54,11 +54,11 @@ export default {
         '0,45': 'Compară 0,450 cu 0,405: la sutimi, 5 > 0, deci 0,45 e mai mare.',
         '0,54': '0,540 este chiar cel mai mare dintre ele.' },
         s: [['0,500; 0,450; 0,405; 0,540', 'Completăm cu zerouri până la trei zecimale.'], ['405 < 450 < 500 < 540', 'Comparăm miimile.'], ['Cel mai mic: 0,405', 'Scris cum era la început.']], ok: Math.min(0.5, 0.45, 0.405, 0.54) === 0.405 },
-      { q: 'Care este cel mai mare număr: 2,3; 2,29; 2,301; 2,03?', tip: 'alege', o: ['2,3', '2,29', '2,301', '2,03'], r: '2,301', z: '2,29', w: {
+      { q: 'Care este cel mai mare număr: 2,301; 2,3; 2,03; 2,29?', tip: 'alege', o: ['2,301', '2,3', '2,03', '2,29'], r: '2,301', z: '2,29', w: {
         '2,29': '29 pare mult, dar compară pe locuri: 2,290 < 2,300, pentru că la zecimi 2 < 3.',
         '2,3': 'Compară 2,300 cu 2,301: la miimi, 0 < 1, deci 2,301 e mai mare.',
         '2,03': '2,030 este chiar cel mai mic dintre ele.' },
-        s: [['2,300; 2,290; 2,301; 2,030', 'Completăm cu zerouri până la trei zecimale.'], ['2 030 < 2 290 < 2 300 < 2 301', 'Comparăm ca pe numere naturale.'], ['Cel mai mare: 2,301', 'Scris cum era la început.']], ok: Math.max(2.3, 2.29, 2.301, 2.03) === 2.301 }] },
+        s: [['2,301; 2,300; 2,030; 2,290', 'Completăm cu zerouri până la trei zecimale.'], ['2 030 < 2 290 < 2 300 < 2 301', 'Comparăm ca pe numere naturale.'], ['Cel mai mare: 2,301', 'Scris cum era la început.']], ok: Math.max(2.3, 2.29, 2.301, 2.03) === 2.301 }] },
     { n: 'Rotunjim', h: 'Păstrezi cifrele până la locul cerut și te uiți la prima cifră tăiată: de la 5 în sus, ultima cifră păstrată crește cu 1. Vezi exercițiul rezolvat 3.', v: [
       { q: 'Rotunjește 8,462 la zecimi.', tip: 'num', r: '8.5', z: '8.4', w: {
         '8.4': 'Prima cifră tăiată este 6. Cum 6 ≥ 5, zecimile cresc cu 1: 8,5.',

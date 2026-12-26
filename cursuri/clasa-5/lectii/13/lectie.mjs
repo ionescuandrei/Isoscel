@@ -1,9 +1,9 @@
-// Lecția 13, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 13); aici stau exercițiile.
+// Lecția 13. Teoria și capcana vin din caiet (cap1.mjs, lecția 13); aici stau exercițiile.
 // Formatul: vezi lectii/12 și 14–19. Activitatea: ciurul lui Eratostene până la 60.
 const prim = n => n > 1 && Array.from({ length: n - 2 }, (_, i) => i + 2).every(d => n % d !== 0);
 const sc = n => String(n).split('').reduce((a, c) => a + +c, 0);
 export default {
-  nr: 13, cap: 0, idx: 12, activ: 'ciur', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 13, cap: 0, idx: 12, activ: 'ciur', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: divizorii', lectie: 12, p: [
     'Divizorii unui număr îi găsim în perechi. Pentru 15: [[1 · 15]] și [[3 · 5]], deci divizorii lui 15 sunt 1, 3, 5 și 15.',
     '**Suma cifrelor** unui număr: pentru 2 046 adunăm 2 + 0 + 4 + 6 = 12.'],

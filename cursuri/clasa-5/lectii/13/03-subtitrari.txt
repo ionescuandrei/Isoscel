@@ -1,0 +1,53 @@
+Zero zice:
+două sute treizeci și trei
+se termină în trei,
+deci se împarte la trei.
+E bine?
+Nu.
+Ultima cifră ajută
+doar la doi,
+cinci și zece.
+Pentru trei aduni cifrele:
+doi plus trei plus trei
+fac opt,
+care nu se împarte
+la trei.
+Un număr se împarte la doi
+dacă ultima cifră e pară,
+la cinci dacă e zero
+sau cinci,
+iar la zece dacă e zero.
+Un număr se împarte
+la trei dacă
+suma cifrelor
+se împarte la trei.
+La fel la nouă.
+Șapte sute douăzeci
+are suma nouă,
+deci se împarte
+și la trei,
+și la nouă.
+Un număr e prim
+dacă are exact
+doi divizori:
+unu și el însuși.
+Zero și unu nu sunt
+nici prime,
+nici compuse.
+Singurul număr prim par
+este doi.
+Orice alt număr par
+se împarte și la doi,
+deci are mai mult
+de doi divizori.
+Pentru o sută unu
+încerci numerele prime
+doi, trei, cinci, șapte.
+Niciunul nu merge,
+iar unsprezece
+ori unsprezece
+trece de o sută unu.
+Deci e prim.
+Acum tu:
+o sută unsprezece
+este prim sau compus?

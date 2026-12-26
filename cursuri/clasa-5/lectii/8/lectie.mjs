@@ -1,7 +1,7 @@
-// Lecția 8, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 8); aici stau exercițiile.
+// Lecția 8. Teoria și capcana vin din caiet (cap1.mjs, lecția 8); aici stau exercițiile.
 // Activitatea: un calcul făcut pas cu pas, cu regula fiecărui pas.
 export default {
-  nr: 8, cap: 0, idx: 7, activ: 'ordine', video: false, teorie: { intro: [1], regula: 0 },
+  nr: 8, cap: 0, idx: 7, activ: 'ordine', teorie: { intro: [1], regula: 0 },
   pregatire: { t: 'Ce trebuie să știi deja: puterile', lectie: 5, p: [
     'O putere este o înmulțire scurtă: 3^2 = 3 · 3 = 9, iar 2^3 = 2 · 2 · 2 = 8.',
     'Într-un calcul, puterile se fac înaintea înmulțirilor și a adunărilor.'],

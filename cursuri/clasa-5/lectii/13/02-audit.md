@@ -1,7 +1,39 @@
-# Audit matematic: Lecția 13, Criterii de divizibilitate și numere prime (runda 2, 2026-12-23: caseta, rezolvatele, exercițiile, activitatea „ciur”)
+# Audit matematic: Lecția 13, Criterii de divizibilitate și numere prime, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av8-`): `node av8-len.mjs 8 9 10 11 12 13 20 21` (suma coloanei Voce, fără bare și spații de margine; martor: 20 → 885, 21 → 899, ca în auditurile lor), `node av8-calc.mjs` (toate calculele de mai jos și căutarea întrebărilor deschise ale clipurilor în coloanele Voce și Ce se vede), `node av8-act.mjs` (valorile afișate de activități în toate stările), `node av8-cand.mjs` (numerele din `lectie.mjs`, din teoria caietului și de pe ecranul video-ului) și `node av8-nou.mjs` (lungimile după corecturi).
+- Sc. 1–2: 233: 2 + 3 + 3 = 8, nu se împarte la 3 (233 : 3 = 77 rest 2) ✔. Greșeala lui Zero („se termină în 3”) e capcana din caiet (acolo cu 43), corectată explicit ✔.
+- Sc. 3: criteriile cu 2 (ultima cifră pară: 0, 2, 4, 6, 8), 5 (0 sau 5), 10 (0) ✔.
+- Sc. 4: criteriile cu 3 și 9 prin suma cifrelor ✔; 720: 7 + 2 + 0 = 9, 720 = 3 · 240 = 9 · 80 ✔.
+- Sc. 5: „prim = exact doi divizori: 1 și el însuși”; „0 și 1 nu sunt nici prime, nici compuse” ✔ (definiția caietului; 1 are un singur divizor, 0 are o infinitate).
+- Sc. 6: 2 e singurul prim par ✔. „Orice alt număr par se împarte și la doi, deci are mai mult de doi divizori” e adevărat și pentru 0 (divizibil cu orice număr nenul), deci nu e o generalizare falsă ✔; pentru n par > 2: 1, 2, n sunt trei divizori diferiți ✔.
+- Sc. 7: 101 : 2, 3, 5, 7 dau resturile 1, 2, 1, 3; 11 · 11 = 121 > 101, deci 101 e prim ✔. Regula de oprire e cea din caiet ✔.
+- Sc. 8: 111: 1 + 1 + 1 = 3, deci 111 = 3 · 37, compus ✔.
+
+## Video: lungimea vocii
+- 908 caractere (90, 138, 109, 157, 108, 110, 148, 48): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Numerele rostite = cele afișate; „două sute treizeci și trei”, „șapte sute douăzeci”, „o sută unu”, „o sută unsprezece” ✔. Terminologia caietului: „prim”, „compus”, „suma cifrelor” ✔.
+- Suprapuneri cu rezolvatele (460, 435; 4 518; 6x5; 69; 89), exercițiile (352, 551, 806, 505; 370, 703, 228; 413, 133, 243, 523; 576, 559, 969, 579; 4x2; 5x1; 91, 63, 81, 71; 73, 65, 95, 77; primul prim după 80 și ultimul înainte de 80), activitatea `ciur` (1–60) și teoria caietului (318, 745, 4 700, 174, 585, 91, 97): niciun număr din video nu e acolo ✔ (101 apare doar ca rezultat al verificării 505 : 5 = 101, la ex. 1 v1, nu ca număr prim). Clipurile: 0 apariții ✔.
+- 111 nu apare în `lectie.mjs`, în teoria caietului sau în ciur (care se oprește la 60) ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 2: „Ultima cifră ajută doar la doi, cinci și zece” e spus dintre criteriile lecției (ca în caiet); la 4 și 25 ar conta ultimele două cifre, care nu sunt în lecție. Acceptabil.
+- Sc. 3–4: „dacă” e folosit ca „exact atunci când”, ca în tabelul caietului; tabelul de pe ecran o arată. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+111 este compus: suma cifrelor este 3, deci 3 | 111, iar 111 = 3 · 37 (are cel puțin divizorii 1, 3, 37, 111). Răspuns unic; nu apare pe ecran sau în voce. Capcana pentru comentarii: „111 nu se termină în 0, 2, 4, 5, 6, 8, deci e prim” → criteriul cu 3 îl prinde.
+
+## Video: observații (nu blochează)
+1. Capcana din sc. 1 (233) seamănă cu diagnosticul de la ex. 2 v1 (133, „Se termină în 3, dar…”). Alt număr, aceeași idee, care e chiar capcana lecției. Nu blochează.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 13, Criterii de divizibilitate și numere prime (runda 2, 2026-12-23: caseta, rezolvatele, exercițiile, activitatea „ciur”)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, 2 corecturi (rezolvatul 1 cu 370 dădea ex. 1 v2; ex. 5 v2 cu 97, scris gata în teoria din caiet) și 4 observații (ciurul dădea ex. 4 și 5; „Și oricum…” în diagnostice; trei forme ale regulii de oprire; pasul 4 din rezolvatul 5).
 - Runda 2: ambele corecturi și toate cele patru observații sunt aplicate.
 

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordinea operațiilor și parantezele. Clasa a V-a</title>
+<meta name="claude:search" content="Animated vertical 9:16 math lesson in Romanian for fifth graders: order of operations, powers before multiplication and division before addition and subtraction, left to right within the same level, and nested round, square and curly brackets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, punchy short-video explainer
+   IDEA a sheet of graph paper from a geometry notebook, drawn live with ruler and coloured pens
+   PICTURE the 9:16 stage itself: accurate isosceles triangles with coloured angle wedges, one scene per voiceover beat
+   COLOUR paper white with blue grid, black ink, red for the apex angle, blue for base angles, yellow highlighter; graphite surround
+   TYPE Lexend 800 for headlines and numbers, Lexend 400/600 for the panel
+   LAYOUT laptop: stage fills the height on the left, teleprompter panel right; phone: stage on top, panel below */
+:root{color-scheme:dark;--bg:#16171b;--panel:#1f2126;--line:#33363e;--ink:#eceef2;--soft:#a2a7b2;--red:#ef3b2c;--blue:#4d82ff;--yel:#ffd92e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;height:100%;padding:16px}
+.stagewrap{display:flex;align-items:center;justify-content:center;height:100%}
+#stage{display:block;height:100%;width:auto;aspect-ratio:9/16;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+#stage text{font-family:Lexend,system-ui,sans-serif;font-weight:800}
+.panel{display:flex;flex-direction:column;gap:18px;overflow:auto;max-width:640px;padding:8px 4px 24px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+.ctrl,.tog{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px Lexend,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#play{background:var(--yel);color:#15171c;border-color:var(--yel);min-width:110px}
+.tog label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 6px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--yel)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--yel)}
+.time{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:-10px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.now span{color:var(--soft);font-size:14px}
+#vo{font-size:22px;line-height:1.4;margin:4px 0 0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left;padding:10px 14px;font-weight:400;background:transparent}
+ol .ts{grid-row:span 2;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol b{font-weight:600}
+ol .v{color:var(--soft);font-size:14px}
+ol .on button{background:var(--panel);border-color:var(--yel)}
+.keys{color:var(--soft);font-size:14px;margin:0}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#hint.show{opacity:1}
+body.rec .panel{display:none}
+body.rec .app{grid-template-columns:minmax(0,1fr);padding:0}
+body.rec #stage{border-radius:0;box-shadow:none}
+body.rec{cursor:none}
+@media(max-width:820px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}#stage{width:100%;height:auto}.panel{overflow:visible;max-width:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s var(--d,0s) both ease-out}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.5,.5,1)}
+.rise{transform-box:fill-box;animation:rise .5s var(--d,0s) both ease-out}
+.fade{animation:fade .5s var(--d,0s) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes fade{from{opacity:0}}
+#stage.paused *{animation-play-state:paused!important}
+body.noanim #stage *{animation:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stagewrap">
+    <svg id="stage" viewBox="0 0 1080 1920" role="img" aria-label="Scena animată 9:16 a clipului">
+      <defs>
+        <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#dfe8f4" stroke-width="2"/></pattern>
+        <pattern id="G" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M300 0H0V300" fill="none" stroke="#c6d6ec" stroke-width="3"/></pattern>
+        <pattern id="h" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#ef3b2c" fill-opacity=".12"/><path d="M0 0V24" stroke="#ef3b2c" stroke-opacity=".35" stroke-width="6"/></pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="#fdfdfb"/>
+      <rect width="1080" height="1920" fill="url(#g)"/>
+      <rect width="1080" height="1920" fill="url(#G)"/>
+      <g id="scene"></g>
+      <g id="safe" style="display:none" font-size="34" font-weight="600" fill="#b3261e">
+        <rect width="1080" height="220" fill="url(#h)"/><text x="540" y="125" text-anchor="middle">Interfață sus</text>
+        <rect y="1480" width="1080" height="440" fill="url(#h)"/><text x="540" y="1720" text-anchor="middle">Descriere, sunet, bara de jos</text>
+        <rect x="940" y="640" width="140" height="840" fill="url(#h)"/><text x="1010" y="1060" text-anchor="middle" transform="rotate(-90 1010 1060)">Butoane</text>
+        <rect x="60" y="1290" width="860" height="170" fill="#ffd92e" fill-opacity=".18" stroke="#c99a00" stroke-width="4" stroke-dasharray="16 12"/><text x="490" y="1388" text-anchor="middle" fill="#8a6a00">Bandă subtitrări</text>
+      </g>
+    </svg>
+  </div>
+  <aside class="panel">
+    <header>
+      <h1>Ordinea operațiilor și parantezele</h1>
+      <p class="sub">Clip vertical 9:16. Pornește Mod înregistrare și filmează ecranul.</p>
+    </header>
+    <div class="ctrl">
+      <button id="play">Redă</button>
+      <button id="prev">Înapoi</button>
+      <button id="next">Înainte</button>
+      <button id="restart">De la capăt</button>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="time"><span id="tm">0,0</span> din <span id="tot"></span> s</div>
+    <div class="now"><span>Voiceover acum</span><p id="vo"></p></div>
+    <div class="tog">
+      <label><input type="checkbox" id="safeT"> Safe zones</label>
+      <label><input type="checkbox" id="animT" checked> Animații</label>
+      <button id="rec">Mod înregistrare</button>
+    </div>
+    <ol id="list"></ol>
+    <p class="keys">Taste: Spațiu redă sau pune pauză, săgețile schimbă scena, R pornește de la capăt, S arată safe zones, H intră sau iese din Mod înregistrare.</p>
+  </aside>
+</div>
+<div id="hint">Apasă H sau Esc pentru ieșire</div>
+<script>
+{
+const C={ink:'#15171c',soft:'#7b818c',red:'#ef3b2c',blue:'#1a5cff',ok:'#12a150',yel:'#ffd92e'};
+const R=Math.PI/180,X=520;
+const f=v=>Math.round(v*10)/10;
+const P=p=>f(p[0])+' '+f(p[1]);
+const sp=(s,c)=>`<tspan fill="${c}">${s}</tspan>`;
+const tri=(cx,by,w,b)=>{const h=w/2*Math.tan(b*R);return{A:[cx,by-h],B:[cx-w/2,by],C:[cx+w/2,by]}};
+const txt=(x,y,s,o={})=>`<text class="${o.cls||'pop'}" style="--d:${o.d||0}s" x="${f(x)}" y="${f(y)}" text-anchor="${o.a||'middle'}" font-size="${o.size||56}" fill="${o.fill||C.ink}"${o.w?` data-w="${o.w}"`:''}${o.hl?' data-hl="1"':''}${o.weight?` font-weight="${o.weight}"`:''}>${s}</text>`;
+const poly=(t,d,o={})=>`<polygon class="draw" pathLength="1" style="--d:${d}s" points="${P(t.A)} ${P(t.B)} ${P(t.C)}" fill="${o.fill||'#ffffffb0'}" stroke="${o.stroke||C.ink}" stroke-width="${o.sw||10}" stroke-linejoin="round"/>`;
+const line=(a,b,d,o={})=>`<line class="draw" pathLength="1" style="--d:${d}s" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${o.c||C.ink}" stroke-width="${o.sw||10}" stroke-linecap="round"/>`;
+const tick=(Q,S,d)=>{const M=[(Q[0]+S[0])/2,(Q[1]+S[1])/2],dx=S[0]-Q[0],dy=S[1]-Q[1],l=Math.hypot(dx,dy),nx=-dy/l*26,ny=dx/l*26;return line([M[0]-nx,M[1]-ny],[M[0]+nx,M[1]+ny],d,{sw:8})};
+const ang=(V,Q,S,o)=>{
+  const a1=Math.atan2(Q[1]-V[1],Q[0]-V[0]),a2=Math.atan2(S[1]-V[1],S[0]-V[0]);
+  let dd=a2-a1;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;
+  const r=o.r||70,s=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],e=[V[0]+r*Math.cos(a1+dd),V[1]+r*Math.sin(a1+dd)];
+  const sw=dd>0?1:0,m=a1+dd/2,dist=o.dist||r+60,L=[V[0]+dist*Math.cos(m),V[1]+dist*Math.sin(m)],d=o.d||0,size=o.size||52;
+  let out=`<path class="fade" style="--d:${d}s" d="M${P(V)} L${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)} Z" fill="${o.color}" fill-opacity=".2"/>`
+    +`<path class="draw" pathLength="1" style="--d:${d}s" d="M${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)}" fill="none" stroke="${o.color}" stroke-width="8" stroke-linecap="round"/>`;
+  if(o.label)out+=txt(L[0],L[1]+size*.36,o.label,{size,fill:o.color,d:d+.25});
+  return out;
+};
+const pill=(s,c)=>{const w=s.length*26+96;return`<g class="fade"><rect x="${X-w/2}" y="238" width="${w}" height="76" rx="38" fill="${c}"/><text x="${X}" y="290" text-anchor="middle" font-size="40" fill="#fff" font-weight="600">${s}</text></g>`};
+const head=s=>txt(X,428,s,{size:84,w:800,d:.1,cls:'rise'});
+const eq=(y,s,d,o={})=>txt(X,y,s,{size:60,w:800,d,cls:'rise',...o});
+const check=(x,y,d)=>`<path class="draw" pathLength="1" style="--d:${d}s" d="M${x-40} ${y} L${x-12} ${y+30} L${x+42} ${y-36}" fill="none" stroke="${C.ok}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s,d)=>line([x-s,y-s],[x+s,y+s],d,{c:C.red,sw:18})+line([x+s,y-s],[x-s,y+s],d+.15,{c:C.red,sw:18});
+const all=(t,o)=>ang(t.A,t.B,t.C,o.A)+ang(t.B,t.C,t.A,o.B)+ang(t.C,t.A,t.B,o.C);
+
+// === SCENE: înlocuiește doar acest bloc. Fiecare scenă: e = secunda de final, name, vo = voiceover-ul exact, draw() = SVG.
+// Zona sigură: x 120–920 (axa X=520), y 230–1280. Repere: pill y 238–314, head y 428, desen 480–1060, ecuații 1100–1250.
+// Culori: C.red = elementul principal/căutat, C.blue = elementele date/egale, C.yel = marker concluzie (hl:1), C.soft = necunoscute.
+// Helperi: pill, head, txt, eq, poly, line, tick, ang, all, tri, check, cross, sp (tspan colorat). Întârzierile d sunt în secunde de la începutul scenei.
+// Helperi de lecție: fracție (din lecțiile 14–19), plus cei pentru zecimale (lecțiile 23–26)
+const frac=(x,y,n,m,size,d,o={})=>{const w=size*(Math.max(String(m).length,String(n).length)*.34+.12);return txt(x,y-size*.22,n,{size,fill:o.n||o.c,d})+line([x-w,y],[x+w,y],d,{c:o.c,sw:size*.07})+txt(x,y+size*.92,m,{size,fill:o.m||o.c,d})};
+// mono: numărul scris caracter cu caracter, pe celule fixe, ca să știm unde stă fiecare caracter; o.c = {index: culoare}
+const cw=ch=>/[0-9+=<−]/.test(ch)?.68:ch===','?.3:ch===' '?.26:ch===':'?.34:ch==='·'?.36:/[()]/.test(ch)?.36:.62;
+const monoW=(s,size)=>[...s].reduce((a,ch)=>a+cw(ch)*size,0);
+const monoX=(xc,s,size,k)=>xc-monoW(s,size)/2+monoW([...s].slice(0,k).join(''),size);
+const mono=(xc,y,s,size,d,o={})=>{let x=xc-monoW(s,size)/2,out='';[...s].forEach((ch,i)=>{const w=cw(ch)*size;if(ch!==' ')out+=txt(x+w/2,y,ch,{size,d,fill:(o.c&&o.c[i])||o.fill||C.ink,cls:'fade'});x+=w;});return out};
+// strike: tăietură roșie peste un text (x1..x2, la înălțimea y)
+const strike=(x1,x2,y,d)=>line([x1,y+14],[x2,y-14],d,{c:C.red,sw:12});
+// tag: pastilă oriunde (x centru, y centru); s poate fi o listă de rânduri
+const tag=(x,y,s,c,d,o={})=>{const ls=[].concat(s),sz=o.size||50,w=o.w||Math.max(...ls.map(l=>l.length))*sz*.56+70,h=ls.length*sz*1.25+34;
+ return`<g class="pop" style="--d:${d}s"><rect x="${f(x-w/2)}" y="${f(y-h/2)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(h/2,40))}" fill="${c}"/>`+ls.map((l,i)=>`<text x="${f(x)}" y="${f(y-h/2+17+sz*1.25*(i+.5)+sz*.36)}" text-anchor="middle" font-size="${sz}" fill="#fff" font-weight="600">${l}</text>`).join('')+'</g>'};
+// arr: săgeată dreaptă de la a la b
+const arr=(a,b,d,c=C.red,sw=10)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),k=30;return line(a,b,d,{c,sw})+line(b,[b[0]-k*Math.cos(t-.5),b[1]-k*Math.sin(t-.5)],d+.4,{c,sw})+line(b,[b[0]-k*Math.cos(t+.5),b[1]-k*Math.sin(t+.5)],d+.4,{c,sw})};
+// hq: ecuația-concluzie pe galben; lățimea textului ≤ 740, ca markerul să rămână în zona sigură
+const hq=(y,s,d,o={})=>eq(y,s,d,{w:740,hl:1,...o});
+// Helperi noi (lecția 8): cadru rotunjit în jurul unui grup de caractere din mono (de la k1 la k2, exclusiv); box = dreptunghi desenat
+const oval=(xc,y,s,size,k1,k2,d,c=C.red)=>{const a=monoX(xc,s,size,k1)-16,b=monoX(xc,s,size,k2)+16;return`<rect class="draw" pathLength="1" style="--d:${d}s" x="${f(a)}" y="${f(y-size*.9)}" width="${f(b-a)}" height="${f(size*1.08)}" rx="${f(size*.3)}" fill="none" stroke="${c}" stroke-width="8"/>`};
+const box=(x,y,w,h,d,c=C.ink)=>`<rect class="draw" pathLength="1" style="--d:${d}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="none" stroke="${c}" stroke-width="9"/>`;
+const S=[
+ {e:9.5,name:"Capcana",vo:"Zero calculează doi plus trei ori patru. Merge de la stânga: doi plus trei fac cinci, ori patru, douăzeci. E bine?",draw(){return pill('Capcana',C.ink)+head('Calculul lui Zero')+txt(X,700,'2 + 3 · 4',{size:130,d:.4})+txt(X,880,'= 5 · 4',{size:120,d:5.2,fill:C.soft})+txt(X,1050,'= 20',{size:120,d:7,fill:C.soft})+eq(1210,'E bine?',7.8,{size:80,fill:C.red});}},
+ {e:17.5,name:"Înmulțirea întâi",vo:"Nu. Înmulțirea se face înaintea adunării. Trei ori patru fac doisprezece, plus doi, paisprezece.",draw(){const s='2 +  3 · 4';return pill('Înmulțirea întâi',C.red)+head('Înaintea adunării')+mono(X,700,s,130,.3)+oval(X,700,s,130,5,10,3.5)+eq(890,'= 2 + 12',4.8,{size:120})+hq(1080,'= 14',6.4,{size:130});}},
+ {e:26.6,name:"Ordinea",vo:"Fără paranteze, ordinea e: întâi puterile, apoi înmulțirile și împărțirile, la urmă adunările și scăderile.",draw(){return pill('Ordinea',C.blue)+head('Fără paranteze')+tag(X,600,'puteri',C.red,2,{size:64})+arr([X,672],[X,768],3)+tag(X,840,'· și :',C.blue,3.3,{size:64,w:300})+arr([X,912],[X,1008],5.3)+tag(X,1080,'+ și −',C.ink,5.7,{size:64,w:300});}},
+ {e:38.2,name:"Aceeași treaptă",vo:"Operațiile din aceeași treaptă se fac de la stânga la dreapta. Douăzeci și cinci minus cinci plus patru fac douăzeci și patru, nu șaisprezece.",draw(){return pill('Aceeași treaptă',C.blue)+head('De la stânga la dreapta')+eq(650,'25 − 5 + 4',4.8,{size:110})+eq(810,'= 20 + 4',6.6,{size:110})+hq(980,'= 24',7.8,{size:120})+txt(X,1190,'25 − 9 = 16',{size:90,d:9.2,fill:C.soft})+strike(X-280,X+280,1158,9.5);}},
+ {e:49.4,name:"Puterea",vo:"Șaizeci minus doi ori cinci la pătrat. Puterea e doar a lui cinci: douăzeci și cinci. Ori doi, cincizeci. Șaizeci minus cincizeci: zece.",draw(){return pill('Întâi puterea',C.red)+head('Puterea e doar a lui 5')+eq(630,'60 − 2 · '+sp('5²',C.red),.4,{size:110})+eq(800,'= 60 − 2 · '+sp('25',C.red),4.9,{size:100})+eq(970,'= 60 − 50',7,{size:100})+hq(1150,'= 10',9.4,{size:120});}},
+ {e:60.5,name:"Parantezele",vo:"Parantezele schimbă ordinea. Opt minus trei plus unu fac șase. Dar opt minus paranteza trei plus unu fac opt minus patru, adică patru.",draw(){return pill('Paranteze',C.red)+head('Parantezele schimbă ordinea')+eq(640,'8 − 3 + 1 = 6',2.2,{size:110})+eq(880,'8 − '+sp('(3 + 1)',C.red),4.6,{size:110})+eq(1050,'= 8 − 4',7.6,{size:110})+eq(1220,'= 4',9,{size:110});}},
+ {e:69.5,name:"Paranteze în paranteze",vo:"Cu paranteze în paranteze, începi cu cea din interior: întâi rotundele, apoi pătratele, la urmă acoladele.",draw(){return pill('Paranteze în paranteze',C.blue)+head('Din interior spre exterior')+arr([X,950],[X,1205],2.2)+box(370,720,300,220,4,C.red)+txt(X,866,'( )',{size:100,d:4,fill:C.red})+box(250,610,540,440,5.3,C.blue)+txt(X,690,'[ ]',{size:64,d:5.3,fill:C.blue})+box(140,500,760,640,6.5)+txt(X,580,'{ }',{size:64,d:6.5});}},
+ {e:75.6,name:"Întrebarea finală",vo:"Acum tu: cât fac șaizeci minus trei ori paranteza cinci plus patru?",draw(){return pill('Acum tu',C.red)+head('Cât fac?')+hq(860,'60 − 3 · (5 + 4) = ?',.7,{size:110});}}
+];
+S.forEach((s,i)=>s.s=i?S[i-1].e:0);
+const TOTAL=S[S.length-1].e;document.getElementById("tot")&&(document.getElementById("tot").textContent=TOTAL);
+
+const $=q=>document.querySelector(q);
+const stage=$('#stage'),G=$('#scene'),list=$('#list'),vo=$('#vo'),tm=$('#tm'),fill=$('#fill'),playB=$('#play'),animT=$('#animT'),safeT=$('#safeT'),hint=$('#hint');
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+list.innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><span class="ts">${mm(s.s)}</span><b>${s.name}</b><span class="v">${s.vo}</span></button></li>`).join('');
+let cur=-1,t=0,playing=false,last=performance.now();
+
+function post(){
+  for(const el of G.querySelectorAll('text[data-w]')){const max=+el.dataset.w,len=el.getComputedTextLength();if(len>max)el.setAttribute('font-size',f(+el.getAttribute('font-size')*max/len));}
+  for(const el of G.querySelectorAll('text[data-hl]')){const b=el.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',b.x-22);r.setAttribute('y',b.y+b.height*.18);r.setAttribute('width',b.width+44);r.setAttribute('height',b.height*.78);r.setAttribute('rx',10);
+    r.setAttribute('fill',C.yel);r.setAttribute('class','fade');r.setAttribute('style',el.getAttribute('style'));r.setAttribute('transform',`rotate(-1.2 ${f(b.x+b.width/2)} ${f(b.y+b.height/2)})`);el.before(r);}
+}
+function render(i){
+  cur=i;stage.classList.remove('paused');G.innerHTML=S[i].draw();post();
+  vo.textContent=S[i].vo;
+  list.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===i));
+}
+function setPlay(p){
+  if(p&&t>=TOTAL)t=0;
+  if(p&&(t===0||cur<0))render(0);
+  playing=p;stage.classList.toggle('paused',!p&&t>0&&t<TOTAL);
+  playB.textContent=p?'Pauză':'Redă';
+}
+function jump(i){i=Math.max(0,Math.min(S.length-1,i));t=S[i].s;render(i);}
+function idxAt(x){const i=S.findIndex(s=>x<s.e);return i<0?S.length-1:i;}
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){t=Math.min(TOTAL,t+dt);const i=idxAt(t);if(i!==cur)render(i);if(t>=TOTAL)setPlay(false);}
+  fill.style.width=(t/TOTAL*100)+'%';tm.textContent=t.toFixed(1).replace('.',',');
+  requestAnimationFrame(loop);
+}
+function rec(on){
+  document.body.classList.toggle('rec',on);
+  if(on){hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),2500);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+  else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+}
+playB.addEventListener('click',()=>setPlay(!playing));
+$('#prev').addEventListener('click',()=>jump(cur-1));
+$('#next').addEventListener('click',()=>jump(cur+1));
+$('#restart').addEventListener('click',()=>{t=0;render(0);setPlay(true);});
+$('#rec').addEventListener('click',()=>rec(true));
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i);});
+safeT.addEventListener('change',()=>{$('#safe').style.display=safeT.checked?'':'none';});
+animT.addEventListener('change',()=>document.body.classList.toggle('noanim',!animT.checked));
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.key===' '&&tag!=='BUTTON'&&tag!=='INPUT'){e.preventDefault();setPlay(!playing);}
+  else if(e.key==='ArrowRight')jump(cur+1);
+  else if(e.key==='ArrowLeft')jump(cur-1);
+  else if(e.key==='r'||e.key==='R'){t=0;render(0);setPlay(true);}
+  else if(e.key==='s'||e.key==='S'){safeT.checked=!safeT.checked;safeT.dispatchEvent(new Event('change'));}
+  else if(e.key==='h'||e.key==='H')rec(!document.body.classList.contains('rec'));
+  else if(e.key==='Escape')rec(false);
+});
+window.clip={total:TOTAL,scenes:S.map(s=>({s:s.s,e:s.e,name:s.name,vo:s.vo})),render:i=>{playing=false;document.body.classList.remove('noanim');render(i);}};
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){animT.checked=false;document.body.classList.add('noanim');}}catch(e){}
+const start=()=>{if(cur<0)render(0);requestAnimationFrame(loop);};
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(start);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+Zero adună doi virgulă
+cinci cu unu virgulă
+douăzeci și cinci.
+Aliniază ultimele cifre
+și obține unu
+virgulă cincizeci.
+E bine?
+Nu.
+Suma nu poate fi
+mai mică decât
+doi virgulă cinci.
+Se aliniază virgulele,
+nu ultimele cifre.
+Regula: scrii numerele
+unul sub altul,
+virgula sub virgulă.
+Completezi cu zerouri
+la coadă și aduni
+ca la numerele naturale.
+Așa, suma corectă e
+trei virgulă
+șaptezeci și cinci.
+Încă una:
+patru virgulă șase plus
+doisprezece virgulă
+treizeci și cinci fac
+șaisprezece virgulă
+nouăzeci și cinci.
+La scădere, șapte devine
+șapte virgulă zero zero.
+Șapte minus doi virgulă
+patruzeci și opt fac
+patru virgulă
+cincizeci și doi.
+Scurtătura:
+caută perechi
+care fac întregi.
+Unu virgulă șapte
+cu zero virgulă trei
+fac doi.
+Trei virgulă
+patruzeci și cinci
+cu zero virgulă
+cincizeci și cinci
+fac patru.
+Acum tu: cât fac
+opt minus trei virgulă
+șaptezeci și cinci?

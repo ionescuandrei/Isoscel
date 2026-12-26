@@ -1,5 +1,32 @@
-# Audit matematic: Lecția 23, Înmulțirea zecimalelor (runda 1, 2026-12-23)
+# Audit matematic: Lecția 23, Înmulțirea zecimalelor, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+- Sc. 7, Voce = exact textul cerut: „Surpriză: dacă înmulțești un număr nenul cu unul mai mic decât unu, rezultatul scade. Douăzeci ori zero virgulă trei fac doar șase.” ✔ (131 de caractere). Generalizarea e acum adevărată în domeniul clasei a V-a (numere nenule, nenegative): a · b < a pentru a > 0 și 0 ≤ b < 1; cazul 0 (0 · 0,3 = 0) e exclus ✔. Ce se vede, neschimbat: „20 · 0,3 = 6; dedesubt 6 < 20” = vocea ✔.
+
+## Video, runda 2: calcule verificate
+Comenzi (scratchpad, prefix `av2-`): `node av2-check.mjs` (lungimea fiecărei scene din coloana Voce, comparată cu numărătoarea pe scene din runda 1; textul scenelor corectate comparat caracter cu caracter cu corecturile din runda 1; calculele de mai jos).
+- Sc. 7: 20 · 0,3 = 6 < 20 ✔; 0 · 0,3 = 0 (cazul exclus de „nenul”) ✔.
+- Restul scenelor: lungimile 125, 90, 102, 127, 148, 119, —, 54 sunt identice cu runda 1, deci textul lor e cel deja verificat (2,5 · 1,5 = 3,75; 0,4 · 0,07 = 0,028; 5,82 · 100 = 582; 1,2 · 3,1 = 3,72) ✔.
+
+## Video: lungimea vocii
+- 896 de caractere (125, 90, 102, 127, 148, 119, 131, 54): în 750–920 ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Mai mic decât unu” include numerele negative, la care regula nu merge; ele nu există în clasa a V-a. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+1,2 · 3,1: 12 · 31 = 372, 1 + 1 = 2 zecimale, deci 3,72. Răspuns unic; nu apare pe ecran sau în voce.
+
+## Video: observații (nu blochează)
+1. Antetul din `video.md` spune încă „runda 1” și „Vocea: 878 de caractere (estimat)”; acum sunt 896.
+
+## Istoric
+- Video, runda 2 (2026-12-26): APROBAT. Corecturile din runda 1 aplicate exact.
+- Video, runda 1 (2026-12-26): RESPINS, cu o corectură (sc. 7 „nenul”).
+- Lecția, fără video: „Audit matematic: Lecția 23, Înmulțirea zecimalelor (runda 1, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat.
 
 ## Calcule verificate
 - Toate câmpurile `ok` și cheile: `node -e "for (const n of [23,24]) import('./lectii/'+n+'/lectie.mjs').then(...)"` (din `cursuri/clasa-5`) → pregătire `true`, rezolvatele `true ×5`, exercițiile `true ×10`; fiecare `z` este cheie în `w` ✔. Răspunsurile `r`: 7.5/380, 4.8/2.7, 0.54/0.04, 3/4.9, 9/14 ✔.

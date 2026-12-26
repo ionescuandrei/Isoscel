@@ -1,0 +1,52 @@
+Zero calculează
+doi virgulă cinci
+ori unu virgulă cinci.
+Pune virgula
+ca la adunare:
+treizeci și șapte
+virgulă cinci.
+E bine?
+Nu.
+Estimează:
+doi ori unu fac doi,
+trei ori doi fac șase.
+Rezultatul e între
+doi și șase.
+Regula:
+înmulțești fără virgulă,
+apoi desparți la rezultat
+atâtea zecimale
+câte au factorii
+la un loc.
+Douăzeci și cinci
+ori cincisprezece
+fac trei sute
+șaptezeci și cinci.
+Avem două zecimale,
+deci trei virgulă
+șaptezeci și cinci.
+Încă unul:
+zero virgulă patru
+ori zero virgulă zero șapte.
+Patru ori șapte
+fac douăzeci și opt,
+cu trei zecimale:
+zero virgulă zero
+douăzeci și opt.
+Cu o sută muți virgula
+spre dreapta două locuri.
+Cinci virgulă
+optzeci și doi ori o sută
+fac cinci sute
+optzeci și doi.
+Surpriză:
+dacă înmulțești
+un număr nenul
+cu unul mai mic decât unu,
+rezultatul scade.
+Douăzeci ori
+zero virgulă trei
+fac doar șase.
+Acum tu:
+cât fac unu virgulă doi
+ori trei virgulă unu?

@@ -1,0 +1,49 @@
+Zero compară zero
+virgulă doisprezece
+cu zero virgulă nouă.
+Doisprezece e mai mare
+decât nouă,
+deci primul e mai mare.
+E bine?
+Nu.
+După virgulă contează
+locul, nu câte cifre sunt.
+La zecimi, unu e
+mai mic decât nouă.
+Regula: compari întâi
+partea întreagă.
+Dacă e egală,
+compari zecimile,
+apoi sutimile,
+până la prima diferență.
+Trucul: completezi
+cu zerouri la coadă.
+Șapte virgulă patru devine
+șapte virgulă patruzeci,
+mai mare decât șapte
+virgulă treizeci și opt.
+Rotunjirea:
+te uiți la prima
+cifră tăiată.
+De la cinci în sus,
+crești cu unu
+ultima cifră păstrată.
+Trei virgulă patruzeci
+și șase devine
+trei virgulă cinci.
+Sub cinci,
+nu schimbi nimic:
+doi virgulă patruzeci
+și trei devine
+doi virgulă patru.
+Atenție la nouă:
+șapte virgulă
+nouăzeci și opt.
+Nouă zecimi plus
+o zecime fac un întreg,
+deci rotunjit la zecimi
+dă opt virgulă zero.
+Acum tu: rotunjește
+patru virgulă
+cincizeci și șapte
+la zecimi.

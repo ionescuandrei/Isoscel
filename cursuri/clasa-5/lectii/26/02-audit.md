@@ -1,7 +1,37 @@
-# Audit matematic: Lecția 26, Calcule și probleme cu de toate (runda 2, 2026-12-23)
+# Audit matematic: Lecția 26, Calcule și probleme cu de toate, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+- Sc. 6, Voce: „Ai fracții și zecimale? Le scrii pe toate în același fel. O cincime e zero virgulă doi, deci o cincime plus zero virgulă șapte fac zero virgulă nouă.” ✔ (149 de caractere). Nu se mai poate înțelege „fracțiile și zecimalele se scriu la fel” ✔. Ce se vede, neschimbat: „1/5 + 0,7 = 0,2 + 0,7 = 0,9” = vocea ✔.
+- Sc. 8, Voce: „Acum tu: cât înseamnă trei ore și optsprezece minute, în ore, cu virgulă?” ✔. Ce se vede: „3 h 18 min = ? h pe galben; răspunsul (3,3 h) nu apare” ✔.
+
+## Video, runda 2: calcule verificate
+Comenzi (scratchpad, prefix `av2-`): `node av2-check.mjs` (lungimea fiecărei scene din coloana Voce, comparată cu numărătoarea pe scene din runda 1; textul scenelor corectate comparat caracter cu caracter cu corecturile din runda 1; calculele de mai jos).
+- Sc. 6: 1/5 + 0,7 = 0,2 + 0,7 = 0,9 ✔.
+- Sc. 8: 3 h 18 min = 3 + 18/60 = 3 + 0,3 = 3,3 h ✔.
+- Restul scenelor: lungimile 93, 107, 123, 123, 120, 124 sunt identice cu runda 1, deci textul lor e cel deja verificat (1 h 30 min = 1,5 h; 12 min = 0,2 h; 3,2 + 0,8 · 4 = 6,4; 0,(3) · 2,4 = 0,8) ✔.
+
+## Video: lungimea vocii
+- 912 de caractere (93, 107, 123, 123, 120, 149, 124, 73): în 750–920 ✔.
+
+## Video: suprapuneri ale noilor numere
+- 18 minute nu apar în activitatea `ceas` (`M = [6, 12, 15, 20, 30, 45, 50]`), în `lectii/26/lectie.mjs`, în caiet sau în testul `zecimale` ✔. Nici în clipuri (fără 015) ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Activitatea arată 12 min = 0,2 h (exemplul din sc. 3). De acolo, 18 min = 0,3 h nu reiese direct, se calculează. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+3 h 18 min = 3 + 18/60 h = 3 + 3/10 h = 3,3 h. Răspuns unic; nu apare pe ecran, în voce sau pe pagină.
+
+## Video: observații (nu blochează)
+1. Antetul din `video.md` spune încă „runda 1” și „Vocea: 888 de caractere (estimat)”; acum sunt 912.
+
 ## Istoric
+- Video, runda 2 (2026-12-26): APROBAT. Corecturile din runda 1 aplicate exact.
+- Video, runda 1 (2026-12-26): RESPINS, cu 2 corecturi (sc. 6 „în același fel”, sc. 8 alt număr de minute).
+- Lecția, fără video: „Audit matematic: Lecția 26, Calcule și probleme cu de toate (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, cu 2 corecturi. (1) Ex. 5 v2 „1 h 12 min” era afișat cu răspuns cu tot în activitatea `ceas`. (2) Ex. 4 v1 0,(6) · 1,5 folosea numerele exercițiului din caiet 0,(6) · 3/4 + 1,5.
 - Runda 2: ambele corecturi sunt aplicate. A fost preluată și observația 1 (`pregatire.lectie: 25`).
 

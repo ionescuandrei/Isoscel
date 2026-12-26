@@ -1,8 +1,8 @@
-// Lecția 22, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 3); aici stau exercițiile.
+// Lecția 22. Teoria și capcana vin din caiet (cap3.mjs, lecția 3); aici stau exercițiile.
 // Formatul: vezi lectii/20. Activitatea: calculul în coloană, cu virgula sub virgulă.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 22, cap: 2, idx: 2, activ: 'coloana', video: false, teorie: { intro: [1], regula: 0 },
+  nr: 22, cap: 2, idx: 2, activ: 'coloana', teorie: { intro: [1], regula: 0 },
   pregatire: { t: 'Ce trebuie să știi deja: proba și împrumutul', lectie: 2, p: [
     'La scădere, **descăzutul = scăzătorul + diferența**. Așa faci proba: 52 − 18 = 34, pentru că 34 + 18 = 52.',
     'Când cifra de sus e mai mică decât cea de jos, **împrumuți** 1 de la cifra din stânga: 1 zece = 10 unități.'],

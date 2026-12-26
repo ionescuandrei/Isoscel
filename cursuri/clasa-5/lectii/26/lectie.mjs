@@ -1,8 +1,8 @@
-// Lecția 26, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 7); aici stau exercițiile.
+// Lecția 26. Teoria și capcana vin din caiet (cap3.mjs, lecția 7); aici stau exercițiile.
 // Formatul: vezi lectii/20. La exercițiul 2 se poate scrie și o fracție (fr: true). Activitatea: minutele ca parte dintr-o oră.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 26, cap: 2, idx: 6, activ: 'ceas', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 26, cap: 2, idx: 6, activ: 'ceas', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: trecerea de la fracție la zecimală', lectie: 25, p: [
     'O fracție ordinară devine zecimală prin împărțire: {3/4} = 3 : 4 = 0,75.',
     'O zecimală finită devine fracție cu numitorul 10, 100…: 0,6 = {6/10} = {3/5}. O periodică simplă, cu numitorul din cifre de 9: 0,(3) = {3/9} = {1/3}.'],

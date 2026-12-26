@@ -1,7 +1,36 @@
-# Audit matematic: Lecția 27, Date, tabele și grafice (runda 2, 2026-12-23)
+# Audit matematic: Lecția 27, Date, tabele și grafice, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av-`): `node av-len.mjs 14 … 27` (suma coloanei Voce, fără bare și spații de margine; 14–19: 758, 863, 848, 804, 890, 869) și `node av-calc.mjs` (toate calculele de mai jos).
+- Sc. 1: 3 + 5 + 2 = 10 copii ✔; media greșită a lui Zero (0 + 1 + 2) : 3 = 1 ✔. Capcana e cea din caiet (fără frecvențe) și e corectată explicit în sc. 2, 5, 6 ✔.
+- Sc. 5: 0 · 3 + 1 · 5 + 2 · 2 = 0 + 5 + 4 = 9 ✔.
+- Sc. 6: 9 : 10 = 0,9 ✔.
+- Sc. 7: 0 ≤ 0,9 ≤ 2 ✔.
+- Sc. 8: (4 · 8 + 6 · 10) : 10 = 92 : 10 = 9,2 ✔ (`(4*8+6*10)/10` → 9.2).
+
+## Video: lungimea vocii
+- 879 de caractere (167, 92, 122, 78, 120, 91, 102, 107): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Genul: „trei n-au niciunul, cinci au un frate, doi au doi frați” (copii) ✔; „patru elevi”, „șase elevi” ✔.
+- Sc. 7: „media stă între cea mai mică și cea mai mare valoare” ✔ (inclusiv capetele; caietul o spune la lecția 24).
+- Suprapuneri cu rezolvatele (12 elevi și animalele; graficul cu fructe; 5 elevi 7, 3 elevi 8, 2 elevi 10; temperatura; media 8 cu 7, 9, 7) și exercițiile (golurile; mărimile de pantofi; culorile; animalele; bibliotecile; bicicletele; 3 · 5, 5 · 7, 2 · 9; 2 · 1, 5 · 2, 3 · 3; graficele): niciuna ✔. Activitatea `frecventa` („Câți frați ai?”: 0 → 2, 1 → 5, 2 → 2, 3 → 1, media 1,2; notele; minutele): alte date decât sc. 1 și sc. 8 ✔. Clipurile: 0 apariții ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Nouă împărțit la zece fac zero virgulă nouă” → acordul „face” ar fi mai îngrijit; nu ține de matematică.
+
+## Video: răspunsul la întrebarea de final
+(4 · 8 + 6 · 10) : (4 + 6) = 92 : 10 = 9,2. Răspuns unic; nu apare pe ecran sau în voce. Verificare: 8 ≤ 9,2 ≤ 10.
+
+## Video: observații (nu blochează)
+1. Sc. 8 are aceleași frecvențe (4 și 6 elevi) ca exercițiul 8 din caiet („4 elevi au luat 6, 6 elevi au luat 8…”), dar alte note și alt răspuns. Nu blochează.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 27, Date, tabele și grafice (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, cu 2 corecturi. (1) La rezolvatul 2, barele 3 și 7 cădeau între liniile ajutătoare. (2) Ex. 4 v1 repeta datele exercițiului 8 din caiet.
 - Runda 2: ambele corecturi sunt aplicate. Au fost preluate și observațiile 1–3.
 

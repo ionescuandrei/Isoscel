@@ -1,9 +1,9 @@
-// Lecția 25, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 6); aici stau exercițiile.
+// Lecția 25. Teoria și capcana vin din caiet (cap3.mjs, lecția 6); aici stau exercițiile.
 // Formatul: vezi lectii/20. Periodicele nu se pot tasta în căsuță: scrierea cu perioadă se alege, transformarea în fracție se scrie la 'frac'.
 // Activitatea: împărțirea pas cu pas, până se repetă un rest.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 25, cap: 2, idx: 5, activ: 'perioada', video: false, teorie: { intro: [0, 1], regula: 3 },
+  nr: 25, cap: 2, idx: 5, activ: 'perioada', teorie: { intro: [0, 1], regula: 3 },
   pregatire: { t: 'Ce trebuie să știi deja: fracția ireductibilă și divizorii primi', lectie: 13, p: [
     'O fracție este **ireductibilă** când numărătorul și numitorul au ca divizor comun doar pe 1: {12/18}«(6» = {2/3}.',
     'Orice număr natural mai mare decât 1 se scrie ca produs de numere prime: 12 = 2 · 2 · 3 și 40 = 2 · 2 · 2 · 5.'],

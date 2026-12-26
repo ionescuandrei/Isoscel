@@ -1,7 +1,38 @@
-# Audit matematic: Lecția 21, Compararea și aproximarea (runda 2, 2026-12-23)
+# Audit matematic: Lecția 21, Compararea și aproximarea, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av-`): `node av-len.mjs 14 … 27` (suma coloanei Voce, fără bare și spații de margine; 14–19: 758, 863, 848, 804, 890, 869) și `node av-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–2: 0,12 < 0,9 (la zecimi 1 < 9) ✔; capcana e cea din caiet și e corectată explicit ✔.
+- Sc. 4: 7,4 = 7,40 > 7,38 (la zecimi 4 > 3) ✔ (`7.40>7.38` → true).
+- Sc. 5: 3,46 ≈ 3,5 la zecimi (cifra tăiată 6 ≥ 5) ✔ (`Math.round(34.6)/10` → 3.5).
+- Sc. 6: 2,43 ≈ 2,4 (3 < 5) ✔.
+- Sc. 7: 7,98 ≈ 8,0 la zecimi: 8 ≥ 5, 9 zecimi + 1 zecime = 1 întreg ✔ (`Math.round(79.8)/10` → 8).
+- Sc. 8: 4,57 ≈ 4,6 ✔ (`Math.round(45.7)/10` → 4.6).
+
+## Video: lungimea vocii
+- 899 de caractere (126, 89, 110, 137, 157, 84, 133, 63): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Regula de comparare (sc. 3) și cea de rotunjire (sc. 5) sunt formulate ca în caiet; cazul cu 9 (transportul) e tratat separat în sc. 7, deci regula nu e generalizată fals ✔.
+- Numerele rostite = cele afișate; liniile de tăiere sunt după cifra păstrată (3,4|6; 2,4|3; 7,9|8) ✔.
+- Suprapuneri cu rezolvatele (4,7/4,65; 0,6…0,606; 5,348; 2,97; 1,7–1,8), exercițiile (0,8/0,75; 3,09/3,1; 9,60/9,6; 2,05/2,5; 8,462; 12,735; 4,96; 0,697) și perechile activității `compara` (3,5/3,14; 0,12/0,9 = capcana; 2,08/2,3; 0,407/0,41; 6,40/6,4): niciuna în exemple sau în întrebarea finală ✔. Clipurile: 0 apariții (nici 0,6 vs 0,61) ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Sub cinci, nu schimbi nimic” (sc. 6) → în context înseamnă „ultima cifră păstrată rămâne la fel”, iar ecranul arată 2,43 ≈ 2,4. Vezi observația 1.
+
+## Video: răspunsul la întrebarea de final
+4,57 ≈ 4,6 (prima cifră tăiată, 7, e cel puțin 5, deci 5 zecimi devin 6). Răspuns unic; nu apare pe ecran sau în voce.
+
+## Video: observații (nu blochează)
+1. Sc. 6: mai precis „Sub cinci, ultima cifră păstrată rămâne la fel” (+20 de caractere, total 919).
+2. Sc. 2: se poate spune și că întregii sunt egali (0 = 0) înainte de zecimi, ca în regula din sc. 3.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 21, Compararea și aproximarea (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, cu o corectură: ex. 2 v1 („Compară: 6,40 … 6,4.”) era chiar perechea din activitatea `compara`, care afișa răspunsul.
 - Runda 2: corectura e aplicată exact: `q` „Compară: 9,60 … 9,6.”, `r` „=”, `z` „>”; `w['>']` (9,60 = {960/100} = {96/10} = 9,6) și `w['<']` (6 zecimi și nicio sutime) sunt corecte; pașii `s` și `ok: eq(9.60, 9.6)` (`node -e "console.log(9.60===9.6)"` → `true`) ✔. 9,60 / 9,6 nu apare în activitate, în caiet sau în alt loc din lecție ✔. Observația 2 e preluată: în `compara`, semnele trec ca `&lt;` / `&gt;`; am rulat din nou cele 5 perechi (`act.cjs`): textele și semnele sunt neschimbate și corecte ✔. `chk.mjs` → `21 OK`; `genereaza.mjs 21` iese cu codul 0 ✔.
 

@@ -1,0 +1,50 @@
+Zece copii spun
+câți frați au:
+trei n-au niciunul,
+cinci au un frate,
+doi au doi frați.
+Zero face media:
+zero plus unu plus doi,
+împărțit la trei.
+Îi iese unu.
+E bine?
+Nu.
+Zero a uitat de frecvențe.
+Cei cinci copii
+cu un frate contează
+de cinci ori,
+nu o dată.
+Frecvența arată
+de câte ori apare
+o valoare.
+Suma frecvențelor e
+numărul răspunsurilor:
+trei plus cinci plus doi
+fac zece.
+Aceleași date,
+într-un grafic cu bare.
+Înălțimea fiecărei bare
+este frecvența.
+Media corectă:
+înmulțești fiecare valoare
+cu frecvența ei.
+Zero ori trei,
+plus unu ori cinci,
+plus doi ori doi
+fac nouă.
+Apoi împarți
+la zece copii,
+nu la trei valori:
+nouă împărțit la zece
+fac zero virgulă nouă.
+Verifică:
+media stă între
+cea mai mică și
+cea mai mare valoare.
+Zero virgulă nouă
+e între zero și doi.
+Acum tu: la un test,
+patru elevi au luat
+nota opt și șase elevi
+au luat nota zece.
+Care este media notelor?

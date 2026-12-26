@@ -1,7 +1,39 @@
-# Audit matematic: Lecția 20, Scrierea fracțiilor zecimale (runda 2, 2026-12-23)
+# Audit matematic: Lecția 20, Scrierea fracțiilor zecimale, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av-`): `node av-len.mjs 14 … 27` (suma coloanei Voce, fără bare și spații de margine; 14–19: 758, 863, 848, 804, 890, 869) și `node av-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–3: {7/100} = 0,07, nu 0,7; 0,7 lei = 70 de bani, {7/100} lei = 7 bani ✔ (`7/100` → 0.07). Capcana e cea din caiet (cap3, lecția 1) și e corectată explicit în sc. 2–3 ✔.
+- Sc. 4: 46,317 = 46 + 3 zecimi + 1 sutime + 7 miimi ✔; „o sutime”, „trei zecimi”, „șapte miimi” ✔.
+- Sc. 5: {49/1000} = 0,049 ✔ (`49/1000` → 0.049); „patruzeci și nouă de miimi” ✔.
+- Sc. 6: 0,15 = {15/100}, simplificat cu 5 = {3/20} ✔ (cmmdc(15, 100) = 5, deci {3/20} e ireductibilă).
+- Sc. 7: 0,4 = 0,40 ✔; 0,04 · 10 = 0,4, deci „de zece ori mai mic” ✔.
+- Sc. 8: {31/1000} = 0,031 ✔.
+
+## Video: lungimea vocii
+- 885 de caractere (71, 117, 133, 130, 104, 125, 146, 59): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Numerele rostite = numerele afișate în fiecare scenă ✔. Genul: „treizeci și una de miimi”, „o sutime”, „două zerouri”, „două zecimale” ✔.
+- Regula din sc. 3 („numeri zerourile numitorului”) e spusă pentru numitorul 100 și 1 000, ca în caiet; completarea cu zerouri în față e spusă explicit ✔.
+- Suprapuneri: 52,709; 437/100; 9/1000; 0,24; 3/25; 0,5/0,50/0,05 (rezolvate), 61,483; 207,365; 3/100; 207/1000; 8,04; 3,015; 0,8; 0,65; 11/20; 7/25 (exerciții): niciunul nu e în video ✔. Întrebările deschise ale clipurilor: 0 apariții ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Zero virgulă patru e tot una cu zero virgulă patruzeci.” → colocvial, dar corect; ecranul arată 0,4 = 0,40.
+
+## Video: răspunsul la întrebarea de final
+{31/1000} = 0,031: 1 000 are trei zerouri, 31 are două cifre, deci un zero în față. Răspuns unic; nu apare pe ecran sau în voce.
+
+## Video: observații (nu blochează)
+1. Sc. 6: 0,15 → {3/20} este drumul invers al exemplului din caseta `pregatire` («5)»{3/20} = {15/100}). Nu e exercițiu sau rezolvat; acceptabil.
+2. Sc. 1–3: {7/100} = 0,07 este capcana caietului și, totodată, primul item din testul `teste/zecimale` (răspuns 0,07). Teoria lecției o arată deja; nu blochează.
+3. Antetul spune „885 de caractere (estimat)”: numărătoarea exactă dă 885; după generarea vocii, de trecut durata reală.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 20, Scrierea fracțiilor zecimale (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: APROBAT, cu 3 observații.
 - Runda 2: observația 3 e preluată: mesajele `e` de la ex. 4 (v1 și v2) sunt acum generice („Valoarea e bună, dar se mai poate simplifica.”), deci sunt corecte pentru orice fracție echivalentă tastată. Verificarea automată (`chk.mjs`) dă tot `20 OK`, iar `genereaza.mjs 20` iese cu codul 0. Verdictul rămâne APROBAT. Observațiile 1 și 2 rămân deschise (nu blochează).
 

@@ -1,7 +1,36 @@
-# Audit matematic: Lecția 25, Fracții zecimale periodice (runda 2, 2026-12-23)
+# Audit matematic: Lecția 25, Fracții zecimale periodice, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+- Sc. 5, Voce: „Periodica simplă: la numărător perioada, la numitor câte un nouă pentru fiecare cifră. Zero virgulă șapte în perioadă e șapte noimi.” ✔ (132 de caractere). Regula e restrânsă acum la periodicele simple, deci 0,1(6) nu mai e un contraexemplu ✔. Ce se vede: „„periodică simplă: la numărător perioada; la numitor câte un 9 pentru fiecare cifră a perioadei” pe galben; 0,(7) = 7/9” ✔.
+- Sc. 7, Voce: „Trei patruzecimi și șapte treizecimi sunt ireductibile. Patruzeci are doar divizorii primi doi și cinci: se termină. Treizeci îl are și pe trei: periodică.” ✔ (155 de caractere). Ipoteza ireductibilității e spusă înainte de criteriu ✔. Ce se vede: pastila „ireductibile”, apoi 3/40 (40 = 2 · 2 · 2 · 5, „se termină”) și 7/30 (30 = 2 · 3 · 5, 3 în roșu, „periodică”) = vocea ✔.
+
+## Video, runda 2: calcule verificate
+Comenzi (scratchpad, prefix `av2-`): `node av2-check.mjs` (lungimea fiecărei scene din coloana Voce, comparată cu numărătoarea pe scene din runda 1; textul scenelor corectate comparat caracter cu caracter cu corecturile din runda 1; calculele de mai jos).
+- Sc. 5: 7/9 = 0,777… ✔.
+- Sc. 7: cmmdc(3, 40) = 1, cmmdc(7, 30) = 1 ✔; 3/40 = 0,075 ✔; 7/30 = 0,2333… = 0,2(3) ✔.
+- Restul scenelor: lungimile 75, 100, 104, 129, 140, 80 sunt identice cu runda 1, deci textul lor e cel deja verificat (1 : 3 = 0,(3); 18/99 = 2/11, cmmdc 9; 0,(63) = 7/11) ✔.
+
+## Video: lungimea vocii
+- 915 de caractere (75, 100, 104, 129, 132, 140, 155, 80): în 750–920 ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 5: în voce, „fiecare cifră” înseamnă fiecare cifră a perioadei. Se înțelege din „la numărător perioada”, iar ecranul o spune explicit. Acceptabil.
+- Regula dă doar partea de după virgulă (de exemplu 2,(3) = 2 + 3/9). În video apar doar numere 0,(…), deci acceptabil.
+
+## Video: răspunsul la întrebarea de final
+0,(63) = 63/99 = 7/11 (simplificat cu 9; cmmdc(7, 11) = 1). Răspuns unic; nu apare pe ecran sau în voce.
+
+## Video: observații (nu blochează)
+1. Antetul din `video.md` spune încă „runda 1” și „Vocea: 895 de caractere (estimat)”; acum sunt 915.
+2. Din runda 1: 0,(7) = 0,777… (sc. 2) e răspunsul exercițiului 1 a) din caiet. E doar notația.
+
 ## Istoric
+- Video, runda 2 (2026-12-26): APROBAT. Corecturile din runda 1 aplicate exact.
+- Video, runda 1 (2026-12-26): RESPINS, cu 2 corecturi (sc. 5 „periodica simplă”, sc. 7 „ireductibile”).
+- Lecția, fără video: „Audit matematic: Lecția 25, Fracții zecimale periodice (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: RESPINS, cu 2 corecturi. (1) Ex. 2 v2 {1/6} → 0,1(6) era exercițiul 5 din caiet, invers. (2) Ex. 2 v1 {4/9} → 0,(4) lua numerele 0,(4), 0,4, 0,44 din exercițiul de ordonare al caietului.
 - Runda 2: ambele corecturi sunt aplicate. Au fost preluate și observațiile 1–4 (ex. 4 v1 „ca fracție ireductibilă”, mesajele `e` generice la ex. 5, indiciul ex. 3, marcajul restului doar la final).
 

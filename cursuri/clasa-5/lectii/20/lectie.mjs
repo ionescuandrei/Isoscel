@@ -1,8 +1,8 @@
-// Lecția 20, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 1); aici stau exercițiile.
+// Lecția 20. Teoria și capcana vin din caiet (cap3.mjs, lecția 1); aici stau exercițiile.
 // Formatul: vezi lectii/10–19. La 'num', răspunsul se scrie cu virgulă și se compară după valoare (0,50 = 0,5). Activitatea: pătratul cu 100 de căsuțe.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 20, cap: 2, idx: 0, activ: 'sutimi', video: false, teorie: { intro: [0, 1, 2], regula: 3 },
+  nr: 20, cap: 2, idx: 0, activ: 'sutimi', teorie: { intro: [0, 1, 2], regula: 3 },
   pregatire: { t: 'Ce trebuie să știi deja: amplificarea și simplificarea', lectie: 15, p: [
     'Amplificăm o fracție înmulțind numărătorul și numitorul cu același număr nenul: «5)»{3/20} = {15/100}. Valoarea nu se schimbă.',
     'Simplificăm împărțind numărătorul și numitorul la același divizor comun: {40/100}«(20» = {2/5}.'],

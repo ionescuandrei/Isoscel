@@ -1,8 +1,8 @@
-// Lecția 24, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 5); aici stau exercițiile.
+// Lecția 24. Teoria și capcana vin din caiet (cap3.mjs, lecția 5); aici stau exercițiile.
 // Formatul: vezi lectii/20. Activitatea: media ca nivelare a barelor.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 24, cap: 2, idx: 4, activ: 'media', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 24, cap: 2, idx: 4, activ: 'media', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: împărțirea cu rest', lectie: 4, p: [
     'La împărțire, **deîmpărțitul = împărțitorul · câtul + restul**, iar restul e mai mic decât împărțitorul: 23 : 4 = 5, rest 3, pentru că 4 · 5 + 3 = 23.',
     'Când restul este 0, împărțirea se face exact.'],

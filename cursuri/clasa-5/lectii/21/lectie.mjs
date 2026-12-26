@@ -1,8 +1,8 @@
-// Lecția 21, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 2); aici stau exercițiile.
+// Lecția 21. Teoria și capcana vin din caiet (cap3.mjs, lecția 2); aici stau exercițiile.
 // Formatul: vezi lectii/20. Activitatea: comparăm cifră cu cifră, după ce completăm cu zerouri.
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 21, cap: 2, idx: 1, activ: 'compara', video: false, teorie: { intro: [1], regula: 0 },
+  nr: 21, cap: 2, idx: 1, activ: 'compara', teorie: { intro: [1], regula: 0 },
   pregatire: { t: 'Ce trebuie să știi deja: rotunjirea numerelor naturale', lectie: 1, p: [
     'Ca să rotunjești, te uiți la **prima cifră pe care o tai**: de la 5 în sus, ultima cifră păstrată crește cu 1; sub 5, rămâne cum este.',
     '5 371 rotunjit la sute: păstrăm 53 de sute, prima cifră tăiată este 7, deci 5 400.'],

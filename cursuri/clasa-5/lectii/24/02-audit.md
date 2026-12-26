@@ -1,5 +1,39 @@
-# Audit matematic: Lecția 24, Împărțirea zecimalelor. Media (runda 1, 2026-12-23)
+# Audit matematic: Lecția 24, Împărțirea zecimalelor. Media, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+- Sc. 7, Voce: „Când împarți la un număr cu virgulă, muți virgula spre dreapta la ambele numere: cinci virgulă șase la zero virgulă opt devine cincizeci și șase la opt, adică șapte.” ✔ (165 de caractere). Ambiguitatea „La o zecimală…” a dispărut: regula e legată acum de împărțitor ✔. Exemplul din observația 1 e preluat: Ce se vede „5,6 : 0,8 = 56 : 8 = 7; virgula mutată un loc spre dreapta la ambele numere” = vocea ✔.
+- Sc. 8, Voce: „Acum tu: care este media notelor cinci, șapte, nouă și zece?” ✔. Ce se vede: „5, 7, 9, 10; media = ? pe galben; răspunsul (7,75) nu apare” ✔.
+
+## Video, runda 2: calcule verificate
+Comenzi (scratchpad, prefix `av2-`): `node av2-check.mjs` (lungimea fiecărei scene din coloana Voce, comparată cu numărătoarea pe scene din runda 1; textul scenelor corectate comparat caracter cu caracter cu corecturile din runda 1; calculele de mai jos).
+- Sc. 7: 5,6 : 0,8 = 7 (`5.6/0.8` → 7), 5,6 · 10 = 56, 0,8 · 10 = 8, 56 : 8 = 7 ✔. Împărțitorul 0,8 are o zecimală, deci un loc ✔.
+- Sc. 8: (5 + 7 + 9 + 10) : 4 = 31 : 4 = 7,75 ✔.
+- Restul scenelor: lungimile 126, 72, 93, 149, 125, 126 sunt identice cu runda 1, deci textul lor e cel deja verificat ((4 + 6 + 11) : 3 = 7; 5 : 4 = 1,25; 8,52 : 4 = 2,13; 63,5 : 100 = 0,635) ✔.
+
+## Video: lungimea vocii
+- 916 de caractere (126, 72, 93, 149, 125, 126, 165, 60): în 750–920 ✔.
+
+## Video: suprapuneri ale noilor numere
+- 5,6 : 0,8 / 56 : 8 nu apare în `lectii/24/lectie.mjs`, `pagini/24.html`, `fise/caiet-clasa-5/cap3.mjs` sau `teste/zecimale/test.mjs` (căutare după „5,6 :”, „5.6/”, „56 : 8”, „: 0,8”). Singurele potriviri: scăderea 8,00 − 2,36 = 5,64 și înmulțirea 0,7 · 0,8 = 0,56 din caiet, alte calcule ✔. Nici în clipuri (fără 015) ✔.
+- Setul 5, 7, 9, 10 și 7,75 nu apar în lecție, în activitatea `media` (`S = [[6, 9, 12], [4, 6, 11], [10, 4], [7, 8, 9, 10]]`), în caiet sau în test ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Muți virgula” nu spune câte locuri; ecranul spune „un loc”, cât are împărțitorul. Acceptabil.
+- 7,75 nu e o notă: e media, care poate avea zecimale. Corect.
+
+## Video: răspunsul la întrebarea de final
+(5 + 7 + 9 + 10) : 4 = 31 : 4 = 7,75. Răspuns unic; nu apare pe ecran, în voce sau pe pagină.
+
+## Video: observații (nu blochează)
+1. Antetul din `video.md` spune încă „runda 1” și „Vocea: 896 de caractere (estimat)”; acum sunt 916.
+
+## Istoric
+- Video, runda 2 (2026-12-26): APROBAT. Corecturile din runda 1 aplicate exact.
+- Video, runda 1 (2026-12-26): RESPINS, cu 2 corecturi (sc. 7 regula legată de împărțitor, sc. 8 alt set de note).
+- Lecția, fără video: „Audit matematic: Lecția 24, Împărțirea zecimalelor. Media (runda 1, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat.
 
 ## Calcule verificate
 - Toate câmpurile `ok` și cheile (aceeași comandă ca la L23, din `cursuri/clasa-5`) → pregătire `true`, rezolvatele `true ×5`, exercițiile `true ×10`; fiecare `z` este cheie în `w` ✔. Răspunsurile `r`: 3.25/1.375, 0.465/0.0032, 2.34/1.17, 7/27, 8/7.5 ✔.

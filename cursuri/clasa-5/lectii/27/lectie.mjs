@@ -1,11 +1,11 @@
-// Lecția 27, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 8); aici stau exercițiile.
+// Lecția 27. Teoria și capcana vin din caiet (cap3.mjs, lecția 8); aici stau exercițiile.
 // Formatul: vezi lectii/20. Graficele vin din motorul caietului (bars, linie). Activitatea: răspunsurile intră unul câte unul în bare.
 import { bars, linie, fig } from '../../../../fise/caiet-clasa-5/motor.mjs';
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 const sum = v => v.reduce((a, b) => a + b, 0), fr = (v, x) => v.filter(d => d === x).length;
 const R1 = [0, 1, 1, 2, 0, 1, 3, 1, 2, 0, 1, 1], G1 = [2, 0, 1, 2, 3, 2, 1, 0, 2], P1 = [36, 37, 36, 38, 37, 36, 35, 36, 37, 36];
 export default {
-  nr: 27, cap: 2, idx: 7, activ: 'frecventa', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 27, cap: 2, idx: 7, activ: 'frecventa', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: media aritmetică', lectie: 24, p: [
     'Media aritmetică a mai multor numere: le aduni și împarți suma la câte numere sunt. De exemplu, (4 + 6 + 8) : 3 = 18 : 3 = 6.',
     'Media poate ieși cu virgulă: (3 + 4) : 2 = 7 : 2 = 3,5.'],

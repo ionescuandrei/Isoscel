@@ -1,7 +1,35 @@
-# Audit matematic: Lecția 22, Adunarea și scăderea zecimalelor (runda 2, 2026-12-23)
+# Audit matematic: Lecția 22, Adunarea și scăderea zecimalelor, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av-`): `node av-len.mjs 14 … 27` (suma coloanei Voce, fără bare și spații de margine; 14–19: 758, 863, 848, 804, 890, 869) și `node av-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–4: capcana 2,5 + 1,25 = 1,50 (aliniere la ultimele cifre) e cea din caiet; corect 2,50 + 1,25 = 3,75 ✔. Argumentul „suma nu poate fi mai mică decât 2,5” e valid (numere pozitive) ✔.
+- Sc. 5: 4,60 + 12,35 = 16,95 ✔.
+- Sc. 6: 7,00 − 2,48 = 4,52 ✔.
+- Sc. 7: (1,7 + 0,3) + (3,45 + 0,55) = 2 + 4 = 6 ✔ (comutativitate și asociativitate).
+- Sc. 8: 8 − 3,75 = 4,25 ✔.
+
+## Video: lungimea vocii
+- 867 de caractere (127, 96, 124, 52, 114, 126, 169, 59): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Numerele rostite = cele afișate; „doisprezece virgulă treizeci și cinci”, „patru virgulă cincizeci și doi” ✔.
+- Suprapuneri cu rezolvatele (5,8 + 13,47; 10 − 3,64; 1,35 + 2,9 + 0,65 + 3,1; x + 2,75 = 6,1; 50 − 23,40 − 5,85) și exercițiile (3,6 + 1,48; 12,5 + 0,75; 9 − 4,27; 20 − 7,4; 2,6 + 5,85 + 1,4 + 0,15; 0,45 + 3,7 + 1,55 + 2,3; x + 3,8 = 9,35; x − 4,6 = 2,75; 10 − 4,35 − 2,80; 20 − 3,75 − 1,60): nicio pereche identică ✔. Activitatea `coloana` (12,7 + 3,45; 2,5 + 1,25; 8 − 2,36; 9,4 − 5,75): doar capcana, ca în caiet ✔. Clipurile: 0 apariții ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 7: vocea spune doar perechile (2 și 4); totalul 6 apare numai pe ecran. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+8 − 3,75 = 8,00 − 3,75 = 4,25 (proba 4,25 + 3,75 = 8). Răspuns unic; nu apare pe ecran sau în voce.
+
+## Video: observații (nu blochează)
+1. Sc. 7: vocea poate încheia cu „…fac patru. În total, șase.” (+18 caractere, total 885).
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 22, Adunarea și scăderea zecimalelor (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: APROBAT, cu 4 observații.
 - Runda 2: observațiile 1 și 4 sunt preluate. Ex. 4 v1 devine „x + 3,8 = 9,35”, `r` 5,55: `node -e "const r=x=>Math.round(x*100)/100; console.log(r(9.35-3.8), r(5.55+3.8), r(9.35+3.8))"` → `5.55 9.35 13.15` ✔. Cheia `13.15` = 9,35 + 3,8 (a adunat în loc să scadă) ✔; cheia `6.55` = împrumut uitat (3 zecimi − 8 zecimi, unitățile rămân 9 − 3 = 6) ✔; textele și proba sunt corecte, iar `ok` verifică și valoarea greșelii ✔. 5,55 nu mai coincide cu răspunsul din caiet (5,45) ✔. Caseta: „1 zece = 10 unități” ✔. `chk.mjs` → `22 OK`; `genereaza.mjs 22` iese cu codul 0 ✔. Verdictul rămâne APROBAT.
 

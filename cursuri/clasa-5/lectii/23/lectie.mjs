@@ -1,8 +1,8 @@
-// Lecția 23, fără clip (video: false). Teoria și capcana vin din caiet (cap3.mjs, lecția 4); aici stau exercițiile.
+// Lecția 23. Teoria și capcana vin din caiet (cap3.mjs, lecția 4); aici stau exercițiile.
 // Formatul: vezi lectii/20. Activitatea: virgula rătăcită (27 · 14 = 378, cu zecimale diferite).
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 export default {
-  nr: 23, cap: 2, idx: 3, activ: 'virgula', video: false, teorie: { intro: [1], regula: 0 },
+  nr: 23, cap: 2, idx: 3, activ: 'virgula', teorie: { intro: [1], regula: 0 },
   pregatire: { t: 'Ce trebuie să știi deja: înmulțirea fracțiilor', lectie: 18, p: [
     'Fracțiile se înmulțesc sus cu sus și jos cu jos: {3/10} · {7/100} = {21/1000}.',
     'Când înmulțești 10 cu 100, zerourile se adună: un zero și încă două fac trei zerouri, 1 000.'],

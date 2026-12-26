@@ -1,7 +1,7 @@
-// Lecția 2, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 2); aici stau exercițiile.
+// Lecția 2. Teoria și capcana vin din caiet (cap1.mjs, lecția 2); aici stau exercițiile.
 // Activitatea: suma lui Gauss pe scări de pătrățele.
 export default {
-  nr: 2, cap: 0, idx: 1, activ: 'gauss', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 2, cap: 0, idx: 1, activ: 'gauss', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: unități, zeci, sute', lectie: 1, p: [
     'În numărul 2 815, cifra 5 e pe locul unităților, 1 pe locul zecilor, 8 pe locul sutelor și 2 pe locul miilor.',
     'La adunarea și scăderea în coloană, scriem unitățile sub unități, zecile sub zeci, sutele sub sute.'],

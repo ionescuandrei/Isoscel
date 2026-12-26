@@ -1,0 +1,49 @@
+Zero scrie
+multiplii lui șase:
+unu, doi, trei și șase.
+E bine?
+Nu.
+Aceia sunt
+divizorii lui șase:
+numerele la care
+șase se împarte exact.
+Patru e divizor
+al lui douăzeci,
+pentru că douăzeci
+e patru ori cinci.
+Atunci douăzeci
+e multiplu al lui patru.
+Multiplii lui șase
+îi obții înmulțind
+cu zero, unu, doi, trei
+și tot așa:
+zero, șase,
+doisprezece, optsprezece.
+Lista nu se termină.
+Divizorii îi cauți
+în perechi:
+treizeci
+e unu ori treizeci,
+doi ori cincisprezece,
+trei ori zece,
+cinci ori șase.
+Deci are opt divizori.
+Divizorii comuni
+ai lui paisprezece
+și douăzeci și unu
+sunt unu și șapte.
+Cel mai mare
+divizor comun
+este șapte.
+Cel mai mic
+multiplu comun nenul
+al lui șase
+și douăzeci și doi:
+numeri din douăzeci și doi
+în douăzeci și doi
+până dai de unul
+care se împarte la șase.
+Șaizeci și șase.
+Acum tu:
+câți divizori are
+numărul o sută?

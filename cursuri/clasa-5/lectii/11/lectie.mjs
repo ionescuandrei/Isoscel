@@ -1,7 +1,7 @@
-// Lecția 11, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 11); aici stau exercițiile.
+// Lecția 11. Teoria și capcana vin din caiet (cap1.mjs, lecția 11); aici stau exercițiile.
 // Formatul: vezi lectii/10, 12–19. Activitatea: ograda cu găini și iepuri.
 export default {
-  nr: 11, cap: 0, idx: 10, activ: 'ograda', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 11, cap: 0, idx: 10, activ: 'ograda', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: înmulțirea și împărțirea', lectie: 3, p: [
     'O găină are 2 picioare, deci 7 găini au [[7 · 2 = 14]] picioare. Un iepure are 4 picioare.',
     'La metoda falsei ipoteze facem întâi o înmulțire, apoi scăderi și o împărțire.'],

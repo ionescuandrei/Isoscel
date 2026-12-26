@@ -1,7 +1,7 @@
-// Lecția 12, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 12); aici stau exercițiile.
+// Lecția 12. Teoria și capcana vin din caiet (cap1.mjs, lecția 12); aici stau exercițiile.
 // Formatul: vezi lectii/14–19. pregatire și rezolvate: ca la lecția 15 (pașii apar unul câte unul).
 export default {
-  nr: 12, cap: 0, idx: 11, activ: 'multipli', video: false, teorie: { intro: [], regula: 0 },
+  nr: 12, cap: 0, idx: 11, activ: 'multipli', teorie: { intro: [], regula: 0 },
   pregatire: { t: 'Ce trebuie să știi deja: împărțirea exactă', lectie: 4, p: [
     'Dacă [[3 · 4 = 12]], atunci 12 : 3 = 4 și 12 : 4 = 3. Împărțirea e **exactă**: restul este 0.',
     'Dacă împărțirea are rest, nu e exactă: 14 : 3 = 4 rest 2.'],

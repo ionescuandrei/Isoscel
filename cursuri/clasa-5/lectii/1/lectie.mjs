@@ -1,7 +1,7 @@
-// Lecția 1, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 1); aici stau exercițiile.
+// Lecția 1. Teoria și capcana vin din caiet (cap1.mjs, lecția 1); aici stau exercițiile.
 // Prima lecție nu are casetă de pregătire. Activitatea: rotunjirea pe axă.
 export default {
-  nr: 1, cap: 0, idx: 0, activ: 'rotunjire', video: false, teorie: { intro: [0, 1], regula: 4 },
+  nr: 1, cap: 0, idx: 0, activ: 'rotunjire', teorie: { intro: [0, 1], regula: 4 },
   rezolvate: [
     { t: 'Valoarea cifrei', q: 'Ce valoare are fiecare cifră 3 în numărul 3 735?', s: [
       ['3 735 = 3 mii, 7 sute, 3 zeci, 5 unități', 'Citim locurile de la dreapta: unități, zeci, sute, mii.'],

@@ -1,7 +1,37 @@
-# Audit matematic: Lecția 1, Citim, comparăm, rotunjim (runda 2, 2026-12-23)
+# Audit matematic: Lecția 1, Citim, comparăm, rotunjim, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av1-`): `node av1-len.mjs 1 … 7` (suma coloanei Voce, fără bare și spații de margine; aceeași numărătoare dă 885 la L20, ca în auditul ei) și `node av1-calc.mjs` (toate calculele de mai jos).
+- Sc. 1–2: 9 500 are 4 cifre, 12 000 are 5, deci 9 500 < 12 000 ✔. Capcana (Zero compară prima cifră, 9 > 1) e reală, e cea din caiet (998 vs 1 002, alte numere) și e corectată explicit ✔.
+- Sc. 3: 43 200 < 43 500 (4 = 4, 3 = 3, 2 < 5) ✔.
+- Sc. 4: regula („cel mult patru: în jos, altfel în sus”) = regula din caiet (0–4 în jos, 5–9 în sus) ✔.
+- Sc. 5–6: 5 836 ≈ 5 800 (la sute, după 8 vine 3) și ≈ 5 840 (la zeci, după 3 vine 6) ✔ (`Math.round` → 5800, 5840).
+- Sc. 7: 7 951 ≈ 8 000 la sute; 79 de sute → 80 de sute ✔.
+- Sc. 8: 3 649 ≈ 3 600 la sute ✔.
+
+## Video: lungimea vocii
+- 901 de caractere (112, 103, 157, 114, 109, 87, 154, 65): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Numerele rostite = cele afișate în fiecare scenă ✔. Genul: „patruzeci și trei de mii”, „șaptezeci și nouă de sute”, „cinci mii opt sute” ✔.
+- Activitatea `rotunjire` (256, 3 718, 6 451, 9 083, la zeci/sute/mii), rezolvatele (3 735; 2 506 040; 45 098/45 109; 6 247; 3 962) și exercițiile (27 405; 340 518; 60 395; 9 899; 4 382; 7 649; 2 970; 59 960) nu conțin numerele din video ✔. Caietul (998/1 002; 3 472; 8 354; 70 809/70 890) nici el ✔.
+- Întrebările deschise ale clipurilor (12 : 3 · 2; −2⁴; 2³; 3² · 3; 10% scumpire/ieftinire; 0,5 · 0,2; 0,6 vs 0,61; 8 : 1/4; 1/2 + 1/4): 0 apariții în voce și pe ecran ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 7: „șaptezeci și nouă de sute devin optzeci” (subînțeles: de sute) → ecranul arată 79 de sute → 80 de sute.
+
+## Video: răspunsul la întrebarea de final
+3 649 la sute: după cifra sutelor (6) vine 4, deci în jos: 3 600. Răspuns unic; nu apare pe ecran, în voce sau pe pagină.
+
+## Video: observații (nu blochează)
+1. Întrebarea finală (3 649 la sute) și ex. 4 v2 (7 649 la zeci) au aceeași terminație 649, dar alt număr și alt ordin. Acceptabil.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 1, Citim, comparăm, rotunjim (runda 2, 2026-12-23)”, VERDICT: APROBAT. Auditul ei urmează neschimbat; istoricul lui:
 - Runda 1: APROBAT, cu 5 observații (indiciul ex. 2, diagnostice pentru 1408 și 140008, diagnosticul „>” de la ex. 3 v2, diagnosticul „59000” de la ex. 5 v2, formularea „(38 distanță)”).
 - Runda 2: s-au aplicat observațiile 1, 2, 4 și 5 (aceasta din urmă doar la rezolvatul 5). Le-am verificat mai jos. Rămâne APROBAT.
 

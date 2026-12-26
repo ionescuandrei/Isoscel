@@ -1,0 +1,51 @@
+Zero compară
+nouă mii cinci sute
+cu douăsprezece mii.
+Nouă e mai mare decât unu,
+deci primul e mai mare.
+E bine?
+Nu.
+Numără întâi cifrele:
+primul are patru,
+al doilea are cinci.
+Numărul cu mai multe cifre
+e mai mare.
+La fel de multe cifre?
+Compari de la stânga,
+până la prima diferență.
+Patruzeci și trei de mii
+două sute
+e mai mic decât
+patruzeci și trei de mii
+cinci sute.
+Rotunjirea:
+te uiți la cifra
+din dreapta
+ordinului cerut.
+Dacă e cel mult patru,
+rotunjești în jos,
+altfel în sus.
+Cinci mii opt sute
+treizeci și șase,
+la sute:
+după opt vine trei,
+deci rotunjești în jos.
+Cinci mii opt sute.
+Același număr, la zeci:
+după trei vine șase,
+deci în sus:
+cinci mii opt sute
+patruzeci.
+Atenție la nouă:
+șapte mii nouă sute
+cincizeci și unu,
+la sute.
+După nouă vine cinci,
+deci în sus:
+șaptezeci și nouă de sute
+devin optzeci,
+adică opt mii.
+Acum tu:
+rotunjește
+trei mii șase sute
+patruzeci și nouă la sute.

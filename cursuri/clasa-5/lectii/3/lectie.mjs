@@ -1,7 +1,7 @@
-// Lecția 3, fără clip (video: false). Teoria și capcana vin din caiet (cap1.mjs, lecția 3); aici stau exercițiile.
+// Lecția 3. Teoria și capcana vin din caiet (cap1.mjs, lecția 3); aici stau exercițiile.
 // Activitatea: dreptunghiul care arată distributivitatea, a · (b + c) = a · b + a · c.
 export default {
-  nr: 3, cap: 0, idx: 2, activ: 'dreptunghi', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 3, cap: 0, idx: 2, activ: 'dreptunghi', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: adunarea repetată', lectie: 2, p: [
     'Înmulțirea este o adunare repetată: 3 · 6 = 6 + 6 + 6 = 18.',
     'Nici ordinea factorilor nu contează: 3 · 6 = 6 · 3, pentru că 3 rânduri de câte 6 pătrățele sunt tot atâtea cât 6 rânduri de câte 3.'],

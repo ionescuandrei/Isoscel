@@ -415,6 +415,21 @@ if (tip === 'frecventa') {
   laClic('f1', i => { x = i; k = 1; arata(); }); $('urm').onclick = () => { k++; arata(); }; $('tot').onclick = () => { k = S[x][1].length; arata(); }; arata();
 }
 
+/* L28 „Câte drepte?”: n puncte pe un cerc, deci oricare trei necoliniare; fiecare pereche de puncte dă o dreaptă, prelungită până la marginea desenului */
+if (tip === 'drepte') {
+  const N = [2, 3, 4, 5, 6], C = ['#1a5cff', '#d7301f', '#15171c', '#7b818c']; let x = 2;
+  $('activ').innerHTML = `<h3>Câte drepte?</h3>${alegeN('f1', 'Câte puncte pun (când sunt cel puțin 3, oricare trei necoliniare)', N)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const n = N[x], u = 2 * Math.PI / n, P = Array.from({ length: n }, (_, i) => [200 + 100 * Math.sin(u * i + .4), 130 - 100 * Math.cos(u * i + .4)]); let s = '', k = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const [a, b] = P[i], [c, d] = P[j], l = Math.hypot(c - a, d - b), dx = (c - a) / l * 500, dy = (d - b) / l * 500;
+      s += `<path d="M${(a - dx).toFixed(1)} ${(b - dy).toFixed(1)}L${(c + dx).toFixed(1)} ${(d + dy).toFixed(1)}" stroke="${C[k++ % C.length]}" stroke-width="2" opacity=".75"/>`; }
+    P.forEach(([a, b], i) => { const ea = 200 + 122 * Math.sin(u * i + .4), eb = 136 - 122 * Math.cos(u * i + .4);
+      s += `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="6" fill="#15171c"/><text x="${ea.toFixed(1)}" y="${eb.toFixed(1)}" text-anchor="middle" font-weight="800">${'ABCDEF'[i]}</text>`; });
+    $('br').innerHTML = `<svg viewBox="0 0 400 260" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = n === 2 ? 'Prin două puncte distincte trece <strong>o singură dreaptă</strong>.'
+      : `Fiecare dintre cele ${n} puncte se unește cu celelalte ${n - 1}: ${n} · ${n - 1} = ${n * (n - 1)}. Așa, fiecare dreaptă e numărată de două ori (AB și BA sunt aceeași dreaptă), deci <strong>${n * (n - 1)} : 2 = ${n * (n - 1) / 2} drepte</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

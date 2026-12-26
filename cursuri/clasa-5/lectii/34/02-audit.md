@@ -1,0 +1,42 @@
+# Audit matematic: Lecția 34, Arii (runda 2, 2026-12-26)
+VERDICT: APROBAT
+
+## Rezumat
+Corectura obligatorie din runda 1 e rezolvată: eticheta „3 cm” de la ex. 5 v1 nu mai atinge figura. Au fost preluate și observațiile 1 și 2. Matematica era corectă din runda 1 și a rămas neschimbată. În browser nu am găsit nicio eroare.
+
+## Corectura obligatorie din runda 1
+- **Ex. 5 v1, figura:** eticheta este acum la `[200, 135, '3 cm']` ✔.
+  - Măsurat cu getBBox, la 390 și la 900 px: textul ocupă x = 183…217,2 și y = 120…139. Latura din dreapta e la x = 180, pe y = 100…160, iar linia are 2,6 px (178,7…181,3).
+  - Rămân aproape 2 px liberi între contur și text, iar textul încape în viewBox (lățimea 260).
+  - În captură se vede „3 cm” întreg, lângă mijlocul laturii de 3 cm: C:\Users\iones\AppData\Local\Temp\claude\s\325292970978\scratchpad\r2c-l34-390-ex5.png ✔.
+  - Celelalte etichete nu s-au mutat: „3 cm” sus la 33…67, „8 cm” jos, „4 cm” la 86…122, lângă latura interioară de la x = 80 ✔.
+
+## Textele noi
+- **Ex. 3, z 676:** „Ai împărțit perimetrul la 2 și ai luat 26 drept latură. Pătratul are 4 laturi egale: l = 52 : 4 = 13 cm, iar A = 13 · 13 = 169 cm².” 52 : 2 = 26, 26² = 676 ✔. Nu mai apare „ca la dreptunghi” ✔.
+- **Ex. 3, z 900:** analog, cu 60 : 2 = 30, 30² = 900, 60 : 4 = 15 și 15² = 225 ✔.
+- **Ex. 4, cheia 4000:** „Ai înmulțit cu 1 000. La arii, de la m² la cm² sunt două trepte de câte 100: 4 · 10 000 = 40 000 cm².” m² → dm² → cm² înseamnă două trepte, iar 100 · 100 = 10 000 ✔.
+- **Ex. 4, cheia 7000:** „Ai înmulțit cu 1 000. La arii, o treaptă înseamnă de 100 de ori: 7 · 100 = 700 cm².” ✔.
+- Nicio cheie nu mai trimite la volume, care vin abia în L35 ✔.
+- Generatorul: `node cursuri/clasa-5/genereaza.mjs 34` → „5 exerciții × 2 variante, verificate”, cod 0 ✔.
+
+## Calculele (neschimbate față de runda 1, reverificate)
+Ex. 1: 78; 80 cm². Ex. 2: 121; 144 m². Ex. 3: 169; 225 cm². Ex. 4: 40 000; 700 cm². Ex. 5: 36; 32 cm². Cheile z și w sunt aceleași ca în runda 1: 38, 19, 42, 21, 44, 22, 48, 24, 676, 13, 900, 15, 400, 4 000, 70, 7 000, 56, 27, 50, 24 ✔.
+
+## Lecția în browser (Chrome headless, 390 și 900 px)
+Scriptul: C:\Users\iones\AppData\Local\Temp\claude\s\325292970978\scratchpad\r2c-audit.mjs (`node r2c-audit.mjs 34`). Rezultatul: C:\Users\iones\AppData\Local\Temp\claude\s\325292970978\scratchpad\r2c-l34.json.
+- Toate răspunsurile corecte trec din prima, iar finalul arată „5 din 5 din prima încercare”, la ambele lățimi ✔. Trece și „40 000”, scris cu spațiu ✔.
+- Toate cele 20 de chei din `w` își afișează exact explicația, la ambele lățimi (40/40) ✔.
+- A doua greșeală deschide rezolvarea, cu toți pașii. Urmează „Încearcă unul la fel”, iar varianta 2 rezolvată corect primește „Ai găsit capcana” (10/10) ✔.
+- Unitatea de lângă câmp e cea din `u` la toate cele 10 variante ✔.
+- Activitatea `patratele`: toate cele 8 combinații au a · b pătrățele, nimic nu iese din viewBox, iar textul e corect ✔.
+- Erori de pagină sau de consolă: 0. Derulare orizontală: niciuna (scrollWidth = 390 / 900) ✔.
+
+## Suprapuneri
+Nu s-a schimbat niciun număr. Concluzia din runda 1 rămâne valabilă: nimic nu se scurge din caiet (cap4, lecția 7), din rezolvate sau din activitate ✔.
+
+## Observații rămase (nu blochează)
+1. Activitatea: SVG-ul se întinde pe toată lățimea, deci pătrățelul de 1 cm² își schimbă mărimea de la o combinație la alta (observația 3 din runda 1).
+2. Etichetele de sus din rezolvatul 5 și din ex. 5 v1 au caseta la y ≈ −1. În capturi se văd întregi (observația 5 din runda 1).
+
+## Răspunsurile exercițiilor
+Ex. 1: 78; 80 cm². Ex. 2: 121; 144 m². Ex. 3: 169; 225 cm². Ex. 4: 40 000; 700 cm². Ex. 5: 36; 32 cm². Toate sunt corecte și unice.

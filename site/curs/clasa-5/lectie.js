@@ -430,6 +430,98 @@ if (tip === 'drepte') {
   laClic('f1', i => { x = i; arata(); }); arata();
 }
 
+/* Activitățile capitolului „Geometrie” (lecțiile 29–35). vgG: număr cu virgulă; mii: grupele de trei cifre. */
+const vgG = n => String(+n.toFixed(6)).replace('.', ','), mii = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+/* L29 „pe riglă”: AB = B − A (scădem gradațiile), mijlocul M la (A + B) : 2 */
+if (tip === 'rigla') {
+  const A = [0, 1, 2, 3], B = [6, 8, 10]; let x = 1, y = 1;
+  $('activ').innerHTML = `<h3>Pe riglă</h3>${alegeN('f1', 'Capătul A, la gradația (cm)', A)}${alegeN('f2', 'Capătul B, la gradația (cm)', B)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const a = A[x], b = B[y], L = b - a, m = (a + b) / 2, X = v => 18 + v * 33; let s = '<rect x="6" y="62" width="388" height="52" rx="4" fill="#fffbe3" stroke="#15171c" stroke-width="2"/>';
+    for (let k = 0; k <= 22; k++) s += `<path d="M${X(k / 2)} 62v${k % 2 ? 10 : 18}" stroke="#15171c" stroke-width="${k % 2 ? 1.2 : 2}"/>` + (k % 2 ? '' : `<text x="${X(k / 2)}" y="100" text-anchor="middle" font-size="14">${k / 2}</text>`);
+    s += `<path d="M${X(a)} 34H${X(b)}" stroke="#1a5cff" stroke-width="4"/>` + [[a, 'A', '#15171c'], [m, 'M', '#d7301f'], [b, 'B', '#15171c']].map(([v, l, c]) => `<circle cx="${X(v)}" cy="34" r="6" fill="${c}"/><text x="${X(v)}" y="20" text-anchor="middle" font-weight="800" fill="${c}">${l}</text><path d="M${X(v)} 40V62" stroke="${c}" stroke-dasharray="3 3"/>`).join('');
+    $('br').innerHTML = `<svg viewBox="0 0 400 120" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `${a ? `A nu e la 0, deci nu citești doar unde se termină segmentul: scazi gradațiile. AB = ${b} − ${a} = ${L} cm.` : `A e chiar la gradația 0, deci lungimea se citește direct: AB = ${L} cm.`} Mijlocul M e la jumătatea drumului: <strong>AM = MB = ${L} : 2 = ${vgG(L / 2)} cm</strong>, adică la gradația ${vgG(m)}.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L30 „raportorul”: latura OA pe 0°, latura OB la măsura aleasă; felul unghiului */
+if (tip === 'raportor') {
+  const M = [20, 50, 90, 120, 160, 180]; let x = 1;
+  $('activ').innerHTML = `<h3>Raportorul</h3>${alegeN('f1', 'Măsura unghiului AOB', M, v => v + '°')}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const d = M[x], P = (g, r) => [200 + r * Math.cos(g * Math.PI / 180), 176 - r * Math.sin(g * Math.PI / 180)].map(v => v.toFixed(1)); let s = `<path d="M50 176A150 150 0 0 1 350 176Z" fill="#fffbe3" stroke="#15171c" stroke-width="2"/>`;
+    for (let g = 0; g <= 180; g += 10) { const [a, b] = P(g, 150), [c, e] = P(g, g % 30 ? 140 : 132); s += `<path d="M${a} ${b}L${c} ${e}" stroke="#15171c" stroke-width="${g % 30 ? 1.2 : 2}"/>`; if (g % 30 === 0) { const [t, u] = P(g, 118); s += `<text x="${t}" y="${(+u + 5).toFixed(1)}" text-anchor="middle" font-size="13">${g}</text>`; } }
+    const [bx, by] = P(d, 170), [ax2, ay2] = P(d, 34), arc = d === 90 ? '<path d="M222 176V154H200" fill="none" stroke="#d7301f" stroke-width="3"/>' : `<path d="M234 176A34 34 0 0 0 ${ax2} ${ay2}" fill="none" stroke="#d7301f" stroke-width="3"/>`;
+    s += `<path d="M200 176H376M200 176L${bx} ${by}" stroke="#1a5cff" stroke-width="3.5" stroke-linecap="round"/>${arc}<circle cx="200" cy="176" r="5"/><text x="200" y="196" text-anchor="middle" font-weight="800">O</text><text x="384" y="181" font-weight="800">A</text><text x="${(+bx + (d > 150 ? -4 : 8)).toFixed(1)}" y="${Math.max(16, +by - 8).toFixed(1)}" font-weight="800">B</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 204" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    const fel = d < 90 ? ['ascuțit', 'mai mic decât unghiul drept (90°)'] : d === 90 ? ['drept', 'exact cât colțul unei foi'] : d < 180 ? ['obtuz', 'mai mare decât 90°, dar mai mic decât 180°'] : ['alungit', 'laturile sunt în prelungire, ca o linie dreaptă'];
+    $('spune').innerHTML = `Centrul raportorului e în vârful O, iar latura OA trece prin 0°. Latura OB ajunge la ${d}°, deci <strong>∢AOB = ${d}°</strong>: unghi <strong>${fel[0]}</strong>, ${fel[1]}. Laturile pot fi desenate oricât de lungi: măsura nu se schimbă.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L31 „schimbul de minute”: fiecare 60′ se schimbă într-un grad; restul rămân minute */
+if (tip === 'minute') {
+  const M = [70, 95, 125, 150, 185]; let x = 0;
+  $('activ').innerHTML = `<h3>Schimbul de minute</h3>${alegeN('f1', 'Câte minute de unghi am', M, v => v + '′')}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const m = M[x], q = Math.floor(m / 60), r = m % 60; let s = '';
+    for (let i = 0; i < q; i++) s += `<rect x="${6 + i * 122}" y="20" width="118" height="44" fill="#b9cbff" stroke="#15171c" stroke-width="2"/><text x="${65 + i * 122}" y="48" text-anchor="middle" font-weight="800">60′ = 1°</text>`;
+    if (r) s += `<rect x="${6 + q * 122}" y="20" width="${r * 2}" height="44" fill="#f5c4bd" stroke="#15171c" stroke-width="2"/><text x="${6 + q * 122 + r}" y="86" text-anchor="middle" font-weight="800" fill="#d7301f">${r}′</text>`;
+    $('br').innerHTML = `<svg viewBox="0 0 400 96" aria-hidden="true">${s}</svg>`; apasat('f1', x);
+    $('spune').innerHTML = `${m}′ = ${q === 1 ? '60′' : `${q} · 60′`} + ${r}′. Fiecare 60′ (albastru) se schimbă într-un grad, iar cele ${r}′ (roșu) sunt mai puțin de 60, deci rămân minute: <strong>${m}′ = ${q}°${r}′</strong>${m >= 100 ? `, nu ${Math.floor(m / 100)}°${m % 100}′: gradul are 60 de minute, nu 100` : ''}.`; };
+  laClic('f1', i => { x = i; arata(); }); arata();
+}
+
+/* L32 „îndoaie foaia”: fiecare pătrățel trece de partea cealaltă a axei roșii, la aceeași distanță de ea (coloana c → 11 − c) */
+if (tip === 'oglinda') {
+  const F = [['litera L', [[1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [2, 5], [3, 5]]], ['scara', [[2, 5], [3, 5], [4, 5], [5, 5], [3, 4], [4, 4], [5, 4], [4, 3], [5, 3], [5, 2]]], ['steagul', [[3, 1], [4, 1], [3, 2], [4, 2], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 6]]]]; let x = 0, k = false;
+  $('activ').innerHTML = `<h3>Îndoaie foaia</h3>${alegeN('f1', 'Figura', F, f => f[0])}<div id="br"></div><div class="rand"><button type="button" class="go" id="indoaie"></button></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const C = F[x][1], u = 30; let s = '';
+    for (let i = 0; i <= 12; i++) s += `<path d="M${i * u} 0V240" stroke="#c4d2e6"/>`; for (let j = 0; j <= 8; j++) s += `<path d="M0 ${j * u}H360" stroke="#c4d2e6"/>`;
+    s += C.map(([c, r]) => `<rect x="${c * u}" y="${r * u}" width="${u}" height="${u}" fill="#1a5cff" stroke="#15171c"/>`).join('');
+    if (k) s += C.map(([c, r]) => `<rect x="${(11 - c) * u}" y="${r * u}" width="${u}" height="${u}" fill="#f5c4bd" stroke="#d7301f"/>`).join('');
+    s += '<path d="M180 0V240" stroke="#d7301f" stroke-width="3" stroke-dasharray="8 6"/>';
+    $('br').innerHTML = `<svg viewBox="0 0 360 240" aria-hidden="true">${s}</svg>`; apasat('f1', x); $('indoaie').textContent = k ? 'Desfă foaia' : 'Îndoaie foaia';
+    $('spune').innerHTML = !k ? 'Unde ajunge fiecare pătrățel albastru după ce îndoi foaia pe axa roșie? Gândește-te, apoi apasă „Îndoaie foaia”.'
+      : 'Fiecare pătrățel a trecut de partea cealaltă a axei, <strong>la aceeași distanță de ea</strong> și pe același rând: cel mai apropiat de axă a rămas la fel de aproape, iar cel mai depărtat a rămas la fel de departe. Figura roșie se suprapune peste cea albastră prin îndoire: sunt simetrice față de axă, deci congruente.'; };
+  laClic('f1', i => { x = i; k = false; arata(); }); $('indoaie').onclick = () => { k = !k; arata(); }; arata();
+}
+
+/* L33 „scara unităților”: fiecare treaptă înseamnă de 10 ori; valoarea = mantisa · 10^exp, în unitatea u (0 = km … 6 = mm) */
+if (tip === 'scara') {
+  const U = ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'], V = [[25, -1, 3, '2,5 m'], [47, 0, 5, '47 cm'], [12, -1, 0, '1,2 km']]; let x = 0, y = 5;
+  const scrie = (n, e) => { let s = String(n); if (e >= 0) return mii(s + '0'.repeat(e)); s = s.padStart(-e + 1, '0'); const i = s.slice(0, s.length + e), d = s.slice(s.length + e).replace(/0+$/, ''); return mii(i) + (d ? ',' + d : ''); };
+  $('activ').innerHTML = `<h3>Scara unităților</h3>${alegeN('f1', 'Lungimea', V, v => v[3])}${alegeN('f2', 'O scriu în', U)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const [n, e, u, et] = V[x], p = y - u, w = 54; let s = '';
+    U.forEach((t, i) => { s += `<rect x="${6 + i * w}" y="${10 + i * 10}" width="${w - 4}" height="34" fill="${i === u ? '#b9cbff' : i === y ? '#f5c4bd' : '#fff'}" stroke="#15171c" stroke-width="2"/><text x="${6 + i * w + (w - 4) / 2}" y="${33 + i * 10}" text-anchor="middle" font-weight="${t === 'm' ? 800 : 400}">${t}</text>`; });
+    $('br').innerHTML = `<svg viewBox="0 0 390 112" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = p === 0 ? `E aceeași unitate: ${et} rămâne ${et}.` : `De la ${U[u]} (albastru) la ${U[y]} (roșu) ${Math.abs(p) === 1 ? 'este o treaptă' : `sunt ${Math.abs(p)} trepte`} spre ${p > 0 ? 'unități mai mici, deci <strong>înmulțești</strong>' : 'unități mai mari, deci <strong>împarți</strong> la'}${p > 0 ? ' cu' : ''} ${mii('1' + '0'.repeat(Math.abs(p)))}: virgula se mută cu ${Math.abs(p)} ${Math.abs(p) === 1 ? 'loc' : 'locuri'} spre ${p > 0 ? 'dreapta' : 'stânga'}. <strong>${et} = ${scrie(n, e + p)} ${U[y]}</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L34 „pătrățelele”: aria = câte pătrățele de 1 cm² acoperă dreptunghiul; perimetrul = conturul */
+if (tip === 'patratele') {
+  const L = [3, 4, 5, 6], l = [2, 3]; let x = 1, y = 1;
+  $('activ').innerHTML = `<h3>Numărăm pătrățele</h3>${alegeN('f1', 'Lungimea (cm)', L)}${alegeN('f2', 'Lățimea (cm)', l)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const a = L[x], b = l[y], u = 44; let s = '';
+    for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) s += `<rect x="${8 + i * u}" y="${8 + j * u}" width="${u}" height="${u}" fill="#b9cbff" stroke="#15171c" stroke-width="1.2"/>`;
+    s += `<rect x="8" y="8" width="${a * u}" height="${b * u}" fill="none" stroke="#d7301f" stroke-width="4"/>`;
+    $('br').innerHTML = `<svg viewBox="0 0 ${a * u + 16} ${b * u + 16}" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y);
+    $('spune').innerHTML = `Aria: ${b} rânduri a câte ${a} pătrățele de 1 cm², adică <strong>A = ${a} · ${b} = ${a * b} cm²</strong>. Perimetrul (conturul roșu): P = 2 · (${a} + ${b}) = ${2 * (a + b)} cm. Aria numără pătrățelele dinăuntru, perimetrul măsoară marginea.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); arata();
+}
+
+/* L35 „pe straturi”: un strat are L · l cuburi, iar h straturi au L · l · h */
+if (tip === 'straturi') {
+  const L = [2, 3, 4], l = [2, 3], h = [1, 2, 3]; let x = 1, y = 0, z = 1;
+  $('activ').innerHTML = `<h3>Cuburi pe straturi</h3>${alegeN('f1', 'Lungimea (cuburi)', L)}${alegeN('f2', 'Lățimea (cuburi)', l)}${alegeN('f3', 'Câte straturi (înălțimea)', h)}<div id="br"></div><p id="spune" aria-live="polite"></p>`;
+  const arata = () => { const a = L[x], b = l[y], c = h[z], u = 24, W = a * u + 24; let s = '';
+    for (let k = 0; k < c; k++) { for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) s += `<rect x="${8 + k * W + i * u}" y="${8 + j * u}" width="${u}" height="${u}" fill="${k === c - 1 ? '#f5c4bd' : '#b9cbff'}" stroke="#15171c" stroke-width="1.2"/>`;
+      s += `<text x="${8 + k * W + a * u / 2}" y="${b * u + 30}" text-anchor="middle" font-size="14">stratul ${k + 1}</text>`; }
+    $('br').innerHTML = `<svg viewBox="0 0 ${c * W} ${b * u + 40}" aria-hidden="true">${s}</svg>`; apasat('f1', x); apasat('f2', y); apasat('f3', z);
+    $('spune').innerHTML = `Un strat (văzut de sus) are ${a} · ${b} = ${a * b} cuburi. ${c === 1 ? 'Este un singur strat' : `Sunt ${c} straturi, unul peste altul`}: ${a * b} · ${c} = ${a * b * c} ${a * b * c >= 20 ? 'de ' : ''}cuburi. Dacă fiecare cub are muchia de 1 cm: <strong>V = ${a} · ${b} · ${c} = ${a * b * c} cm³</strong>.`; };
+  laClic('f1', i => { x = i; arata(); }); laClic('f2', i => { y = i; arata(); }); laClic('f3', i => { z = i; arata(); }); arata();
+}
+
 /* Exercițiile rezolvate: pașii apar unul câte unul (fără JavaScript se văd toți) */
 for (const r of document.querySelectorAll('.rezolvat')) {
   const li = [...r.querySelectorAll('.pas li')], urm = el('button', '', 'go'), tot = el('button', 'Arată tot'); let k = 0;

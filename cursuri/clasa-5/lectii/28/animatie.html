@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Punct, dreaptă, plan. Clasa a V-a</title>
+<meta name="claude:search" content="Animated vertical 9:16 math lesson in Romanian for fifth graders: parallel and intersecting lines, one line through two points, collinear points, and counting the lines through 20 points.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, punchy short-video explainer
+   IDEA a sheet of graph paper from a geometry notebook, drawn live with ruler and coloured pens
+   PICTURE the 9:16 stage itself: accurate isosceles triangles with coloured angle wedges, one scene per voiceover beat
+   COLOUR paper white with blue grid, black ink, red for the apex angle, blue for base angles, yellow highlighter; graphite surround
+   TYPE Lexend 800 for headlines and numbers, Lexend 400/600 for the panel
+   LAYOUT laptop: stage fills the height on the left, teleprompter panel right; phone: stage on top, panel below */
+:root{color-scheme:dark;--bg:#16171b;--panel:#1f2126;--line:#33363e;--ink:#eceef2;--soft:#a2a7b2;--red:#ef3b2c;--blue:#4d82ff;--yel:#ffd92e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip}
+.app{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;height:100%;padding:16px}
+.stagewrap{display:flex;align-items:center;justify-content:center;height:100%}
+#stage{display:block;height:100%;width:auto;aspect-ratio:9/16;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+#stage text{font-family:Lexend,system-ui,sans-serif;font-weight:800}
+.panel{display:flex;flex-direction:column;gap:18px;overflow:auto;max-width:640px;padding:8px 4px 24px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{color:var(--soft);margin:6px 0 0}
+.ctrl,.tog{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 16px Lexend,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--soft)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#play{background:var(--yel);color:#15171c;border-color:var(--yel);min-width:110px}
+.tog label{display:flex;gap:8px;align-items:center;min-height:44px;padding:0 6px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--yel)}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--yel)}
+.time{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:-10px}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.now span{color:var(--soft);font-size:14px}
+#vo{font-size:22px;line-height:1.4;margin:4px 0 0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ol button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;text-align:left;padding:10px 14px;font-weight:400;background:transparent}
+ol .ts{grid-row:span 2;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+ol b{font-weight:600}
+ol .v{color:var(--soft);font-size:14px}
+ol .on button{background:var(--panel);border-color:var(--yel)}
+.keys{color:var(--soft);font-size:14px;margin:0}
+#hint{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+#hint.show{opacity:1}
+body.rec .panel{display:none}
+body.rec .app{grid-template-columns:minmax(0,1fr);padding:0}
+body.rec #stage{border-radius:0;box-shadow:none}
+body.rec{cursor:none}
+@media(max-width:820px){html,body{height:auto}.app{grid-template-columns:minmax(0,1fr);height:auto}#stage{width:100%;height:auto}.panel{overflow:visible;max-width:none}}
+.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:draw .7s var(--d,0s) both ease-out}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s var(--d,0s) both cubic-bezier(.3,1.5,.5,1)}
+.rise{transform-box:fill-box;animation:rise .5s var(--d,0s) both ease-out}
+.fade{animation:fade .5s var(--d,0s) both}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes fade{from{opacity:0}}
+#stage.paused *{animation-play-state:paused!important}
+body.noanim #stage *{animation:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stagewrap">
+    <svg id="stage" viewBox="0 0 1080 1920" role="img" aria-label="Scena animată 9:16 a clipului">
+      <defs>
+        <pattern id="g" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#dfe8f4" stroke-width="2"/></pattern>
+        <pattern id="G" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M300 0H0V300" fill="none" stroke="#c6d6ec" stroke-width="3"/></pattern>
+        <pattern id="h" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#ef3b2c" fill-opacity=".12"/><path d="M0 0V24" stroke="#ef3b2c" stroke-opacity=".35" stroke-width="6"/></pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="#fdfdfb"/>
+      <rect width="1080" height="1920" fill="url(#g)"/>
+      <rect width="1080" height="1920" fill="url(#G)"/>
+      <g id="scene"></g>
+      <g id="safe" style="display:none" font-size="34" font-weight="600" fill="#b3261e">
+        <rect width="1080" height="220" fill="url(#h)"/><text x="540" y="125" text-anchor="middle">Interfață sus</text>
+        <rect y="1480" width="1080" height="440" fill="url(#h)"/><text x="540" y="1720" text-anchor="middle">Descriere, sunet, bara de jos</text>
+        <rect x="940" y="640" width="140" height="840" fill="url(#h)"/><text x="1010" y="1060" text-anchor="middle" transform="rotate(-90 1010 1060)">Butoane</text>
+        <rect x="60" y="1290" width="860" height="170" fill="#ffd92e" fill-opacity=".18" stroke="#c99a00" stroke-width="4" stroke-dasharray="16 12"/><text x="490" y="1388" text-anchor="middle" fill="#8a6a00">Bandă subtitrări</text>
+      </g>
+    </svg>
+  </div>
+  <aside class="panel">
+    <header>
+      <h1>Punct, dreaptă, plan</h1>
+      <p class="sub">Clip vertical 9:16. Pornește Mod înregistrare și filmează ecranul.</p>
+    </header>
+    <div class="ctrl">
+      <button id="play">Redă</button>
+      <button id="prev">Înapoi</button>
+      <button id="next">Înainte</button>
+      <button id="restart">De la capăt</button>
+    </div>
+    <div class="bar"><div id="fill"></div></div>
+    <div class="time"><span id="tm">0,0</span> din <span id="tot"></span> s</div>
+    <div class="now"><span>Voiceover acum</span><p id="vo"></p></div>
+    <div class="tog">
+      <label><input type="checkbox" id="safeT"> Safe zones</label>
+      <label><input type="checkbox" id="animT" checked> Animații</label>
+      <button id="rec">Mod înregistrare</button>
+    </div>
+    <ol id="list"></ol>
+    <p class="keys">Taste: Spațiu redă sau pune pauză, săgețile schimbă scena, R pornește de la capăt, S arată safe zones, H intră sau iese din Mod înregistrare.</p>
+  </aside>
+</div>
+<div id="hint">Apasă H sau Esc pentru ieșire</div>
+<script>
+{
+const C={ink:'#15171c',soft:'#7b818c',red:'#ef3b2c',blue:'#1a5cff',ok:'#12a150',yel:'#ffd92e'};
+const R=Math.PI/180,X=520;
+const f=v=>Math.round(v*10)/10;
+const P=p=>f(p[0])+' '+f(p[1]);
+const sp=(s,c)=>`<tspan fill="${c}">${s}</tspan>`;
+const tri=(cx,by,w,b)=>{const h=w/2*Math.tan(b*R);return{A:[cx,by-h],B:[cx-w/2,by],C:[cx+w/2,by]}};
+const txt=(x,y,s,o={})=>`<text class="${o.cls||'pop'}" style="--d:${o.d||0}s" x="${f(x)}" y="${f(y)}" text-anchor="${o.a||'middle'}" font-size="${o.size||56}" fill="${o.fill||C.ink}"${o.w?` data-w="${o.w}"`:''}${o.hl?' data-hl="1"':''}${o.weight?` font-weight="${o.weight}"`:''}>${s}</text>`;
+const poly=(t,d,o={})=>`<polygon class="draw" pathLength="1" style="--d:${d}s" points="${P(t.A)} ${P(t.B)} ${P(t.C)}" fill="${o.fill||'#ffffffb0'}" stroke="${o.stroke||C.ink}" stroke-width="${o.sw||10}" stroke-linejoin="round"/>`;
+const line=(a,b,d,o={})=>`<line class="draw" pathLength="1" style="--d:${d}s" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${o.c||C.ink}" stroke-width="${o.sw||10}" stroke-linecap="round"/>`;
+const tick=(Q,S,d)=>{const M=[(Q[0]+S[0])/2,(Q[1]+S[1])/2],dx=S[0]-Q[0],dy=S[1]-Q[1],l=Math.hypot(dx,dy),nx=-dy/l*26,ny=dx/l*26;return line([M[0]-nx,M[1]-ny],[M[0]+nx,M[1]+ny],d,{sw:8})};
+const ang=(V,Q,S,o)=>{
+  const a1=Math.atan2(Q[1]-V[1],Q[0]-V[0]),a2=Math.atan2(S[1]-V[1],S[0]-V[0]);
+  let dd=a2-a1;while(dd>Math.PI)dd-=2*Math.PI;while(dd<-Math.PI)dd+=2*Math.PI;
+  const r=o.r||70,s=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],e=[V[0]+r*Math.cos(a1+dd),V[1]+r*Math.sin(a1+dd)];
+  const sw=dd>0?1:0,m=a1+dd/2,dist=o.dist||r+60,L=[V[0]+dist*Math.cos(m),V[1]+dist*Math.sin(m)],d=o.d||0,size=o.size||52;
+  let out=`<path class="fade" style="--d:${d}s" d="M${P(V)} L${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)} Z" fill="${o.color}" fill-opacity=".2"/>`
+    +`<path class="draw" pathLength="1" style="--d:${d}s" d="M${P(s)} A${r} ${r} 0 0 ${sw} ${P(e)}" fill="none" stroke="${o.color}" stroke-width="8" stroke-linecap="round"/>`;
+  if(o.label)out+=txt(L[0],L[1]+size*.36,o.label,{size,fill:o.color,d:d+.25});
+  return out;
+};
+const pill=(s,c)=>{const w=s.length*26+96;return`<g class="fade"><rect x="${X-w/2}" y="238" width="${w}" height="76" rx="38" fill="${c}"/><text x="${X}" y="290" text-anchor="middle" font-size="40" fill="#fff" font-weight="600">${s}</text></g>`};
+const head=s=>txt(X,428,s,{size:84,w:800,d:.1,cls:'rise'});
+const eq=(y,s,d,o={})=>txt(X,y,s,{size:60,w:800,d,cls:'rise',...o});
+const check=(x,y,d)=>`<path class="draw" pathLength="1" style="--d:${d}s" d="M${x-40} ${y} L${x-12} ${y+30} L${x+42} ${y-36}" fill="none" stroke="${C.ok}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cross=(x,y,s,d)=>line([x-s,y-s],[x+s,y+s],d,{c:C.red,sw:18})+line([x+s,y-s],[x-s,y+s],d+.15,{c:C.red,sw:18});
+const all=(t,o)=>ang(t.A,t.B,t.C,o.A)+ang(t.B,t.C,t.A,o.B)+ang(t.C,t.A,t.B,o.C);
+
+// === SCENE: înlocuiește doar acest bloc. Fiecare scenă: e = secunda de final, name, vo = voiceover-ul exact, draw() = SVG.
+// Zona sigură: x 120–920 (axa X=520), y 230–1280. Repere: pill y 238–314, head y 428, desen 480–1060, ecuații 1100–1250.
+// Culori: C.red = elementul principal/căutat, C.blue = elementele date/egale, C.yel = marker concluzie (hl:1), C.soft = necunoscute.
+// Helperi: pill, head, txt, eq, poly, line, tick, ang, all, tri, check, cross, sp (tspan colorat). Întârzierile d sunt în secunde de la începutul scenei.
+// Helperi de lecție (din lecțiile 23–27): tag, arr, hq, strike, ring
+const tag=(x,y,s,c,d,o={})=>{const ls=[].concat(s),sz=o.size||50,w=o.w||Math.max(...ls.map(l=>l.length))*sz*.56+70,h=ls.length*sz*1.25+34;
+ return`<g class="pop" style="--d:${d}s"><rect x="${f(x-w/2)}" y="${f(y-h/2)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(h/2,40))}" fill="${c}"/>`+ls.map((l,i)=>`<text x="${f(x)}" y="${f(y-h/2+17+sz*1.25*(i+.5)+sz*.36)}" text-anchor="middle" font-size="${sz}" fill="${o.tc||'#fff'}" font-weight="600">${l}</text>`).join('')+'</g>'};
+const arr=(a,b,d,c=C.red,sw=10)=>{const t=Math.atan2(b[1]-a[1],b[0]-a[0]),k=30;return line(a,b,d,{c,sw})+line(b,[b[0]-k*Math.cos(t-.5),b[1]-k*Math.sin(t-.5)],d+.4,{c,sw})+line(b,[b[0]-k*Math.cos(t+.5),b[1]-k*Math.sin(t+.5)],d+.4,{c,sw})};
+const hq=(y,s,d,o={})=>eq(y,s,d,{w:740,hl:1,...o});
+const strike=(x1,x2,y,d)=>line([x1,y+14],[x2,y-14],d,{c:C.red,sw:12});
+const ring=(x,y,r,d,c=C.red)=>`<circle class="draw" pathLength="1" style="--d:${d}s" cx="${f(x)}" cy="${f(y)}" r="${r}" fill="none" stroke="${c}" stroke-width="7"/>`;
+// Helperi de geometrie (lecțiile 28–35). Desenele sunt la scară: u = pixeli pe centimetru, ales pe fiecare scenă.
+// pt: punct plin cu etichetă (o.lx, o.ly = deplasarea etichetei; o.c = culoarea)
+const pt=(x,y,lab,d,o={})=>`<circle class="pop" style="--d:${d}s" cx="${f(x)}" cy="${f(y)}" r="${o.r||13}" fill="${o.c||C.ink}"/>`+(lab?txt(x+(o.lx||0),y+(o.ly==null?-34:o.ly),lab,{size:o.size||52,d:d+.1,fill:o.c||C.ink}):'');
+// dsh: linie punctată; dr: dreaptă prelungită cu ext px dincolo de a și b
+const dsh=(a,b,d,o={})=>`<line class="fade" style="--d:${d}s" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${o.c||C.ink}" stroke-width="${o.sw||7}" stroke-dasharray="${o.da||'18 14'}" stroke-linecap="round"/>`;
+const dr=(a,b,ext,d,o={})=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),ux=dx/l*ext,uy=dy/l*ext;return line([a[0]-ux,a[1]-uy],[b[0]+ux,b[1]+uy],d,o)};
+// arc: săgeată curbă de la x1 la x2 pe linia y; h > 0 deasupra, h < 0 dedesubt; vârful la x2
+const arc=(x1,x2,y,h,d,c=C.red)=>{const m=(x1+x2)/2,t=Math.atan2(2*h,x2-m),k=24;
+ return`<path class="draw" pathLength="1" style="--d:${d}s" d="M${f(x1)} ${y} Q${f(m)} ${f(y-2*h)} ${f(x2)} ${y}" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`+line([x2,y],[x2-k*Math.cos(t-.5),y-k*Math.sin(t-.5)],d+.5,{c,sw:7})+line([x2,y],[x2-k*Math.cos(t+.5),y-k*Math.sin(t+.5)],d+.5,{c,sw:7})};
+// rect: dreptunghi desenat (o.fill, o.c, o.sw); grd: liniile unui caroiaj în dreptunghi, din step în step
+const rect=(x,y,w,h,d,o={})=>`<rect class="draw" pathLength="1" style="--d:${d}s" x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${o.fill||'none'}" stroke="${o.c||C.ink}" stroke-width="${o.sw||9}" stroke-linejoin="round"/>`;
+const grd=(x,y,w,h,step,d,o={})=>{let s=`<g class="fade" style="--d:${d}s" stroke="${o.c||'#9fb6d8'}" stroke-width="${o.sw||3}">`;for(let k=step;k<w-.5;k+=step)s+=`<line x1="${f(x+k)}" y1="${f(y)}" x2="${f(x+k)}" y2="${f(y+h)}"/>`;for(let k=step;k<h-.5;k+=step)s+=`<line x1="${f(x)}" y1="${f(y+k)}" x2="${f(x+w)}" y2="${f(y+k)}"/>`;return s+'</g>'};
+// rtxt: text rotit cu 90° (eticheta unei laturi verticale)
+const rtxt=(x,y,s,o={})=>`<g transform="rotate(-90 ${f(x)} ${f(y)})">${txt(x,y,s,o)}</g>`;
+// rul: riglă de la gradația 0 la max, cu u px pe cm; y = muchia de sus; ticks în jos, numerele dedesubt
+const rul=(x0,y,u,max,d,o={})=>{let s=`<rect class="fade" style="--d:${d}s" x="${f(x0-25)}" y="${y}" width="${f(max*u+50)}" height="${o.h||120}" rx="10" fill="#fff6d6" stroke="${C.ink}" stroke-width="5"/>`;
+ for(let k=0;k<=max*10;k++){const x=x0+k*u/10,L=k%10===0?40:k%5===0?28:15;if(u/10>=4||k%5===0)s+=`<line class="fade" style="--d:${d}s" x1="${f(x)}" y1="${y}" x2="${f(x)}" y2="${y+L}" stroke="${C.ink}" stroke-width="${k%10?2.5:4}"/>`;if(k%10===0)s+=txt(x,y+88,k/10,{size:o.size||42,d,cls:'fade',weight:600});}
+ return s};
+// unit: căsuța unei unități de măsură pe o scară (centru x, y)
+const unit=(x,y,s,d,o={})=>`<rect class="fade" style="--d:${d}s" x="${f(x-(o.w||110)/2)}" y="${y-42}" width="${o.w||110}" height="84" rx="14" fill="#fff" stroke="${C.ink}" stroke-width="6"/>`+txt(x,y+17,s,{size:o.size||48,d,cls:'fade'});
+// Lecția 28: 1 cm = 60 px, aliniat cu caroiajul foii; originea (0, 0) în (180, 1020), y în sus
+const g=(x,y)=>[180+60*x,1020-60*y];
+const foaie=d=>`<rect class="fade" style="--d:${d}s" x="120" y="720" width="480" height="360" fill="#ffffff" fill-opacity=".55" stroke="${C.soft}" stroke-width="5"/>`+grd(120,720,480,360,60,d,{c:'#b4c8e6',sw:2.5});
+const ab=(d1,d2)=>line(g(0,0),g(6,1),d1,{c:C.blue,sw:9})+txt(360,1052,'a',{size:52,d:d1+.3,fill:C.blue})+line(g(0,4),g(6,3),d2,{c:C.red,sw:9})+txt(360,790,'b',{size:52,d:d2+.3,fill:C.red});
+const S=[
+ {e:8.0,name:"Capcana",vo:"Zero desenează două drepte, a și b. Pe foaie nu se ating, așa că scrie: a paralelă cu b. E bine?",draw(){return pill('Capcana',C.ink)+head('Paralele?')+foaie(.3)+ab(1.6,2.4)+txt(X,1210,'a ∥ b ?',{size:100,d:5.8,fill:C.soft});}},
+ {e:17.0,name:"Prelungite",vo:"Nu. Pe foaie vezi doar o bucată din fiecare dreaptă. Prelungite, se întâlnesc în punctul P: sunt concurente.",draw(){const P=g(12,2);return pill('Prelungite',C.red)+head('Se întâlnesc în P')+foaie(0)+ab(0,0)+line(g(0,0),g(0,4),1.2,{c:C.soft,sw:6})+txt(195,915,'4 cm',{size:44,a:'start',d:1.4,fill:C.soft})+line(g(6,1),g(6,3),2.4,{c:C.soft,sw:6})+txt(555,915,'2 cm',{size:42,a:'start',d:2.6,fill:C.soft})+dsh(g(6,1),P,4.4,{c:C.blue})+dsh(g(6,3),P,4.4,{c:C.red})+pt(P[0],P[1],'P',5.4,{ly:-36})+txt(915,965,'0 cm',{size:42,a:'end',d:5.8,fill:C.soft})+hq(1200,'concurente',6.6,{size:96});}},
+ {e:28.2,name:"Concurente sau paralele",vo:"Două drepte distincte dintr-un plan sunt concurente dacă au exact un punct comun și paralele dacă nu au niciunul, oricât le-ai prelungi.",draw(){return pill('Două drepte',C.blue)+head('Concurente sau paralele')+line([150,640],[470,880],2.6,{c:C.blue,sw:8})+line([150,880],[470,640],2.8,{c:C.red,sw:8})+pt(310,760,'P',3.8,{ly:-52})+[['concurente:',990],['exact un',1050],['punct comun',1110]].map(([s,y])=>txt(310,y,s,{size:44,weight:600,d:4.4,fill:C.red})).join('')+line([570,700],[890,700],6.2,{c:C.red,sw:8})+line([570,820],[890,820],6.4,{c:C.blue,sw:8})+txt(880,680,'b',{size:46,d:6.6,fill:C.red})+txt(880,860,'a',{size:46,d:6.6,fill:C.blue})+dsh([610,700],[610,820],7.4,{c:C.soft,sw:5,da:'10 8'})+dsh([850,700],[850,820],7.6,{c:C.soft,sw:5,da:'10 8'})+txt(730,776,'2 cm',{size:44,d:7.6,fill:C.soft})+[['paralele:',990],['niciun',1050],['punct comun',1110]].map(([s,y])=>txt(730,y,s,{size:44,weight:600,d:8.2,fill:C.blue})).join('')+txt(730,1190,'a ∥ b',{size:56,d:8.4,fill:C.blue});}},
+ {e:33.5,name:"Două puncte",vo:"Prin două puncte distincte trece o dreaptă și numai una.",draw(){const A=[330,820],B=[630,820],L=[40,100,145].map(a=>[Math.cos(a*R),-Math.sin(a*R)]);return pill('Două puncte',C.blue)+head('O singură dreaptă')+L.map((v,i)=>line([A[0]-200*v[0],A[1]-200*v[1]],[A[0]+200*v[0],A[1]+200*v[1]],.6+i*.3,{c:C.soft,sw:6})).join('')+line([150,820],[890,820],1.8,{c:C.blue,sw:9})+pt(A[0],A[1],'A',.2,{lx:40,ly:72})+pt(B[0],B[1],'B',.3,{ly:-34})+txt(560,885,'5 cm',{size:44,d:1.0,fill:C.soft})+hq(1150,'o singură dreaptă AB',2.5,{size:76});}},
+ {e:43.0,name:"Coliniare",vo:"Prin trei puncte coliniare trece o singură dreaptă, nu trei. Coliniare înseamnă că o dreaptă le conține pe toate.",draw(){const A=[360,1150],B=[680,1150],C2=[520,950];return pill('Coliniare',C.red)+head('Trei puncte')+line([170,640],[870,640],2,{c:C.blue,sw:9})+pt(340,640,'A',.4)+pt(520,640,'B',.6)+pt(700,640,'C',.8)+txt(430,700,'3 cm',{size:42,d:1.2,fill:C.soft})+txt(610,700,'3 cm',{size:42,d:1.2,fill:C.soft})+hq(800,'coliniare: 1 dreaptă',6,{size:70})+dr(A,B,40,3.8,{sw:6})+dr(A,C2,40,4.1,{sw:6})+dr(B,C2,40,4.4,{sw:6})+pt(A[0],A[1],'A',3.6,{ly:64})+pt(B[0],B[1],'B',3.6,{ly:64})+pt(C2[0],C2[1],'C',3.6,{ly:-46})+txt(235,1020,'3 drepte',{size:52,d:5.1,fill:C.red});}},
+ {e:54.1,name:"20 de puncte",vo:"Dacă oricare trei sunt necoliniare, fiecare pereche dă altă dreaptă. Douăzeci de puncte: douăzeci ori nouăsprezece, trei sute optzeci.",draw(){const c=[520,820],r=250,Q=[...Array(20)].map((_,i)=>[c[0]+r*Math.cos((-90+18*i)*R),c[1]+r*Math.sin((-90+18*i)*R)]);return pill('Perechi',C.blue)+head('20 de puncte')+Q.slice(1).map((q,i)=>line(Q[0],q,i?5.1+i*.07:2.6,{c:i?C.blue:C.red,sw:4})).join('')+Q.map((q,i)=>pt(q[0],q[1],'',.4+i*.04,{r:12,c:i?C.ink:C.red})).join('')+txt(520,1150,'19 drepte',{size:52,d:6.6,fill:C.blue})+eq(1245,'20 · 19 = 380',7.6,{size:84});}},
+ {e:63.1,name:"De două ori",vo:"Dar fiecare dreaptă a fost numărată de două ori: A B și B A sunt aceeași. Împarți la doi: o sută nouăzeci.",draw(){return pill('De două ori',C.red)+head('Numărată de două ori')+line([240,700],[800,700],.4,{sw:8})+pt(240,700,'A',.4,{lx:-48,ly:18})+pt(800,700,'B',.4,{lx:48,ly:18})+arr([300,655],[740,655],1.6,C.blue,7)+arr([740,745],[300,745],2.4,C.blue,7)+eq(880,'AB = BA',3.6,{size:96})+hq(1050,'380 : 2 = 190',5.4,{size:110})+txt(X,1215,'n · (n − 1) : 2',{size:72,d:6.4,fill:C.blue});}},
+ {e:73.6,name:"Întrebarea finală",vo:"Acum tu: ai patru puncte. Trei sunt coliniare, iar al patrulea nu e pe dreapta lor. Câte drepte trec prin câte două dintre ele?",draw(){return pill('Acum tu',C.red)+head('Patru puncte')+pt(340,1000,'A',1.9,{ly:64})+pt(520,1000,'B',2.1,{ly:64})+pt(700,1000,'C',2.3,{ly:64})+txt(430,972,'3 cm',{size:42,d:2.6,fill:C.soft})+txt(610,972,'3 cm',{size:42,d:2.6,fill:C.soft})+pt(520,820,'D',3.5)+dsh([520,835],[520,985],3.8,{c:C.soft,sw:4,da:'8 8'})+txt(538,892,'3 cm',{size:42,a:'start',d:3.8,fill:C.soft})+hq(1180,'câte drepte? = ?',6.2,{size:96});}}
+];
+S.forEach((s,i)=>s.s=i?S[i-1].e:0);
+const TOTAL=S[S.length-1].e;document.getElementById("tot")&&(document.getElementById("tot").textContent=TOTAL);
+
+const $=q=>document.querySelector(q);
+const stage=$('#stage'),G=$('#scene'),list=$('#list'),vo=$('#vo'),tm=$('#tm'),fill=$('#fill'),playB=$('#play'),animT=$('#animT'),safeT=$('#safeT'),hint=$('#hint');
+const mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+list.innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><span class="ts">${mm(s.s)}</span><b>${s.name}</b><span class="v">${s.vo}</span></button></li>`).join('');
+let cur=-1,t=0,playing=false,last=performance.now();
+
+function post(){
+  for(const el of G.querySelectorAll('text[data-w]')){const max=+el.dataset.w,len=el.getComputedTextLength();if(len>max)el.setAttribute('font-size',f(+el.getAttribute('font-size')*max/len));}
+  for(const el of G.querySelectorAll('text[data-hl]')){const b=el.getBBox(),r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',b.x-22);r.setAttribute('y',b.y+b.height*.18);r.setAttribute('width',b.width+44);r.setAttribute('height',b.height*.78);r.setAttribute('rx',10);
+    r.setAttribute('fill',C.yel);r.setAttribute('class','fade');r.setAttribute('style',el.getAttribute('style'));r.setAttribute('transform',`rotate(-1.2 ${f(b.x+b.width/2)} ${f(b.y+b.height/2)})`);el.before(r);}
+}
+function render(i){
+  cur=i;stage.classList.remove('paused');G.innerHTML=S[i].draw();post();
+  vo.textContent=S[i].vo;
+  list.querySelectorAll('li').forEach((li,k)=>li.classList.toggle('on',k===i));
+}
+function setPlay(p){
+  if(p&&t>=TOTAL)t=0;
+  if(p&&(t===0||cur<0))render(0);
+  playing=p;stage.classList.toggle('paused',!p&&t>0&&t<TOTAL);
+  playB.textContent=p?'Pauză':'Redă';
+}
+function jump(i){i=Math.max(0,Math.min(S.length-1,i));t=S[i].s;render(i);}
+function idxAt(x){const i=S.findIndex(s=>x<s.e);return i<0?S.length-1:i;}
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){t=Math.min(TOTAL,t+dt);const i=idxAt(t);if(i!==cur)render(i);if(t>=TOTAL)setPlay(false);}
+  fill.style.width=(t/TOTAL*100)+'%';tm.textContent=t.toFixed(1).replace('.',',');
+  requestAnimationFrame(loop);
+}
+function rec(on){
+  document.body.classList.toggle('rec',on);
+  if(on){hint.classList.add('show');setTimeout(()=>hint.classList.remove('show'),2500);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+  else if(document.fullscreenElement){document.exitFullscreen().catch(()=>{})}
+}
+playB.addEventListener('click',()=>setPlay(!playing));
+$('#prev').addEventListener('click',()=>jump(cur-1));
+$('#next').addEventListener('click',()=>jump(cur+1));
+$('#restart').addEventListener('click',()=>{t=0;render(0);setPlay(true);});
+$('#rec').addEventListener('click',()=>rec(true));
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(+b.dataset.i);});
+safeT.addEventListener('change',()=>{$('#safe').style.display=safeT.checked?'':'none';});
+animT.addEventListener('change',()=>document.body.classList.toggle('noanim',!animT.checked));
+document.addEventListener('keydown',e=>{
+  const tag=e.target.tagName;
+  if(e.key===' '&&tag!=='BUTTON'&&tag!=='INPUT'){e.preventDefault();setPlay(!playing);}
+  else if(e.key==='ArrowRight')jump(cur+1);
+  else if(e.key==='ArrowLeft')jump(cur-1);
+  else if(e.key==='r'||e.key==='R'){t=0;render(0);setPlay(true);}
+  else if(e.key==='s'||e.key==='S'){safeT.checked=!safeT.checked;safeT.dispatchEvent(new Event('change'));}
+  else if(e.key==='h'||e.key==='H')rec(!document.body.classList.contains('rec'));
+  else if(e.key==='Escape')rec(false);
+});
+window.clip={total:TOTAL,scenes:S.map(s=>({s:s.s,e:s.e,name:s.name,vo:s.vo})),render:i=>{playing=false;document.body.classList.remove('noanim');render(i);}};
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches){animT.checked=false;document.body.classList.add('noanim');}}catch(e){}
+const start=()=>{if(cur<0)render(0);requestAnimationFrame(loop);};
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(start);
+}
+</script>
+</body>
+</html>

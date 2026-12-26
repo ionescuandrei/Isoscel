@@ -1,7 +1,31 @@
-# Audit matematic: Lecția 30, Unghiuri și măsurarea lor (runda 2, 2026-12-26)
+# Audit matematic: Lecția 30, Unghiuri și măsurarea lor, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 30` (lungimea fiecărei scene din coloana Voce, comparată cu runda 1), `node av28-calc.mjs`, `node av28-supr.mjs`.
+- Sc. 7, Voce: „Colțul foii are nouăzeci de grade. Vârful în colț, o margine pe o latură: cealaltă latură sub foaie, ascuțit; pe margine, drept; în afară, obtuz.” = textul cerut, caracter cu caracter ✔ (145 de caractere). Cele trei cazuri sunt acum distincte și complete pentru unghiurile mai mici decât alungitul, ca în caiet („ascuțit, drept sau obtuz”) ✔.
+- Sc. 7, Ce se vede: OB la 50° (sub foaie, ascuțit), la 90° (pe cealaltă margine, drept), la 130° (în afara foii, obtuz) = vocea ✔. 50 < 90 < 130 < 180 ✔.
+- Sc. 7 nu dă răspunsul de la sc. 8: arată 90° ca drept, nu 60° ✔.
+- Restul scenelor: lungimile 84, 113, 89, 114, 124, 126, 123 sunt identice cu runda 1, deci textul lor e cel deja verificat (40° < 115°; 180° − 25° = 155°; felurile unghiurilor; 26° + 51° = 77°; 150° − 90° = 60°) ✔.
+
+## Video: lungimea vocii
+- 918 caractere (84, 113, 89, 114, 124, 126, 145, 123): în 750–920 ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 7: „în afară, obtuz” nu acoperă alungitul (180°); acesta se recunoaște direct, iar caietul folosește colțul foii doar pentru ascuțit/drept/obtuz. Acceptabil (la fel ca în runda 1).
+
+## Video: răspunsul la întrebarea de final
+∢COB = 150° − 90° = 60° (ascuțit). Răspuns unic; nu apare în voce, pe ecran, în lecție, în activitatea `raportor` sau în test.
+
+## Video, runda 1 (pe scurt)
+RESPINS, cu o corectură: sc. 7 nu avea cazul drept („sub foaie, ascuțit; în afara foii, obtuz”). Corectura e aplicată exact în runda 2 (mai sus).
+
 ## Istoric
+- Video, runda 1 (2026-12-26): RESPINS, cu 1 corectură (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 30, Unghiuri și măsurarea lor (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
+
 - Runda 1: RESPINS. Figura `taiat` desena mereu 43°, iar în activitate eticheta B ieșea din desen la 90°.
 - Runda 2: ambele corecturi sunt rezolvate. Au fost preluate și observațiile 2 și 5. Calculele, cheile și pașii nu s-au schimbat și rămân corecte.
 

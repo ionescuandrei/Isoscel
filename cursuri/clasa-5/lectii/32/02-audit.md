@@ -1,5 +1,30 @@
-# Audit matematic: Lecția 32, Figuri congruente și axa de simetrie (runda 2, 2026-12-26)
+# Audit matematic: Lecția 32, Figuri congruente și axa de simetrie, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 32` (lungimea fiecărei scene din coloana Voce, comparată cu runda 1), `node av28-calc.mjs`, `node av28-supr.mjs`.
+- Sc. 1, Ce se vede: A(0, 0) stânga jos, B(8, 0), C(8, 4), D(0, 4), diagonala AC din stânga jos în dreapta sus = textul cerut ✔.
+- Sc. 2, Ce se vede: reflexia lui D(0, 4) față de AC (y = x/2) este D′(3,2; −2,4), sub AB ✔; CD′ taie AB la x = 5, deci triunghiul îndoit acoperă pe AB doar 0–5 cm și B(8, 0) rămâne neacoperit ✔ (`node av28-calc.mjs` → D′ [3.2, −2.4], x = 5).
+- Desenul e acum unic determinat și consecvent cu vocea („ies două colțuri în afară”: D′ iese din dreptunghi, B rămâne descoperit) ✔. Vocea e neschimbată.
+- Vocea: lungimile pe scene (123, 102, 113, 101, 110, 135, 99, 124) sunt identice cu runda 1, deci textul e cel deja verificat (axa prin mijloacele laturilor lungi; congruența; simetricul pe caroiaj; cifra 3 cu o axă) ✔.
+
+## Video: lungimea vocii
+- 907 caractere (123, 102, 113, 101, 110, 135, 99, 124): în 750–920 ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 2, „ies două colțuri în afară”: formularea caietului și a rezolvatului 2; desenul arată exact cele două colțuri (D′ și B). Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+1 axă, orizontală, prin punctul în care se ating semicercurile. Răspuns unic; nu apare în voce, pe ecran, în lecție, în activitatea `oglinda` sau în test.
+
+## Video, runda 1 (pe scurt)
+RESPINS, cu o corectură: în sc. 1–2 nu era precizată diagonala, iar „colțul din dreapta jos rămâne neacoperit” era adevărat doar pentru diagonala AC. Corectura e aplicată exact în runda 2 (mai sus).
+
+## Istoric
+- Video, runda 1 (2026-12-26): RESPINS, cu 1 corectură (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 32, Figuri congruente și axa de simetrie (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
 
 ## Pe scurt
 Ambele corecturi obligatorii din runda 1 sunt rezolvate. Noile variante (ex. 4 v2, ex. 5 v2) sunt corecte matematic, cu toate cheile explicate. În Chrome, la 390 și 900 px, nu există nicio abatere și nicio eroare.

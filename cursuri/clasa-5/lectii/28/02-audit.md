@@ -1,7 +1,37 @@
-# Audit matematic: Lecția 28, Punct, dreaptă, plan (runda 2, 2026-12-26)
+# Audit matematic: Lecția 28, Punct, dreaptă, plan, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 28 … 35` (suma coloanei Voce), `node av28-calc.mjs` (toate calculele de mai jos) și `node av28-supr.mjs <tipare>` (căutare în `lectii/28–35/lectie.mjs`, `pagini/28–35.html`, `pagini/lectie.js`, `fise/caiet-clasa-5/cap4.mjs`, `teste/geometrie/test.mjs`). Clipurile 001, 002, 003, 008: întrebările lor deschise (isoscelul cu 90°, triunghiul 3, 4, 7, rombul, perimetrul isoscelului) nu apar în niciun scenariu ✔.
+- Sc. 1–2: a prin (0, 0) și (6, 1), pantă 1/6; b prin (0, 4) și (6, 3), pantă −1/6. Intersecția: x/6 = 4 − x/6 → x = 12, y = 2, deci P(12, 2) ✔. Golul vertical: 4 cm la x = 0, 2 cm la x = 6, 0 în P ✔. Desenabil: 12 cm pe orizontală.
+- Capcana („nu se ating pe foaie, deci paralele”) e cea din caiet și e corectată explicit în sc. 2 ✔.
+- Sc. 3: „Două drepte distincte dintr-un plan sunt concurente dacă au exact un punct comun și paralele dacă nu au niciunul” = definiția din caiet ✔.
+- Sc. 4: „Prin două puncte distincte trece o dreaptă și numai una” = regula din caiet ✔. Sc. 5: coliniare = „o dreaptă le conține pe toate” ✔.
+- Sc. 6–7: 20 de puncte pe un cerc (oricare trei necoliniare ✔); 20 · 19 = 380, 380 : 2 = 190 ✔; n · (n − 1) : 2 ✔. Ipoteza „oricare trei necoliniare” e rostită înainte de calcul ✔.
+
+## Video: lungimea vocii
+- 876 de caractere (96, 108, 136, 56, 113, 134, 106, 127): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Sc. 8: A, B, C coliniari la câte 3 cm, D la 3 cm deasupra lui B. D nu e pe dreapta ABC, iar orice pereche din A, B, C dă aceeași dreaptă, deci nicio altă dreaptă nu trece prin trei puncte ✔.
+- Genul: „trei sute optzeci”, „o sută nouăzeci”, „douăzeci de puncte” ✔.
+- Răspunsul 4 (și tipul „3 coliniare + 1”) nu apare în rezolvate (4 puncte oricare trei necoliniare → 6), exerciții (9 → 36, 10 → 45), activitatea `drepte` (n = 2…6, oricare trei necoliniare: 1, 3, 6, 10, 15), caiet (jocul cu 4, 5, 6 puncte; ex. cu 3 drepte) sau test (11 → 55, 14 → 91, 12 → 66) ✔. 190 apare doar în coordonate SVG ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „oricât le-ai prelungi” (sc. 3): dreptele sunt deja nemărginite; e formularea caietului („oricât le-am prelungi”) și se referă la desen. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+4 drepte: dreapta ABC (una singură pentru cei trei coliniari) și DA, DB, DC. Răspuns unic; nu apare în voce sau pe ecran.
+
+## Video: observații (nu blochează)
+1. Sc. 5 arată alăturat „necoliniare: 3 drepte”, ceea ce ajută la sc. 8 fără să dea răspunsul. Nu blochează.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 28, Punct, dreaptă, plan (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
+
 - Runda 1: RESPINS, cu 3 corecturi, toate de același tip. Matematica e corectă peste tot. Problema e că răspunsurile apar deja pe pagină. (1) La ex. 4 v1 și v2, activitatea „Câte drepte?” afișează răspunsurile pentru n = 5 și n = 6, iar jocul din caiet le dă și el. (2) Ex. 3 v2 e exercițiul 6 din caiet. (3) Ex. 3 v1 e rezolvatul 3, doar cu alte litere.
 - Runda 2: APROBAT. Toate cele 3 corecturi sunt aplicate, la fel observațiile 1–5 și 8. Observația 6 rămâne la decizia utilizatorului.
 

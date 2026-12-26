@@ -1,4 +1,4 @@
-// Lecția 29, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 2); aici stau exercițiile.
+// Lecția 29. Teoria și capcana vin din caiet (cap4.mjs, lecția 2); aici stau exercițiile.
 // Formatul: vezi lectii/20–28. La 'num', răspunsul se scrie cu virgulă (r cu punct: '8.5'). Activitatea: „Pe riglă” (A la 0–3 cm, B la 6, 8 sau 10 cm).
 // Numerele exercițiilor nu apar în caiet (cap4, lecția 2), în activitate sau în rezolvate.
 import { svg, T, fig, RED, BLUE, GREY } from '../../../../fise/caiet-clasa-5/motor.mjs';
@@ -10,7 +10,7 @@ const rigla = (a, b) => { const X = v => 16 + v * 30; let s = '<rect x="6" y="50
   for (let k = 0; k <= 24; k++) s += ln(`M${X(k / 2)} 50v${k % 2 ? 9 : 16}`, '#15171c', k % 2 ? 1.2 : 2) + (k % 2 ? '' : T(X(k / 2), 86, k / 2, 'font-size="13"'));
   return svg(400, 100, s + ln(`M${X(a)} 28H${X(b)}`, BLUE, 4) + pt(X(a), 28, 'A') + pt(X(b), 28, 'B') + ln(`M${X(a)} 32V50M${X(b)} 32V50`, GREY, 1.5), 100); };
 export default {
-  nr: 29, cap: 3, idx: 1, activ: 'rigla', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 29, cap: 3, idx: 1, activ: 'rigla', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: segmentul', lectie: 28, p: [
     'Segmentul AB are două capete, A și B. Spre deosebire de dreaptă, el se oprește: de aceea îi putem măsura lungimea.',
     'Dacă A, B, C sunt pe o dreaptă, în această ordine, segmentul AC este format din AB și BC, puse cap la cap.'],

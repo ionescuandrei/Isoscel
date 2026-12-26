@@ -1,11 +1,11 @@
-// Lecția 34, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 7); aici stau exercițiile.
+// Lecția 34. Teoria și capcana vin din caiet (cap4.mjs, lecția 7); aici stau exercițiile.
 // Formatul: vezi lectii/20–33. Activitatea: „Numărăm pătrățele” (L = 3–6 cm, l = 2–3 cm: aria și perimetrul).
 // Numerele exercițiilor nu apar în caiet (cap4, lecția 7), în activitate sau în rezolvate. Figurile în L sunt la scară (1 cm = 20 px).
 import { svg, T, fig } from '../../../../fise/caiet-clasa-5/motor.mjs';
 const rect = (w, h, a, b, f = '#cfe0ff') => svg(w + 80, h + 34, `<rect x="6" y="6" width="${w}" height="${h}" fill="${f}" stroke="#15171c" stroke-width="2.6"/>` + T(6 + w / 2, h + 26, a) + `<text x="${w + 14}" y="${h / 2 + 10}">${b}</text>`);
 const figL = (d, et, h = 190) => svg(260, h, `<path d="${d}" fill="#cfe0ff" stroke="#15171c" stroke-width="2.6"/>` + et.map(([x, y, t]) => `<text x="${x}" y="${y}" text-anchor="middle">${t}</text>`).join(''), 65);
 export default {
-  nr: 34, cap: 3, idx: 6, activ: 'patratele', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 34, cap: 3, idx: 6, activ: 'patratele', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: pătratul unui număr', lectie: 5, p: [
     'Pătratul unui număr este numărul înmulțit cu el însuși: 7² = 7 · 7 = 49.',
     'Nu îl confunda cu dublul: 7² nu este 7 · 2 = 14.'],

@@ -1,7 +1,38 @@
-# Audit matematic: Lecția 29, Segmente, mijloc, simetric (runda 2, 2026-12-26)
+# Audit matematic: Lecția 29, Segmente, mijloc, simetric, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 28 … 35` (suma coloanei Voce), `node av28-calc.mjs` (toate calculele de mai jos) și `node av28-supr.mjs <tipare>` (căutare în `lectii/28–35/lectie.mjs`, `pagini/28–35.html`, `pagini/lectie.js`, `fise/caiet-clasa-5/cap4.mjs`, `teste/geometrie/test.mjs`). Clipurile 001, 002, 003, 008: întrebările lor deschise (isoscelul cu 90°, triunghiul 3, 4, 7, rombul, perimetrul isoscelului) nu apar în niciun scenariu ✔.
+- Sc. 1: A(0, 0), B(8, 0), M(4, 3): MA = √(4² + 3²) = 5, MB = 5, AB = 8 ✔ (desenabil la scară, triunghiul 3-4-5).
+- Sc. 2: 5 + 5 = 10 ≠ 8 ✔. Capcana (AM = MB fără M pe segment) e cea din caiet și e corectată explicit ✔.
+- Sc. 3: mijlocul = punctul M de pe segment cu AM = MB; AM = AB : 2 = 4 cm ✔ (regula din caiet).
+- Sc. 4–5: 9 − 4 = 5 cm; 5 : 2 = 2,5; 4 + 2,5 = 6,5 ✔.
+- Sc. 6: simetricul lui A față de O = punctul B cu O mijlocul lui AB ✔ (definiția din caiet; nu se confundă cu mijlocul). Sc. 7: 2 · 2,4 = 4,8 ✔.
+
+## Video: lungimea vocii
+- 873 de caractere (122, 94, 119, 111, 97, 122, 91, 117): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Sc. 8: B = 2 · 7 − 2 = 12; rigla din „Ce se vede” merge până la 15 cm, deci B încape ✔.
+- Genul: „doi virgulă cinci centimetri”, „doi virgulă patru centimetri”, „cinci centimetri” ✔.
+- Tipul „A la gradația 2, M la 7, unde e B?” nu apare în lecție, caiet sau test ✔. Activitatea `rigla` (A ∈ {0, 1, 2, 3}, B ∈ {6, 8, 10}) nu are gradația 12 și niciun mijloc la 7 ✔. Sc. 4–5 (4 și 9) diferă de rezolvatul 1 (1 și 10,5) și de caiet (2 și 9,5) ✔.
+- 12 apare în caiet ca răspuns la altă problemă (AD = 18 cm, AC = 12 cm) și în test ca pas intermediar (AC = 3 + 9 = 12 cm). Alte întrebări; nu blochează.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 2 sare peste premisa „dacă M ar fi pe segment, MA + MB = AB”; rezolvatul 5 o spune. Sensul rămâne clar.
+
+## Video: răspunsul la întrebarea de final
+B la gradația 12 (AM = 7 − 2 = 5 cm, MB = 5 cm, 7 + 5 = 12). Răspuns unic; nu apare în voce sau pe ecran.
+
+## Video: observații (nu blochează)
+1. Litera M numește în sc. 1–2 punctul din afara segmentului, iar în sc. 3 mijlocul M(4, 0). Pe ecran, M(4, 3) ar putea purta altă literă (P, ca în rezolvatul 5), ca să nu pară că același punct coboară. Nu blochează.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 29, Segmente, mijloc, simetric (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
+
 - Runda 1: RESPINS, cu 3 corecturi: rigla nedesenată în rezolvatul 1, explicația falsă a cheilor 2,75 / 3,75 la ex. 3 și figura rezolvatului 5 care nu era la scară.
 - Runda 2: toate cele 3 corecturi sunt rezolvate. Au fost preluate și observațiile 1, 3, 4 și 5. Valorile noi sunt corecte și nu se suprapun cu nimic.
 

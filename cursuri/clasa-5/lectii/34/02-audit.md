@@ -1,5 +1,36 @@
-# Audit matematic: Lecția 34, Arii (runda 2, 2026-12-26)
+# Audit matematic: Lecția 34, Arii, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 28 … 35` (suma coloanei Voce), `node av28-calc.mjs` (toate calculele de mai jos) și `node av28-supr.mjs <tipare>` (căutare în `lectii/28–35/lectie.mjs`, `pagini/28–35.html`, `pagini/lectie.js`, `fise/caiet-clasa-5/cap4.mjs`, `teste/geometrie/test.mjs`). Clipurile 001, 002, 003, 008: întrebările lor deschise (isoscelul cu 90°, triunghiul 3, 4, 7, rombul, perimetrul isoscelului) nu apar în niciun scenariu ✔.
+- Sc. 1–2: 100 · 100 = 10 000; 1 m² = 10 000 cm² ✔. Capcana e cea din caiet și e corectată explicit ✔.
+- Sc. 3: aria = câte pătrățele de o unitate; A = L · l în aceeași unitate ✔ (caietul). Arie și perimetru nu se amestecă nicăieri ✔.
+- Sc. 4: 8 · 3,5 = 28 cm² ✔ (3 rânduri întregi și unul de jumătăți). Sc. 5: 14 · 14 = 196 m² ✔.
+- Sc. 6: 1 dm² = 10 · 10 = 100 cm² ✔. Sc. 7: cm² → dm² → m², două trepte; 50 000 : 10 000 = 5 ✔.
+- Sc. 8: 10 000 : (20 · 20) = 25, și (100 : 20)² = 5 · 5 = 25 ✔; plăcile încap exact (100 se împarte la 20) ✔.
+
+## Video: lungimea vocii
+- 899 de caractere (114, 118, 121, 107, 96, 122, 103, 118): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Genul: „douăzeci și opt de centimetri pătrați”, „o sută nouăzeci și șase de metri pătrați”, „zece mii de centimetri pătrați”, „cincizeci de mii” ✔.
+- Plăcile de 20 cm pe 1 m² nu apar în lecție, caiet (plăci de 50 cm pe o podea de 4 m × 3 m → 48) sau test ✔. Activitatea `patratele` (3–6 × 2–3) dă arii și perimetre între 6 și 18, fără 25 ✔.
+- 25 apare în pregătire ca 5² = 5 · 5 = 25 (exercițiu de calcul, nu de arie) și în test ca dimensiune (25 m × 16 m). Alte întrebări; nu blochează.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 5: „paisprezece metri dau…” presupune „latura de”; ecranul o scrie. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+25 de plăci (5 rânduri a câte 5, sau 10 000 cm² : 400 cm²). Răspuns unic; nu apare în voce sau pe ecran.
+
+## Video: observații (nu blochează)
+1. Sc. 8 seamănă ca tip cu exercițiul cu plăci din caiet (alte numere, alt răspuns). Nu blochează.
+
+## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 34, Arii (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
 
 ## Rezumat
 Corectura obligatorie din runda 1 e rezolvată: eticheta „3 cm” de la ex. 5 v1 nu mai atinge figura. Au fost preluate și observațiile 1 și 2. Matematica era corectă din runda 1 și a rămas neschimbată. În browser nu am găsit nicio eroare.

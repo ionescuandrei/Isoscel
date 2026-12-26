@@ -1,4 +1,4 @@
-// Lecția 30, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 3); aici stau exercițiile.
+// Lecția 30. Teoria și capcana vin din caiet (cap4.mjs, lecția 3); aici stau exercițiile.
 // Formatul: vezi lectii/20–29. Activitatea: „Raportorul” (20°, 50°, 90°, 120°, 160°, 180°).
 // Numerele exercițiilor nu apar în caiet (cap4, lecția 3), în activitate sau în rezolvate.
 import { svg, T, fig, angle, RED, BLUE, GREY } from '../../../../fise/caiet-clasa-5/motor.mjs';
@@ -11,7 +11,7 @@ const taiat = (a, b, x, y) => { const P = (g, r) => [160 + r * Math.cos(g * Math
   const [cx, cy] = P(a, 112), [bx, by] = P(a + b, 112), lit = (g, l) => { const [u, v] = P(g, 126); return T(u, v + 6, l); }, mas = (g, t, c) => { const [u, v] = P(g, 72); return T(u, v + 6, t, `fill="${c}"`); };
   return svg(320, 160, ln(`M160 140H272M160 140L${cx} ${cy}M160 140L${bx} ${by}`) + pt(160, 140, 'O', 0, 18) + lit(0, 'A') + lit(a, 'C') + lit(a + b, 'B') + mas(a / 2, x, BLUE) + mas(a + b / 2, y, RED), 85); };
 export default {
-  nr: 30, cap: 3, idx: 2, activ: 'raportor', video: false, teorie: { intro: [0, 1, 2], regula: 3 },
+  nr: 30, cap: 3, idx: 2, activ: 'raportor', teorie: { intro: [0, 1, 2], regula: 3 },
   pregatire: { t: 'Ce trebuie să știi deja: semidreapta', lectie: 28, p: [
     'Semidreapta OM pornește din punctul O, numit **originea** ei, și trece prin M. În cealaltă parte continuă la nesfârșit.',
     'Două semidrepte pot avea aceeași origine: OA și OB pornesc amândouă din O.'],

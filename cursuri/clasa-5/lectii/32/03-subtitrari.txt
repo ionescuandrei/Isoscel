@@ -1,0 +1,48 @@
+Zero spune:
+diagonala unui dreptunghi
+de opt centimetri pe patru
+îl taie în jumătăți egale,
+deci e axă de simetrie.
+E bine?
+Nu.
+Cele două triunghiuri
+sunt congruente,
+dar prin îndoire
+nu se suprapun:
+ies două colțuri în afară.
+O dreaptă
+e axă de simetrie
+a unei figuri dacă,
+îndoind figura
+de-a lungul ei,
+cele două părți
+se suprapun exact.
+O axă a lui
+e dreapta prin mijloacele
+laturilor lungi:
+îndoit pe ea,
+dreptunghiul
+se suprapune exact.
+Două figuri
+sunt congruente
+dacă se suprapun perfect.
+Le poți muta,
+roti sau întoarce,
+dar nu le poți întinde.
+Simetricul unui pătrățel
+e pe același rând,
+de cealaltă parte a axei,
+la aceeași distanță:
+patru pătrățele în stânga,
+patru în dreapta.
+Așa, simetricul
+unei figuri față de o axă
+este congruent cu ea:
+cele două se suprapun
+prin îndoire.
+Acum tu:
+cifra trei e desenată din
+două semicercuri egale,
+unul peste altul,
+deschise spre stânga.
+Câte axe de simetrie are?

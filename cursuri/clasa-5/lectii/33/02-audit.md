@@ -1,5 +1,35 @@
-# Audit matematic: Lecția 33, Lungimi și perimetre (runda 2, 2026-12-26)
+# Audit matematic: Lecția 33, Lungimi și perimetre, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 28 … 35` (suma coloanei Voce), `node av28-calc.mjs` (toate calculele de mai jos) și `node av28-supr.mjs <tipare>` (căutare în `lectii/28–35/lectie.mjs`, `pagini/28–35.html`, `pagini/lectie.js`, `fise/caiet-clasa-5/cap4.mjs`, `teste/geometrie/test.mjs`). Clipurile 001, 002, 003, 008: întrebările lor deschise (isoscelul cu 90°, triunghiul 3, 4, 7, rombul, perimetrul isoscelului) nu apar în niciun scenariu ✔.
+- Sc. 1–2: 5 m = 500 cm; 500 + 20 = 520 cm = 5,2 m ✔. Capcana (unități diferite adunate) e cea din caiet (2 m + 30 cm = 32) și e corectată explicit ✔.
+- Sc. 3: scara km … mm, câte 10 pe treaptă, înmulțire spre unitățile mai mici ✔.
+- Sc. 4: m → mm, trei trepte; 1,7 · 1 000 = 1 700 ✔. Sc. 5: 2 400 : 1 000 = 2,4 ✔.
+- Sc. 6: P = 2 · (11 + 4,5) = 2 · 15,5 = 31 cm ✔. Sc. 7: 4 · 2,5 = 10 cm ✔.
+- Sc. 8: 1 m = 100 cm; P = 2 · (100 + 65) = 330 cm ✔.
+
+## Video: lungimea vocii
+- 907 caractere (83, 122, 116, 101, 87, 167, 110, 121): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Genul: „douăzeci de centimetri”, „o mie șapte sute de milimetri”, „două mii patru sute de milimetri”, „treizeci și unu de centimetri”, „șaizeci și cinci de centimetri” ✔.
+- 330 și „65 cm” nu apar în lecție, pagină, caiet, activitatea `scara` (2,5 m, 47 cm, 1,2 km) sau test ✔ (330 doar ca coordonată SVG în pagina 29). Sc. 6–7 diferă de rezolvatul 4 (14 × 9,5), ex. 4 (12 × 7,5; 16 × 5,5), caiet (pătrat 6,5; 9 × 4; 25 × 18,5) ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 6 rostește doar „doi ori cincisprezece virgulă cinci”, fără „unsprezece plus patru virgulă cinci”; pasul e pe ecran. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+P = 2 · (100 + 65) = 330 cm. Răspuns unic; nu apare în voce sau pe ecran.
+
+## Video: observații (nu blochează)
+1. Sc. 7: „dă zece” fără unitate în voce; ecranul are „10 cm”. Nu blochează.
+
+## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 33, Lungimi și perimetre (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
 
 ## Pe scurt
 Ambele corecturi obligatorii din runda 1 sunt rezolvate, iar două observații au fost preluate: desenele la scară și cheile 90 și 88 fără „aria”. Toate cele 21 de combinații ale activității au număr, sens și formulare corecte. În Chrome, la 390 și 900 px, nu există nicio abatere și nicio eroare.

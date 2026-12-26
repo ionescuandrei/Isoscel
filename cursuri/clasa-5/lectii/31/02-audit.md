@@ -1,7 +1,32 @@
-# Audit matematic: Lecția 31, Grade și minute (runda 2, 2026-12-26)
+# Audit matematic: Lecția 31, Grade și minute, video.md (runda 1 a video-ului, 2026-12-26)
 VERDICT: APROBAT
 
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 1: calcule verificate
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 28 … 35` (suma coloanei Voce), `node av28-calc.mjs` (toate calculele de mai jos) și `node av28-supr.mjs <tipare>` (căutare în `lectii/28–35/lectie.mjs`, `pagini/28–35.html`, `pagini/lectie.js`, `fise/caiet-clasa-5/cap4.mjs`, `teste/geometrie/test.mjs`). Clipurile 001, 002, 003, 008: întrebările lor deschise (isoscelul cu 90°, triunghiul 3, 4, 7, rombul, perimetrul isoscelului) nu apar în niciun scenariu ✔.
+- Sc. 1–2: 30°40′ + 35′ = 30°75′; 75′ = 60′ + 15′ = 1°15′; 30°75′ = 31°15′ ✔. Greșeala lui Zero (31°, minutele rămase pierdute) e chiar capcana caietului (19°80′ = 20°) și cheia `63°` de la ex. 3 ✔; corectată explicit ✔.
+- Sc. 3: 1° = 60′ ✔. Sc. 4: 60′ : 2 = 30′, 2,5° = 2°30′, nu 2°50′ ✔.
+- Sc. 5–6: 10′ < 40′ → 80°10′ = 79°70′; 79°70′ − 25°40′ = 54°30′ ✔ (în minute: 4 810 − 1 540 = 3 270 = 54 · 60 + 30).
+- Sc. 8: 19°45′ + 26°40′ = 45°85′ = 46°25′ ✔.
+
+## Video: lungimea vocii
+- 906 caractere (124, 120, 114, 114, 145, 113, 54, 122): în 750–920 ✔.
+
+## Video: condiții, terminologie, suprapuneri
+- Genul: „treizeci și unu de grade”, „un grad și cincisprezece minute”, „două grade și jumătate”, „două grade și treizeci de minute”, „nouăsprezece grade” ✔.
+- 46°25′ nu apare nicăieri (lecție, pagină, caiet, test) ✔. 85′ apare doar ca variantă greșită la itemul 2 din test (3°25′ = 205′), altă întrebare ✔. Activitatea `minute` (70′, 95′, 125′, 150′, 185′) nu are 85′ ✔. Sc. 5 diferă de rezolvatul 4 (60° − 23°40′), de ex. 4 (90° − 34°25′, 70°15′ − 28°40′) și de caiet (50°10′ − 18°40′) ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- Sc. 4 seamănă cu ideea rezolvatului 5 (12°30′, nu 12°50′), cu alte numere. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+45°85′ = 46°25′. Răspuns unic; nu apare în voce sau pe ecran.
+
 ## Istoric
+- Video, runda 1 (2026-12-26): APROBAT (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 31, Grade și minute (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
+
 - Runda 1: RESPINS. Răspunsul de la ex. 5 v1, 25°30′, apărea în regula din caiet, iar la toate cele 8 exerciții 'alege' răspunsul corect era primul buton.
 - Runda 2: ambele corecturi sunt rezolvate.
 

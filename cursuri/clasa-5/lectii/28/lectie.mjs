@@ -1,4 +1,4 @@
-// Lecția 28, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 1); aici stau exercițiile.
+// Lecția 28. Teoria și capcana vin din caiet (cap4.mjs, lecția 1); aici stau exercițiile.
 // Formatul: vezi lectii/20–27. Desenele sunt SVG din motorul caietului (svg, T). Activitatea: „Câte drepte?” (n puncte, oricare trei necoliniare).
 // Fără pregătire: e prima lecție de geometrie și nu cere nimic din lecțiile anterioare.
 import { svg, T, fig, RED, BLUE, GREY } from '../../../../fise/caiet-clasa-5/motor.mjs';
@@ -11,7 +11,7 @@ const seg = P => P.flatMap((a, i) => P.slice(i + 1).map(b => a + b));
 const dreaptaSiPuncte = (d, pe, afara) => svg(360, 110, ln('M10 70H350', BLUE) + T(340, 96, d, `fill="${BLUE}"`) + pt(150, 70, pe, 0, 24) + pt(240, 22, afara));
 const bucati = (a1, a2, b1, b2) => svg(360, 130, ln(`M${a1}`, BLUE) + ln(`M${b1}`, RED) + T(a2[0], a2[1], 'a', `fill="${BLUE}"`) + T(b2[0], b2[1], 'b', `fill="${RED}"`));
 export default {
-  nr: 28, cap: 3, idx: 0, activ: 'drepte', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 28, cap: 3, idx: 0, activ: 'drepte', teorie: { intro: [0, 1], regula: 2 },
   rezolvate: [
     { t: 'Aparține sau nu aparține', q: 'Privește desenul. Scrie cu simboluri unde sunt punctele A și B față de dreapta d.',
       f: fig(svg(360, 110, ln('M10 70H350', BLUE) + T(340, 96, 'd', `fill="${BLUE}"`) + pt(120, 70, 'A', 0, 24) + pt(230, 24, 'B'), 90)), s: [

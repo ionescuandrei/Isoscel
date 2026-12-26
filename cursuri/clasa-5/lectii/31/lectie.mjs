@@ -1,10 +1,10 @@
-// Lecția 31, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 4); aici stau exercițiile.
+// Lecția 31. Teoria și capcana vin din caiet (cap4.mjs, lecția 4); aici stau exercițiile.
 // Formatul: vezi lectii/20–30. Rezultatele în grade și minute sunt de tip 'alege' (câmpul 'num' nu primește „°” și „′”).
 // Activitatea: „Schimbul de minute” (70′, 95′, 125′, 150′, 185′). Numerele exercițiilor nu apar în caiet, în activitate sau în rezolvate.
 // gm(g, m) = minutele totale; verificările se fac în minute.
 const gm = (g, m) => g * 60 + m;
 export default {
-  nr: 31, cap: 3, idx: 3, activ: 'minute', video: false, teorie: { intro: [0], regula: 1 },
+  nr: 31, cap: 3, idx: 3, activ: 'minute', teorie: { intro: [0], regula: 1 },
   pregatire: { t: 'Ce trebuie să știi deja: unghiurile', lectie: 30, p: [
     'Măsura unui unghi se scrie în grade: ∢AOB = 45°. Unghiul drept are 90°, iar cel alungit 180°.',
     'Dacă semidreapta OC este în interiorul unghiului AOB, atunci ∢AOB = ∢AOC + ∢COB.'],

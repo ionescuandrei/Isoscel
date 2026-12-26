@@ -1,11 +1,11 @@
-// Lecția 33, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 6); aici stau exercițiile.
+// Lecția 33. Teoria și capcana vin din caiet (cap4.mjs, lecția 6); aici stau exercițiile.
 // Formatul: vezi lectii/20–32. La 'num', r se scrie cu punct ('2.6'). Activitatea: „Scara unităților” (2,5 m, 47 cm, 1,2 km în oricare unitate).
 // Numerele exercițiilor nu apar în caiet (cap4, lecția 6), în activitate sau în rezolvate.
 import { svg, T, fig } from '../../../../fise/caiet-clasa-5/motor.mjs';
 const eq = (a, b) => Math.abs(a - b) < 1e-9;
 const rect = (w, h, a, b, f = '#cfe0ff') => svg(w + 80, h + 34, `<rect x="6" y="6" width="${w}" height="${h}" fill="${f}" stroke="#15171c" stroke-width="2.6"/>` + T(6 + w / 2, h + 26, a) + `<text x="${w + 14}" y="${h / 2 + 10}">${b}</text>`);
 export default {
-  nr: 33, cap: 3, idx: 5, activ: 'scara', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 33, cap: 3, idx: 5, activ: 'scara', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: înmulțirea și împărțirea cu 10, 100, 1 000', lectie: 23, p: [
     'Când înmulțești cu 10, 100, 1 000, muți virgula spre **dreapta** cu atâtea locuri câte zerouri sunt: 3,47 · 100 = 347.',
     'Când împarți, o muți spre **stânga**: 36,2 : 100 = 0,362. Dacă se termină cifrele, completezi cu zerouri.'],

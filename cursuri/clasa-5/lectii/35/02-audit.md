@@ -1,5 +1,30 @@
-# Audit matematic: Lecția 35, Volume și capacitate (runda 2, 2026-12-26)
+# Audit matematic: Lecția 35, Volume și capacitate, video.md (runda 2 a video-ului, 2026-12-26)
 VERDICT: APROBAT
+
+Verdictul de pe linia 2 privește doar `video.md`. Lecția însăși (`lectie.mjs`, pagina) rămâne APROBATĂ din rundele anterioare, păstrate sub „## Istoric”.
+
+## Video, runda 2: corecturile
+Comenzi (scratchpad, prefix `av28-`): `node av28-len.mjs 35` (lungimea fiecărei scene din coloana Voce, comparată cu runda 1), `node av28-calc.mjs`, `node av28-supr.mjs`.
+- Sc. 8, Voce: „Acum tu: o cutie de suc are zece centimetri pe șapte pe patru. Câți mililitri încap în ea?” = textul cerut ✔ (90 de caractere).
+- Sc. 8, Ce se vede: 10 cm × 7 cm × 4 cm; răspunsul (280 ml) nu apare ✔. 10 · 7 · 4 = 280 cm³ = 280 ml ✔.
+- 280 nu apare în `lectii/35/lectie.mjs`, `pagini/35.html`, activitatea `straturi` (cel mult 36), caiet sau `teste/geometrie/test.mjs` (`node av28-supr.mjs "\b280\b"`: doar coordonate SVG în L32) ✔. Factorii 10, 7, 4 nu formează niciun item al testului (80 × 30 × 40, 50 × 40 × 45, 1 m × 40 × 50) ✔.
+- Restul scenelor: lungimile 112, 117, 118, 121, 115, 101, 117 sunt identice cu runda 1, deci textul lor e cel deja verificat (10 · 10 · 10 = 1 000; 5 · 2 · 8 = 80; 1 dm³ = 1 l; 1 cm³ = 1 ml; 1 m³ = 1 000 l) ✔.
+
+## Video: lungimea vocii
+- 891 de caractere (112, 117, 118, 121, 115, 101, 117, 90): în 750–920 ✔.
+
+## Video: ambiguități și riscuri în comentarii
+- „Câți mililitri încap” presupune cutia plină și pereții neglijați; e convenția exercițiilor. Acceptabil.
+
+## Video: răspunsul la întrebarea de final
+10 · 7 · 4 = 280 cm³ = 280 ml. Răspuns unic; nu apare în voce sau pe ecran.
+
+## Video, runda 1 (pe scurt)
+RESPINS, cu o corectură: sc. 8 (10 · 5 · 4 = 200 ml) repeta calculul itemului „Acvariul” v3 din test (10 · 4 · 5 = 200 l). Corectura e aplicată exact în runda 2 (mai sus).
+
+## Istoric
+- Video, runda 1 (2026-12-26): RESPINS, cu 1 corectură (mai sus).
+- Lecția, fără video: „Audit matematic: Lecția 35, Volume și capacitate (runda 2, 2026-12-26)”, VERDICT: APROBAT. Auditul ei urmează neschimbat:
 
 ## Rezumat
 Toate cele trei corecturi obligatorii din runda 1 sunt rezolvate. Au fost preluate și observațiile 1 și 2. Calculele au rămas aceleași și sunt corecte. Textul activității e acum corect în toate cele 18 combinații. În browser nu am găsit nicio eroare.

@@ -1,4 +1,4 @@
-// Lecția 32, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 5); aici stau exercițiile.
+// Lecția 32. Teoria și capcana vin din caiet (cap4.mjs, lecția 5); aici stau exercițiile.
 // Formatul: vezi lectii/20–31. Literele sunt desenate din linii (nu cu fontul paginii), ca simetria să nu depindă de font.
 // Activitatea: „Îndoaie foaia” (simetricul unei figuri pe caroiaj, fără numere). Răspunsurile nu apar în caiet sau în rezolvate.
 import { svg, T, fig, RED, BLUE, GREY } from '../../../../fise/caiet-clasa-5/motor.mjs';
@@ -14,7 +14,7 @@ const caroiaj = (k, cu) => { let s = ''; for (let i = 0; i <= 12; i++) s += `<pa
   return svg(312, 156, s, 80); };
 const dr = (x, y, w, h, f = '#cfe0ff') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#15171c" stroke-width="2.6"/>`;
 export default {
-  nr: 32, cap: 3, idx: 4, activ: 'oglinda', video: false, teorie: { intro: [0, 1, 2], regula: 3 },
+  nr: 32, cap: 3, idx: 4, activ: 'oglinda', teorie: { intro: [0, 1, 2], regula: 3 },
   pregatire: { t: 'Ce trebuie să știi deja: simetricul unui punct', lectie: 29, p: [
     'Simetricul lui A față de punctul O este punctul B pentru care O este mijlocul segmentului AB: mergi de la A la O, apoi încă pe atât.',
     'Așa, A și B sunt la aceeași distanță de O, de o parte și de alta a lui.'],

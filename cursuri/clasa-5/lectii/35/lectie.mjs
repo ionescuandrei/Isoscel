@@ -1,8 +1,8 @@
-// Lecția 35, fără clip (video: false). Teoria și capcana vin din caiet (cap4.mjs, lecția 8); aici stau exercițiile.
+// Lecția 35. Teoria și capcana vin din caiet (cap4.mjs, lecția 8); aici stau exercițiile.
 // Formatul: vezi lectii/20–34. Activitatea: „Cuburi pe straturi” (L = 2–4, l = 2–3, h = 1–3: volumul strat cu strat).
 // Numerele exercițiilor nu apar în caiet (cap4, lecția 8), în activitate sau în rezolvate.
 export default {
-  nr: 35, cap: 3, idx: 7, activ: 'straturi', video: false, teorie: { intro: [0, 1], regula: 2 },
+  nr: 35, cap: 3, idx: 7, activ: 'straturi', teorie: { intro: [0, 1], regula: 2 },
   pregatire: { t: 'Ce trebuie să știi deja: aria dreptunghiului', lectie: 34, p: [
     'Aria dreptunghiului numără pătrățelele: A = L · l. Un dreptunghi de 4 cm pe 3 cm are 12 cm².',
     'Volumul face același lucru cu cuburi: un strat are atâtea cuburi câte pătrățele are baza.'],

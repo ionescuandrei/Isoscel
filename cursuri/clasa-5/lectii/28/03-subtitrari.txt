@@ -1,0 +1,50 @@
+Zero desenează
+două drepte, a și b.
+Pe foaie nu se ating,
+așa că scrie:
+a paralelă cu b.
+E bine?
+Nu.
+Pe foaie vezi doar
+o bucată
+din fiecare dreaptă.
+Prelungite,
+se întâlnesc în punctul P:
+sunt concurente.
+Două drepte distincte
+dintr-un plan
+sunt concurente
+dacă au exact
+un punct comun
+și paralele
+dacă nu au niciunul,
+oricât le-ai prelungi.
+Prin două puncte distincte
+trece o dreaptă
+și numai una.
+Prin trei puncte coliniare
+trece o singură dreaptă,
+nu trei.
+Coliniare înseamnă
+că o dreaptă
+le conține pe toate.
+Dacă oricare trei
+sunt necoliniare,
+fiecare pereche
+dă altă dreaptă.
+Douăzeci de puncte:
+douăzeci ori nouăsprezece,
+trei sute optzeci.
+Dar fiecare dreaptă
+a fost numărată
+de două ori:
+A B și B A sunt aceeași.
+Împarți la doi:
+o sută nouăzeci.
+Acum tu:
+ai patru puncte.
+Trei sunt coliniare,
+iar al patrulea
+nu e pe dreapta lor.
+Câte drepte trec
+prin câte două dintre ele?

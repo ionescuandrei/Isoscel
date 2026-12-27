@@ -52,15 +52,15 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 012-adunare-fractii | Shorts | 2026-12-24 18:00 | 1/2 + 1/3 = 2/5. De ce e greșit? | 1270 |  | 45.9% |  | 1 | 1 | 0 | publicat |
 | 012-adunare-fractii | Instagram | 2026-12-25 12:15 |  | 1569 | 55.2% | 36.1% |  | 1 | 0 | 8 | publicat |
 | 012-adunare-fractii | Facebook | 2026-12-24 18:00 |  | 0 |  | 0% |  | 0 |  |  | publicat |
-| 013-comparare-zecimale | TikTok | 2026-12-23 13:10 | Ce e mai mare: 0,5 sau 0,45? | | | | | | | | publicat; de citit la 48 h: 25.12, 13:10; pe 27.12, 12:02: 1216 vizualizări (captură de profil, ~95 h) |
+| 013-comparare-zecimale | TikTok | 2026-12-23 13:08 | Ce e mai mare: 0,5 sau 0,45? | 1216 | | ~37,1% (calculat din 10,2 s, durata 27,47 s) | 9,26% | 1 | 6 | 3 | publicat; citit pe 27.12, 12:08 (~95 h, TikTok Studio): 19 aprecieri, +2 urmăritori, timp total 3h41m23s, timp mediu 10,2 s; retenția la 3 s nu se vede; pe 27.12, 15:22: 1220 vizualizări (captură de profil) |
 | 013-comparare-zecimale | Shorts | 2026-12-25 18:00 | Ce e mai mare: 0,5 sau 0,45? | 1333 |  |  |  | 0 |  |  | publicat |
 | 013-comparare-zecimale | Instagram | 2026-12-25 18:00 |  | 1651 | 60.8% | 40.5% |  | 0 | 1 | 4 | publicat |
 | 013-comparare-zecimale | Facebook | 2026-12-25 18:00 |  | 242 |  | 17.1% |  | 0 |  |  | publicat |
-| 014-doi-la-puterea-trei | TikTok | 2026-12-24 19:27 | 2³ = 6. De ce e greșit? | 10645 | 60% | ~36,3% (calculat din 11,3 s, durata 31,17 s) | 6,89% | 121 | | 9 | publicat; citit pe 27.12, 12:08 (~64,5 h, TikTok Studio): 10,6K vizualizări, 127 aprecieri, +6 urmăritori, timp total 36h40m40s, timp mediu 11,3 s; rămași la 3 s: 60% (dat de utilizator); salvările nu se văd în captură; pe 27.12, 12:02: 10645 vizualizări (captură de profil, ~64,5 h) |
+| 014-doi-la-puterea-trei | TikTok | 2026-12-24 19:27 | 2³ = 6. De ce e greșit? | 10645 | 60% | ~36,3% (calculat din 11,3 s, durata 31,17 s) | 6,89% | 121 | | 9 | publicat; citit pe 27.12, 12:08 (~64,5 h, TikTok Studio): 10,6K vizualizări, 127 aprecieri, +6 urmăritori, timp total 36h40m40s, timp mediu 11,3 s; rămași la 3 s: 60% (dat de utilizator); salvările nu se văd în captură; pe 27.12, 12:02: 10645 vizualizări (captură de profil, ~64,5 h); pe 27.12, 15:22: 10673 vizualizări (captură de profil) |
 | 014-doi-la-puterea-trei | Shorts | 2026-12-26 18:00 | 2³ = 6. De ce e greșit? | 1589 |  |  |  | 14 |  |  | publicat |
 | 014-doi-la-puterea-trei | Instagram | 2026-12-26 18:00 |  | 1203 | 63.2% | 36.7% |  | 12 | 4 | 3 | publicat |
 | 014-doi-la-puterea-trei | Facebook | 2026-12-26 18:00 |  | 275 |  | 23% |  | 0 |  |  | publicat |
-| 015-inmultire-puteri | TikTok | | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | publicat până la 27.12, 12:02 (ora exactă de confirmat); pe 27.12, 12:02: 328 vizualizări (captură de profil) |
+| 015-inmultire-puteri | TikTok | 2026-12-27 10:14 | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 29.12, 10:14; pe 27.12, 12:02: 328 vizualizări (captură de profil); pe 27.12, 15:23 (~5 h, TikTok Studio): 2147 vizualizări, 29 aprecieri, 16 comentarii, 0 distribuiri, 5 salvări, +1 urmăritor, timp total 6h25m05s, timp mediu 10,2 s (~31,6% din 32,25 s, calculat), complete 7% |
 | 015-inmultire-puteri | Shorts | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
 | 015-inmultire-puteri | Instagram | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
 | 015-inmultire-puteri | Facebook | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
@@ -72,7 +72,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 017-impartire-inmultire | Shorts | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Instagram | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Facebook | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
-| 018-inmultire-scadere | TikTok | | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | de publicat |
+| 018-inmultire-scadere | TikTok | 2026-12-27 14:30 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | publicat (ora dată de utilizator); de citit la 48 h: 29.12, 14:30; în aceeași zi cu 015; pe 27.12, 15:22: 30 vizualizări (captură de profil, ~1 h) |
 | 018-inmultire-scadere | Shorts | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |
 | 018-inmultire-scadere | Instagram | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |
 | 018-inmultire-scadere | Facebook | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |

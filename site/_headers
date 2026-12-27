@@ -4,10 +4,15 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
-# Lecțiile online: singurele pagini cu JavaScript, și acela doar din fișierele site-ului (lectie.js, test.js, progres.js)
+# Lecțiile online: JavaScript doar din fișierele site-ului (lectie.js, test.js, progres.js)
 /curs/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+
+# Testele de Evaluarea Națională: JavaScript doar din fișierele site-ului (test-en.js)
+/evaluare-nationala/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

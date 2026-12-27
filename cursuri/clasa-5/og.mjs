@@ -8,6 +8,7 @@ const cap = await Promise.all([1, 2, 3, 4].map(async k => (await import(new URL(
 let n = 0;
 const P = cap.flatMap(c => c.l.map(x => [`${++n}`, x.t, `Clasa a V-a · Lecția ${n}`, 'Video + exerciții · gratuit']));
 for (const t of ['naturale', 'fractii', 'zecimale', 'geometrie']) { const T = (await import(new URL(`teste/${t}/test.mjs`, AICI))).default; P.push([T.slug, T.titlu, 'Clasa a V-a · Test de capitol', '10 itemi · cu rezolvări · gratuit']); }
+P.push(['en-subiectul-1', 'Test: Subiectul I', 'Evaluarea Națională · Matematică', '6 itemi · cu rezolvări · gratuit']);
 P.push(['clasa-5', 'Matematica lui Iso și Zero', 'Toată clasa a V-a', `${n} de lecții video · gratuit`], ['cursuri', 'Cursuri online de matematică', 'isoscel.com', 'Gratuit, fără cont']);
 const b64 = f => fs.readFileSync(new URL(f, SITE)).toString('base64');
 const css = fs.readFileSync(new URL('stil.css', SITE), 'utf8').match(/@font-face\{[^}]+\}/g).join('').replace(/url\(([^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${b64(f)})`);

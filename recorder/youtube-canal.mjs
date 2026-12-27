@@ -25,7 +25,7 @@ const CUVINTE = ['matematica', 'matematică', 'matematica clasa 5', 'matematica 
 // Clip nou: se adaugă numărul în lista lui. Titlul identifică lista: dacă există pe canal, se completează.
 const LISTE = [
   { titlu: 'Recapitulare EN 2027', clipuri: ['007', '008', '009'], text: 'Tipurile de itemi de la Evaluarea Națională la matematică, clasa a 8-a, rezolvate în sub un minut.' },
-  { titlu: 'Capcane de aritmetică', clipuri: ['004', '005', '006', '010', '011', '012', '013', '014', '015', '016', '017'], text: 'Calcule scurte în care răspunsul tentant e greșit: ordinea operațiilor, procente, puteri, fracții. Clasele 5–8.' },
+  { titlu: 'Capcane de aritmetică', clipuri: ['004', '005', '006', '010', '011', '012', '013', '014', '015', '016', '017', '018'], text: 'Calcule scurte în care răspunsul tentant e greșit: ordinea operațiilor, procente, puteri, fracții. Clasele 5–8.' },
   { titlu: 'Capcane de geometrie', clipuri: ['001', '002', '003'], text: 'Triunghiuri, patrulatere și unghiuri: întrebări simple la prima vedere. Clasele 5–8.' },
 ];
 

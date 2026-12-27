@@ -72,6 +72,10 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 017-impartire-inmultire | Shorts | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Instagram | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Facebook | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
+| 018-inmultire-scadere | TikTok | | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | de publicat |
+| 018-inmultire-scadere | Shorts | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |
+| 018-inmultire-scadere | Instagram | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |
+| 018-inmultire-scadere | Facebook | 2026-12-30 18:00 | 10 − 2 · 3 = 24. De ce e greșit? | | | | | | | | programat |
 
 ## Analiză 16.12.2026
 

@@ -65,6 +65,8 @@ const COPERTE = [
     return caseta(p, 830, 470) + fr(270, '1', '4') + T(540, 1120, 200, '&gt;', p.cern) + fr(810, '1', '3') + L(480, 1150, 600, 975, p.rosu, 18); } },
   { id: '017', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
     + T(540, 1010, 160, '6 : 2 · 3', p.cern) + T(430, 1225, 170, '=', p.cern) + T(640, 1225, 190, '1', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
+  { id: '018', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 150, '10 − 2 · 3', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '24', p.cern) + L(520, 1250, 760, 1070, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

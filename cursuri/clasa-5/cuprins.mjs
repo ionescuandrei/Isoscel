@@ -53,6 +53,6 @@ fs.writeFileSync(new URL('index.html', CURS), cursuri);
 fs.writeFileSync(new URL('index.html', CLASA), clasa);
 fs.copyFileSync(new URL('pagini/curs.css', AICI), new URL('curs.css', CURS));
 fs.copyFileSync(new URL('pagini/progres.js', AICI), new URL('progres.js', CLASA));
-const URLURI = ['', 'curs/', 'curs/clasa-5/', ...pub.map(x => `curs/clasa-5/${x.nr}`), ...Object.values(TESTE).filter(t => fs.existsSync(new URL(`${t.slug}.html`, CLASA))).map(t => `curs/clasa-5/${t.slug}`), 'confidentialitate'];
+const URLURI = ['', 'curs/', 'curs/clasa-5/', ...pub.map(x => `curs/clasa-5/${x.nr}`), ...Object.values(TESTE).filter(t => fs.existsSync(new URL(`${t.slug}.html`, CLASA))).map(t => `curs/clasa-5/${t.slug}`), ...(fs.existsSync(new URL('../capcane/index.html', CURS)) ? fs.readdirSync(new URL('../capcane/', CURS)).filter(f => f.endsWith('.html')).map(f => `capcane/${f === 'index.html' ? '' : f.slice(0, -5)}`).sort() : []), 'confidentialitate'];
 fs.writeFileSync(new URL('../sitemap.xml', CURS), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${URLURI.map(u => `<url><loc>https://isoscel.com/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`cuprins: ${pub.length} din ${n} lecții publicate (${pub.map(x => x.nr).join(', ')})`);

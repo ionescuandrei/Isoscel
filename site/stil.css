@@ -61,6 +61,8 @@ h2 .mark{background:linear-gradient(transparent 60%,var(--yel) 60% 92%,transpare
 .lead{color:var(--soft);font-size:18px;margin:0 0 32px;max-width:40em}
 h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 
+#capcane{padding-top:0}
+
 /* Fișele */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{background:#fff;border:2px solid var(--ink);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--ink)}
@@ -107,7 +109,7 @@ footer a{color:var(--chalk)}
   .hero .logo{display:none}
   .top{flex-wrap:wrap}
   .top nav:not(.fir){width:100%;justify-content:space-between;gap:4px 14px}
-  .top nav:not(.fir) a{padding:8px 0}
+  .top nav:not(.fir) a{padding:8px 0;font-size:clamp(13px,3.9vw,15px)}
   .lat{display:none}.ingusta{display:inline}
   .canale{gap:0 16px}.canale span{width:100%}
   .cta .btn{padding:0 16px}

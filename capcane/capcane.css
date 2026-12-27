@@ -1,0 +1,20 @@
+/* Paginile „Capcane”; se încarcă după stil.css și lectie.css */
+.gresit{text-decoration:none;position:relative;display:inline-block;color:inherit}
+.gresit::after{content:"";position:absolute;left:-.22em;right:-.22em;top:calc(50% - .04em);height:.08em;border-radius:9px;background:var(--red);transform:rotate(-42deg)}
+.gresit:has(.fr)::after{left:-.4em;right:-.4em;transform:rotate(-58deg)}
+sup.put{font-size:.6em;line-height:0;vertical-align:.62em}
+.expl{display:grid;gap:18px}.expl h2,.expl p{margin:0 0 10px}.expl h2{font-size:24px}.expl .rule p{margin:0}
+.mare{font-weight:800;font-size:clamp(24px,4vw,34px);line-height:1.5}
+.clip video{aspect-ratio:9/16;object-fit:contain}
+.doua.clip{grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.mic{font-size:15px;color:var(--soft);margin:12px 0 0}
+details.cutie{margin-top:14px;padding:0}details.cutie summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;padding:16px 20px;cursor:pointer;font-size:19px;font-weight:600}
+details.cutie summary::-webkit-details-marker{display:none}details.cutie summary small{color:var(--blue);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+details.cutie[open] summary small{display:none}details.cutie p{margin:0;padding:0 20px 14px}summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:12px}
+.btn-alb{border-color:var(--ink);color:var(--ink);background:#fff}.lectie .btn{padding:10px 20px;line-height:1.3}
+.capc{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}.capc:not(:last-child){margin-bottom:44px}.capc+h2,h2+.capc{margin-top:14px}
+.capc a{display:flex;flex-direction:column;height:100%;background:#fff;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--ink)}
+.capc a:hover strong{text-decoration:underline}.capc a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.capc img{display:block;width:100%;border-bottom:2px solid var(--ink)}.capc .ce{padding:14px 16px;display:grid;gap:4px}.capc small{color:var(--soft);font-size:14px}.capc strong{font-size:18px;line-height:1.5}
+@media(max-width:760px){.doua.clip{grid-template-columns:minmax(0,1fr)}.doua.clip>div:first-child{max-width:300px}
+.capc{grid-template-columns:1fr;gap:16px}.capc a{flex-direction:row}.capc img{flex:none;width:112px;height:140px;object-fit:cover;border:0;border-right:2px solid var(--ink)}.capc .ce{align-content:center}}

@@ -6,6 +6,7 @@ import cap1 from '../../fise/caiet-clasa-5/cap1.mjs';
 import cap2 from '../../fise/caiet-clasa-5/cap2.mjs';
 import cap3 from '../../fise/caiet-clasa-5/cap3.mjs';
 import cap4 from '../../fise/caiet-clasa-5/cap4.mjs';
+import CAPCANE from '../../capcane/clipuri.mjs';
 import { DESCRIERI, og } from './descrieri.mjs';
 const AICI = new URL('./', import.meta.url), nr = process.argv[2] || '14', SITE = process.argv.includes('--site');
 const CURS = new URL('../../site/curs/clasa-5/', AICI);
@@ -42,6 +43,9 @@ const TB = T.b.map(b => curat(html(b))), TC = L.teorie || { intro: [0], regula: 
 const intro = TC.intro.map(i => TB[i]).join(''), regula = TB[TC.regula], fig = TB[1];
 const rest = TB.filter((_, i) => !TC.intro.includes(i) && i !== TC.regula && (L.teorie || i !== 1));
 const DESC = DESCRIERI[nr];
+// Clipurile de pe pagina „Capcane” legate de lecția asta; apar doar dacă pagina lor există pe site
+const capc = SITE ? CAPCANE.filter(c => c.lectie?.[0] === +nr && fs.existsSync(new URL(`../../capcane/${c.slug}.html`, CURS))) : [];
+const titluC = c => c.titlu.replace(/[[\]]/g, '').replace(/\{(\d+)\/(\d+)\}/g, '<span class="fr"><b>$1</b><i>$2</i></span>');
 if (SITE && !DESC) fail('lipsește descrierea lecției din descrieri.mjs');
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -62,7 +66,7 @@ ${pregatire}${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video
 </div></section>
 ${rezolvate}<section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
 <section><div class="wrap"><h2>${C.t}</h2><ol class="cuprins">${C.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${START + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${START + i}.html`, CURS) : new URL(`lectii/${START + i}/lectie.mjs`, AICI)) ? `<a href="${START + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
-${TEST[L.cap] && fs.existsSync(SITE ? new URL(`${TEST[L.cap][0]}.html`, CURS) : new URL(`teste/${TEST[L.cap][1]}/test.mjs`, AICI)) ? `<p><a class="btn btn-ink" href="${TEST[L.cap][0]}${SITE ? '' : '.html'}">Testul de final: ${C.t}</a></p>` : ''}
+${TEST[L.cap] && fs.existsSync(SITE ? new URL(`${TEST[L.cap][0]}.html`, CURS) : new URL(`teste/${TEST[L.cap][1]}/test.mjs`, AICI)) ? `<p><a class="btn btn-ink" href="${TEST[L.cap][0]}${SITE ? '' : '.html'}">Testul de final: ${C.t}</a></p>` : ''}${capc.length ? `\n<p>Capcane din clipuri: ${capc.map(c => `<a href="../../capcane/${c.slug}">${titluC(c)}</a>`).join(' · ')}</p>` : ''}
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Progresul rămâne doar în acest browser.</span></div></footer>
 <template id="iso">${curat(iso(''))}</template>

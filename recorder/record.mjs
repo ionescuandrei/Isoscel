@@ -3,6 +3,7 @@
 // --voce: folosește vocea și timpii făcuți de voce.mjs (export/voce/) și scrie export/video-cu-voce.mp4
 //   Cu voce, subtitrările din 03-subtitrari.txt se ard în video (banda de jos) și se scrie export/subtitrari.srt.
 //   --fara-subtitrari le lasă deoparte.
+//   Tot cu voce, sub subtitrări apare eticheta cu adresa din site.mjs, de la secunda 4 până la final; --fara-adresa o lasă deoparte.
 // Ieșire implicită: <dosarul animației>/export/<nume>.mp4 + export/qa/scena-NN.jpg + export/qa/plansa.png
 // Pagina trebuie să expună window.clip = { total, scenes:[{s,e,name}], render(i) }.
 import ffmpegPath from 'ffmpeg-static';
@@ -11,12 +12,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { resolve, basename, dirname, join } from 'node:path';
 import { launch, openClip } from './browser.mjs';
 import { planSubtitrari, scrieSrt } from './subtitrari.mjs';
+import { ETICHETA_CLIP } from './site.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 ? argv.splice(i, 2)[1] : def; };
 const fps = Number(opt('fps', 30));
 const flag = n => { const i = argv.indexOf('--' + n); if (i < 0) return false; argv.splice(i, 1); return true; };
-const faraSubtitrari = flag('fara-subtitrari');
+const faraSubtitrari = flag('fara-subtitrari'), faraAdresa = flag('fara-adresa');
 const voceDir = flag('voce') ? 'voce' : flag('voce-simulare') ? 'voce-simulare' : null;
 let audio = opt('audio', null);
 let out = opt('out', null);
@@ -78,6 +80,17 @@ try {
     console.log(`Subtitrări: ${subs.length} linii, arse în video; și ${join(dirname(out), 'subtitrari.srt')}`);
   }
 
+  const eticheta = !!timpi && !faraAdresa;
+  if (eticheta) await page.evaluate(([text, adresa]) => {
+    // Eticheta cu adresa: centrată pe x 520, y 1464–1540, între subtitrări (coboară până la ~1446) și descrierea pusă de platformă.
+    const ns = 'http://www.w3.org/2000/svg', el = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const g = el('g', { id: 'adresa', opacity: 0 }), r = el('rect', { y: 1464, height: 76, rx: 38, fill: '#15171c' }), t = el('text', { x: 520, y: 1517, 'text-anchor': 'middle', 'font-size': 42, fill: '#fff' }), b = el('tspan', { fill: '#ffd92e' });
+    t.append(text + ' ', b); b.textContent = adresa; g.append(r, t); document.getElementById('stage').append(g);
+    const w = t.getComputedTextLength() + 64; r.setAttribute('x', 520 - w / 2); r.setAttribute('width', w);
+    if (w > 800) throw new Error('Eticheta cu adresa e prea lată: ' + Math.round(w) + ' px');
+    window.__adresa = o => g.setAttribute('opacity', o);
+  }, ETICHETA_CLIP);
+
   const frames = Math.round(info.total * fps);
   // Cadru QA: cu 0,3 s înainte de finalul fiecărei scene (animațiile sunt complete).
   const qaAt = new Map(info.scenes.map((s, i) => [Math.max(Math.round(s.s * fps), Math.round((s.e - 0.3) * fps)), i]));
@@ -93,13 +106,14 @@ try {
   const cdp = await page.createCDPSession();
   const t0 = Date.now();
   const qaFiles = [];
-  let cur = -1, curSub = null;
+  let cur = -1, curSub = null, curAdresa = 0;
   for (let k = 0; k < frames; k++) {
     const t = k / fps;
     let i = info.scenes.findIndex(s => t < s.e); if (i < 0) i = info.scenes.length - 1;
     if (i !== cur) { cur = i; await page.evaluate(n => window.clip.render(n), i); }
     const ms = (t - info.scenes[i].s) * info.scenes[i].ritm * 1000;
     if (subs) { const sub = subs.find(x => t >= x.s && t < x.e)?.text || ''; if (sub !== curSub) { curSub = sub; await page.evaluate(x => window.__sub(x), sub); } }
+    if (eticheta) { const o = Math.min(1, Math.max(0, (t - 4) / 0.4)); if (o !== curAdresa) { curAdresa = o; await page.evaluate(x => window.__adresa(x), o); } }
     await page.evaluate(m => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = m; } }, ms);
     const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 95 });
     const buf = Buffer.from(data, 'base64');

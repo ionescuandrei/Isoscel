@@ -19,7 +19,7 @@ Recomandare: varianta N, pentru că ...
 TikTok: ... (5–8, amestec de largi și de nișă, în română)
 Shorts: ... (3–5; #shorts inclus)
 ## Text TikTok
-<gata de lipit: titlul și descrierea variantei recomandate, apoi pe rând separat „Fișe gratuite: link în bio”, apoi hashtag-urile TikTok>
+<gata de lipit: titlul și descrierea variantei recomandate, apoi pe rând separat „Test gratuit: isoscel.com/test”, apoi hashtag-urile TikTok>
 ## Comentariu fixat
 <un comentariu de pus primul și fixat, care provoacă discuția fără să dea răspunsul>
 ## Răspunsuri pregătite
@@ -28,7 +28,7 @@ Shorts: ... (3–5; #shorts inclus)
 | Metrică | Prag orientativ | Dacă e sub prag, la clipul următor... |
 ```
 Reguli: fără clickbait înșelător (titlul promite exact ce livrează clipul), fără să dezvălui răspunsul la întrebarea de final, cu diacritice.
-Link-ul site-ului: nu-l scrii în „Descriere”. Scripturile de publicare pe YouTube, Instagram și Facebook adaugă singure linia cu adresa (din `recorder/site.mjs`), deci ar apărea de două ori. Pe TikTok link-ul din text nu se poate apăsa, de aceea „Text TikTok” trimite la link-ul din bio.
+Link-ul site-ului: nu-l scrii în „Descriere”. Scripturile de publicare pe YouTube, Instagram și Facebook adaugă singure linia cu adresa (din `recorder/site.mjs`), deci ar apărea de două ori. Pe TikTok link-ul din text nu se poate apăsa, de aceea „Text TikTok” dă adresa scurtă, ușor de tastat: `isoscel.com/test`.
 
 ## Mod 2: analiză după publicare
 Când ți se cere analiza, citești rândurile clipului din `analiza/jurnal.md` și compari cu clipurile anterioare. Adaugi în `04-distributie.md` secțiunea `## Analiză după publicare (<data>)`: ce a mers, unde au plecat spectatorii (după retenția raportată) și 1–3 schimbări concrete pentru clipul următor. Le adaugi și la `analiza/lectii.md`, câte un rând fiecare. Nu inventa cifre: lucrezi doar cu ce e în jurnal.

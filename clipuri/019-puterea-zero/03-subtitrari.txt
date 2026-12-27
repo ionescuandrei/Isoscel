@@ -1,0 +1,19 @@
+De ce e greșit?
+Ai înmulțit 5 cu 0.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+5 la puterea a treia
+e 125.
+La a doua, 25.
+La întâi, 5.
+La fiecare pas,
+împarți la 5.
+Încă un pas:
+5 împărțit la 5 fac 1.
+Deci 1, nu 0.
+Orice număr
+diferit de 0,
+la puterea 0, este 1.
+Dar asta, cât face?
+Scrie în comentarii.

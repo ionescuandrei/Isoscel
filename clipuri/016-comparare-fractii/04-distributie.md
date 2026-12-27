@@ -18,14 +18,14 @@ Reels: #matematica #fractii #comparareafractiilor #aritmetica #capcanedearitmeti
 ## Text TikTok
 1/4 > 1/3. De ce e greșit?
 4 e mai mare decât 3, așa că și fracția pare mai mare. Două benzi la fel de lungi arată ce se întâmplă de fapt când tai un întreg în mai multe părți egale. Pentru clasa a 5-a și recapitulare în gimnaziu. La final ai două fracții de comparat singur. Capcane de aritmetică.
-Fișe gratuite: link în bio
+Test gratuit: isoscel.com/test
 #matematica #fractii #comparareafractiilor #aritmetica #clasa5 #temeacasa #capcanedearitmetica
 
 ## Ora postării pe TikTok
 12:30, în altă zi decât 015. Se notează ora exactă și ora comentariului fixat.
 
 ## Comentariu fixat
-Care e mai mare: 2/3 sau 3/4? Scrie răspunsul și cum ai comparat.
+2/3 sau 3/4: care e mai mare? Scrie și de ce. Vrei să te testezi? 6 întrebări ca la Evaluarea Națională, gratuit: isoscel.com/test
 
 ## Răspunsuri pregătite
 - „Pătrime sau sfert?” → Același lucru: 1/4.

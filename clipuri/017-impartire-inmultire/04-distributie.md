@@ -17,14 +17,14 @@ Reels: #matematica #ordineaoperatiilor #impartire #inmultire #capcanedearitmetic
 ## Text TikTok
 6 : 2 · 3 = 1. De ce e greșit?
 Dacă faci întâi înmulțirea, iese 1 și pare logic. Vezi în ce ordine se calculează când ai doar împărțiri și înmulțiri. Pentru clasa a 5-a și recapitulare în gimnaziu. Întâi scrie tu rezultatul corect, apoi verifică în clip. La final ai un calcul nou, de făcut singur. Capcane de aritmetică.
-Fișe gratuite: link în bio
+Test gratuit: isoscel.com/test
 #matematica #ordineaoperatiilor #impartire #inmultire #clasa5 #temeacasa #capcanedearitmetica
 
 ## Ora postării pe TikTok
 12:30, în altă zi decât 016. Se notează ora exactă și ora comentariului fixat.
 
 ## Comentariu fixat
-20 : 2 · 5 = ? Scrie răspunsul și cum l-ai calculat.
+20 : 2 · 5: cât îți dă? Scrie și ordinea în care ai calculat. Vrei să te testezi? 6 întrebări ca la Evaluarea Națională, gratuit: isoscel.com/test
 
 ## Răspunsuri pregătite
 - „Înmulțirea se face înaintea împărțirii.” → Sunt de același ordin. Fără paranteze, le faci în ordinea în care sunt scrise.

@@ -1,0 +1,22 @@
+De ce e greșit?
+Ai ridicat la pătrat
+pe 2 și pe 3.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Întâi faci paranteza.
+2 plus 3 fac 5.
+Apoi 5 la pătrat
+fac 25.
+Deci 25, nu 13.
+Uite de ce.
+Într-un pătrat de 5 pe 5,
+2 la pătrat și 3 la pătrat
+acoperă doar
+13 pătrățele.
+Mai rămân 12.
+Ridici la pătrat
+toată suma,
+nu fiecare număr.
+Dar asta, cât face?
+Scrie în comentarii.

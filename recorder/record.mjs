@@ -74,7 +74,7 @@ try {
         if (w * 54 / 64 <= max) { e.setAttribute('font-size', 54); return; }
         g.textContent = '';
         const c = t.split(' '), h = Math.ceil(c.length / 2);
-        [c.slice(0, h).join(' '), c.slice(h).join(' ')].forEach((s, k) => { const x = linie(s, 1360 + k * 70, 56), lx = x.getComputedTextLength(); if (lx > max) x.setAttribute('font-size', Math.floor(56 * max / lx)); });
+        [c.slice(0, h).join(' '), c.slice(h).join(' ')].forEach((s, k) => { const x = linie(s, 1348 + k * 70, 56), lx = x.getComputedTextLength(); if (lx > max) x.setAttribute('font-size', Math.floor(56 * max / lx)); });
       };
     });
     console.log(`Subtitrări: ${subs.length} linii, arse în video; și ${join(dirname(out), 'subtitrari.srt')}`);

@@ -69,6 +69,10 @@ const COPERTE = [
     + T(540, 1010, 150, '10 − 2 · 3', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '24', p.cern) + L(520, 1250, 760, 1070, p.rosu, 20) },
   { id: '019', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
     + T(300, 1150, 200, '5', p.cern) + T(392, 1040, 110, '0', p.cern) + T(540, 1150, 170, '=', p.cern) + T(760, 1150, 200, '0', p.cern) + L(680, 1185, 840, 960, p.rosu, 20) },
+  { id: '020', serie: 'Capcane de geometrie', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 170, '1 m²', p.cern) + T(235, 1220, 140, '=', p.cern) + T(605, 1220, 130, '100 cm²', p.cern) + L(330, 1245, 880, 1095, p.rosu, 18) },
+  { id: '021', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 160, '(2 + 3)²', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '13', p.cern) + L(520, 1250, 760, 1070, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

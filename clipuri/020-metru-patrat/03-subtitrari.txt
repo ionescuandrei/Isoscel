@@ -1,0 +1,20 @@
+De ce e greșit?
+1 metru are
+100 de centimetri.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Un metru pătrat
+e un pătrat
+cu latura de 1 metru.
+Adică 100 de centimetri
+pe o latură
+și 100 pe cealaltă.
+100 ori 100 fac 10 000.
+Deci 10 000, nu 100.
+La lungimi
+înmulțești cu 100.
+La arii,
+de două ori cu 100.
+Dar asta, cât face?
+Scrie în comentarii.

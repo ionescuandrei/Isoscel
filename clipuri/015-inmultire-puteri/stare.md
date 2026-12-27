@@ -9,5 +9,5 @@
 | Distribuție | 6 | gata | varianta 1; TikTok la 12:30 |
 | Voce | 8 | GATA | 32,25 s, 405 credite; generată la cererea utilizatorului, înainte de cifrele lui 014; ascultată și aprobată de utilizator 26.12 |
 | Video și QA | 7 | TRECUT | 32,25 s, video-cu-voce.mp4; numărătoarea și subtitrarea ei aliniate după voce |
-| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 27.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: publicat 27.12, 10:14 |
+| Publicare | 9, 10 | publicat | YouTube, Instagram, Facebook: 27.12.2026, 18:00; în lista „Capcane de aritmetică”; TikTok: publicat 27.12, 10:14 |
 Drive: 015-inmultire-puteri.mp4 și 015-inmultire-puteri-tiktok.txt în folderul Isocel (26.12)

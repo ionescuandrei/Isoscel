@@ -1,0 +1,18 @@
+De ce e greșit?
+Ai făcut întâi
+înmulțirea.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Mergi de la stânga la dreapta.
+6 împărțit la 2 fac 3.
+Apoi 3 ori 3 fac 9.
+Deci 9, nu 1.
+De ce?
+Împărțirea și înmulțirea
+sunt de același ordin.
+Fără paranteze,
+le faci în ordinea
+în care sunt scrise.
+Dar asta, cât face?
+Scrie în comentarii.

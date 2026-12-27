@@ -73,3 +73,34 @@ Cum citim testul:
 - Dacă durata finală nu e ~32 s, recalculăm procentul echivalent pragului: 13,2 împărțit la durata în secunde, înmulțit cu 100.
 - Notăm în jurnal: titlul folosit, ora postării, ora comentariului fixat, vizualizări, rămași la 3 s (și la 5 s și 10 s, dacă există), % vizionat, timp mediu, complete, comentarii (totale, pe întrebare, corect / capcană), salvări, distribuiri, urmăritori.
 - Limită: 6 e tăiat din cadrul 0, deci dezacordul la întrebarea de început va fi probabil mic. Testul arată dacă o întrebare timpurie aduce comentarii, nu dacă aduce dispută. Un singur clip dă un semnal orientativ.
+
+## Analiză după publicare (27.12.2026)
+Baza: TikTok citit la ~64,5 h (nu la 48 h), TikTok Studio, plus 60% la 3 s dat de utilizator. Reper: 011 la ~48,7 h. Cifrele la 1.000 de vizualizări sunt calculate.
+
+| Metrică | 014 | 011 | Prag |
+|---|---|---|---|
+| Vizualizări | 10.645 | 10.147 | – |
+| Rămași la 3 s | 60% | 54% | ≥ 49%: trecut, cel mai mare din jurnal |
+| Comentarii | 121 (~11,4 la 1.000) | 7 (~0,69) | ~1,34, reper ~6,4 (004): trecut |
+| Timp mediu | 11,3 s (~36,3%) | 12,0 s (~42,0%) | 13,2 s: sub |
+| Complete | 6,89% | 9,47% | 9,47%: sub |
+| Distribuiri / urmăritori la 1.000 | ~0,85 / ~0,56 | ~0,59 / ~0,39 | informativ |
+
+Salvările și retenția la 5 s și 10 s nu sunt în date.
+
+**Ce a mers.** Comentariile sunt de ~16 ori mai dese decât la 011, cu același început. Diferența apare și pe YouTube (14 la 1.589) și Instagram (12 la 1.203), față de 0–4 pe clip la 011–013.
+
+**La ce întrebare răspund** (25 de comentarii de pe YouTube și Instagram; cele de pe TikTok nu sunt numărate):
+- 2³: 16 (14 corecte, 1 apără rezultatul 6, 1 fără valoare).
+- 1⁵: 8 (5 corecte, 3 cad în capcana 5; două dintre ele seamănă și pot fi ale aceleiași persoane).
+- 1 neclar („7”).
+Majoritatea răspund la întrebarea de la început, deci ipoteza 4 e susținută.
+
+**Ce n-a mers.** Timpul mediu și vizionările complete sunt sub 011. Fără curba de retenție nu știm unde pleacă lumea.
+
+**Limite.** Un singur clip; subiectul diferă de 011, deci efectul întrebării nu se poate separa de cel al subiectului.
+
+**Pentru clipul următor**
+1. Păstrăm începutul și întrebarea de scris de la ~4 s.
+2. Scurtăm explicația dintre întrebare și răspuns: la 014 rezultatul apare abia la ~20 s, iar timpul mediu e 11,3 s.
+3. Alegem o capcană cu răspuns numeric pe care mulți îl cred corect.

@@ -63,6 +63,8 @@ const COPERTE = [
     + T(190, 1130, 160, '2', p.cern) + T(270, 1040, 92, '2', p.cern) + T(355, 1115, 130, '·', p.cern) + T(450, 1130, 160, '2', p.cern) + T(530, 1040, 92, '3', p.cern) + T(655, 1130, 140, '=', p.cern) + T(800, 1130, 160, '2', p.cern) + T(882, 1040, 92, '6', p.cern) + L(725, 1165, 930, 1040, p.rosu, 18) },
   { id: '016', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => { const fr = (x, n, m) => T(x, 1015, 150, n, p.cern) + L(x - 65, 1065, x + 65, 1065, p.cern, 13) + T(x, 1225, 150, m, p.cern);
     return caseta(p, 830, 470) + fr(270, '1', '4') + T(540, 1120, 200, '&gt;', p.cern) + fr(810, '1', '3') + L(480, 1150, 600, 975, p.rosu, 18); } },
+  { id: '017', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 160, '6 : 2 · 3', p.cern) + T(430, 1225, 170, '=', p.cern) + T(640, 1225, 190, '1', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

@@ -116,3 +116,11 @@ footer a{color:var(--chalk)}
   section{padding:48px 0}
 }
 @media (prefers-reduced-motion:no-preference){.btn{transition:background .15s,border-color .15s}}
+
+/* Intrarea din TikTok (tiktok.html) */
+.intrare main{padding:28px max(20px,calc(50% - 280px)) 40px}
+.intrare h1{font-size:clamp(26px,7vw,36px);line-height:1.2;margin:0 0 6px;text-wrap:balance}
+.intrare .sub{margin:0 0 20px}.intrare .sub a{display:inline-block;padding:10px 0}
+.usa{display:block;background:#fff;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:var(--r);padding:16px 18px;margin:0 0 18px;box-shadow:5px 5px 0 var(--ink)}
+.usa b{display:block;font-size:20px;line-height:1.3;font-weight:800}.usa b::after{content:" →"}.usa span{font-size:16px;line-height:1.45;display:block;margin-top:4px}
+.usa-1{background:var(--yel)}.usa:hover b{text-decoration:underline}

@@ -1,0 +1,42 @@
+// Descrierea fiecărei lecții pentru Google și pentru linkurile trimise pe WhatsApp sau Facebook. Doar ce există în lecție; cel mult ~155 de caractere.
+export const DESCRIERI = {
+  1: 'Valoarea cifrei, citirea și compararea numerelor mari, rotunjirea pas cu pas. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  2: 'Adunarea și scăderea în coloană, cu împrumut, și cum afli termenul necunoscut. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  3: 'Cum înmulțești o paranteză și cum dai factor comun, la adunare și la scădere. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  4: 'Împărțirea cu rest, zeroul din cât și cum afli deîmpărțitul. Lecție gratuită de clasa a V-a, cu video și exerciții explicate.',
+  5: 'Cum calculezi o putere, ce înseamnă exponentul 0 și ce e un pătrat perfect. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  6: 'Înmulțirea și împărțirea puterilor cu aceeași bază, putere la putere și compararea puterilor. Lecție gratuită de clasa a V-a, cu video.',
+  7: 'Scrierea în baza 10 și în baza 2 și trecerea dintr-o bază în alta. Lecție gratuită de clasa a V-a, cu video și exerciții explicate.',
+  8: 'Ce operație se face prima: puteri, înmulțiri și împărțiri, adunări și scăderi, paranteze. Lecție gratuită de clasa a V-a, cu video.',
+  9: 'Probleme prin reducerea la unitate și prin metoda comparației, rezolvate pas cu pas. Lecție gratuită de clasa a V-a, cu video.',
+  10: 'Probleme cu sumă și diferență, cu „de câte ori” și prin mersul invers. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  11: 'Problemele cu găini și iepuri, bancnote sau bilete, prin metoda falsei ipoteze. Lecție gratuită de clasa a V-a, cu video.',
+  12: 'Divizori și multipli, cel mai mare divizor comun și cel mai mic multiplu comun. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  13: 'Criteriile de divizibilitate cu 2, 3, 5, 9 și 10 și cum recunoști un număr prim. Lecție gratuită de clasa a V-a, cu video.',
+  14: 'Ce arată numărătorul și numitorul, felul fracțiilor și trecerea la procente. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  15: 'Amplificarea, simplificarea și forma ireductibilă a unei fracții, cu desene. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  16: 'Scoaterea și introducerea întregilor și compararea fracțiilor, inclusiv pe axă. Lecție gratuită de clasa a V-a, cu video.',
+  17: 'Cum aduni și scazi fracții cu același numitor sau cu numitori diferiți. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  18: 'Înmulțirea și împărțirea fracțiilor, inversa unei fracții și simplificarea înainte de calcul. Lecție gratuită de clasa a V-a, cu video.',
+  19: 'Cum afli o fracție sau un procent dintr-un număr, reducerile și drumul invers. Lecție gratuită de clasa a V-a, cu video.',
+  20: 'Locul fiecărei cifre după virgulă și trecerea din fracție în zecimală și înapoi. Lecție gratuită de clasa a V-a, cu video.',
+  21: 'Cum compari, ordonezi și rotunjești fracții zecimale. Lecție gratuită de clasa a V-a, cu video și exerciții care îți explică greșeala.',
+  22: 'Adunarea și scăderea cu virgulă, ecuații și restul de la magazin. Lecție gratuită de clasa a V-a, cu video și exerciții explicate.',
+  23: 'Înmulțirea zecimalelor: unde pui virgula, înmulțirea cu 10, 100, 1 000 și procentele. Lecție gratuită de clasa a V-a, cu video.',
+  24: 'Împărțirea cu rezultat zecimal, împărțirea la o zecimală și media aritmetică. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  25: 'Fracții periodice simple și mixte: cum le scrii și cum le transformi în fracții ordinare. Lecție gratuită de clasa a V-a, cu video.',
+  26: 'Calcule cu fracții și zecimale împreună, paranteze, ore și minute. Lecție gratuită de clasa a V-a, cu video și exerciții explicate.',
+  27: 'Tabelul de frecvență, graficul cu bare, graficul cu linii și media cu frecvențe. Lecție gratuită de clasa a V-a, cu video.',
+  28: 'Puncte, drepte, segmente, drepte concurente sau paralele, simbolurile ∈ și ∉. Lecție gratuită de clasa a V-a, cu video.',
+  29: 'Mijlocul unui segment, simetricul unui punct și probleme cu lungimi. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  30: 'Vârful și laturile unghiului, felurile de unghiuri și unghiul alungit. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  31: 'Transformări între grade și minute, adunarea, scăderea și împărțirea lor. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+  32: 'Când două figuri sunt congruente, câte axe de simetrie au și simetricul pe caroiaj. Lecție gratuită de clasa a V-a, cu video.',
+  33: 'Transformări ale unităților de lungime și perimetrul dreptunghiului. Lecție gratuită de clasa a V-a, cu video și exerciții explicate.',
+  34: 'Aria pătratului și a dreptunghiului, transformări de arii și figura în formă de L. Lecție gratuită de clasa a V-a, cu video.',
+  35: 'Volumul cubului și al paralelipipedului dreptunghic, litri și metri cubi. Lecție gratuită de clasa a V-a, cu video și exerciții.',
+};
+const esc = t => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+// Etichetele Open Graph: titlul, descrierea și imaginea arătate când cineva trimite linkul. Imaginile le face og.mjs.
+export const og = (titlu, desc, cale, img) => `<meta property="og:title" content="${esc(titlu)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="https://isoscel.com/${cale}"><meta property="og:image" content="https://isoscel.com/img/og/${img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ro_RO"><meta name="twitter:card" content="summary_large_image">
+`;

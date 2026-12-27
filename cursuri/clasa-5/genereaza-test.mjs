@@ -2,6 +2,7 @@
 // Pe site doar cu VERDICT: APROBAT în teste/<nume>/02-audit.md. Oprește la orice verificare calculată picată.
 import fs from 'fs';
 import { mk } from '../../fise/caiet-clasa-5/motor.mjs';
+import { og } from './descrieri.mjs';
 const AICI = new URL('./', import.meta.url), nume = process.argv[2] || 'fractii', SITE = process.argv.includes('--site');
 const CURS = new URL('../../site/curs/clasa-5/', AICI), BAZA = SITE ? '../../' : '../../../site/';
 const T = (await import(new URL(`teste/${nume}/test.mjs`, AICI))).default;
@@ -19,11 +20,12 @@ T.itemi.forEach((it, i) => { if (it.v.length !== 3) fail(`itemul ${i + 1}: trebu
   (T.evita || []).forEach(re => { if (re.test(tot)) fail(`${u}: apare ${re} (întrebarea deschisă a unui clip)`); });
 }); });
 const date = { slug: T.slug, o, itemi: T.itemi.map(it => ({ p: it.p, v: it.v.map(({ ok, ...x }) => ({ ...x, q: m(x.q), s: x.s.map(p => p.map(m)), ...(x.parti ? { parti: x.parti.map(p => ({ ...p, q: m(p.q) })) } : {}) })) })) };
+const DESC = `Test gratuit de matematică pentru clasa a V-a, ca la o evaluare: ${T.capitol}. Cu rezolvări și cu o recompensă stabilită de părinte.`;
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${T.titlu} · clasa a V-a · isoscel</title>
-<meta name="description" content="Test gratuit de matematică pentru clasa a V-a, ca la o evaluare: ${T.capitol}. Cu rezolvări și cu o recompensă stabilită de părinte.">
-${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${T.slug}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
+<meta name="description" content="${DESC}">
+${SITE ? `${og(`${T.titlu} · clasa a V-a`, DESC, `curs/clasa-5/${T.slug}`, T.slug)}<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${T.slug}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
 <link rel="icon" type="image/png" href="${BAZA}img/favicon.png"><link rel="stylesheet" href="${BAZA}stil.css"><link rel="stylesheet" href="lectie.css"></head><body class="lectie">
 <header class="board"><div class="wrap top"><a class="brand" href="${SITE ? BAZA : BAZA + 'index.html'}"><img src="${BAZA}img/logo.webp" alt="" width="40" height="40">isoscel</a>${SITE ? '<nav class="fir" aria-label="Unde ești"><a href="../">Cursuri</a> › <a href="./">Clasa a V-a</a></nav>' : '<span>Clasa a V-a</span>'}</div>
 <div class="wrap titlu"><h1>${T.titlu}</h1><p>Lecțiile ${T.lectii[0]}–${T.lectii[1]} · ca la o evaluare · gratuit, fără cont</p></div></header>

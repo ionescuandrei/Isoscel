@@ -6,6 +6,7 @@ import cap1 from '../../fise/caiet-clasa-5/cap1.mjs';
 import cap2 from '../../fise/caiet-clasa-5/cap2.mjs';
 import cap3 from '../../fise/caiet-clasa-5/cap3.mjs';
 import cap4 from '../../fise/caiet-clasa-5/cap4.mjs';
+import { DESCRIERI, og } from './descrieri.mjs';
 const AICI = new URL('./', import.meta.url), nr = process.argv[2] || '14', SITE = process.argv.includes('--site');
 const CURS = new URL('../../site/curs/clasa-5/', AICI);
 const BAZA = SITE ? '../../' : '../../../site/'; // pe site, lecția stă în site/curs/clasa-5/
@@ -40,11 +41,13 @@ const date = { nr: L.nr, ex: L.ex.map(g => ({ n: g.n, h: m(g.h), v: g.v.map(({ o
 const TB = T.b.map(b => curat(html(b))), TC = L.teorie || { intro: [0], regula: 2 };
 const intro = TC.intro.map(i => TB[i]).join(''), regula = TB[TC.regula], fig = TB[1];
 const rest = TB.filter((_, i) => !TC.intro.includes(i) && i !== TC.regula && (L.teorie || i !== 1));
+const DESC = DESCRIERI[nr];
+if (SITE && !DESC) fail('lipsește descrierea lecției din descrieri.mjs');
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${T.t} · lecția ${L.nr}, clasa a V-a · isoscel</title>
-<meta name="description" content="Lecție gratuită de matematică pentru clasa a V-a: teorie pe înțeles și exerciții care îți explică greșeala.">
-${SITE ? `<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${nr}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
+<meta name="description" content="${DESC || ''}">
+${SITE ? `${og(`${T.t} · clasa a V-a`, DESC, `curs/clasa-5/${nr}`, nr)}<link rel="canonical" href="https://isoscel.com/curs/clasa-5/${nr}">` : '<meta name="robots" content="noindex">'}<meta name="theme-color" content="#15171c">
 <link rel="icon" type="image/png" href="${BAZA}img/favicon.png"><link rel="stylesheet" href="${BAZA}stil.css"><link rel="stylesheet" href="lectie.css"></head><body class="lectie">
 <header class="board"><div class="wrap top"><a class="brand" href="${SITE ? BAZA : BAZA + "index.html"}"><img src="${BAZA}img/logo.webp" alt="" width="40" height="40">isoscel</a>${SITE ? '<nav class="fir" aria-label="Unde ești"><a href="../">Cursuri</a> › <a href="./">Clasa a V-a</a></nav>' : '<span>Clasa a V-a</span>'}</div>
 <div class="wrap titlu"><h1>${T.t}</h1><p>Lecția ${L.nr} · ${C.t} · gratuit, fără cont</p></div></header>

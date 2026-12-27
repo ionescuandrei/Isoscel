@@ -5,6 +5,9 @@ Site static, fără JavaScript, cookie-uri sau formulare. Fișele PDF se descarc
 ## Fișiere
 - `index.html`: pagina principală (fișe, structura EN 2027, pentru părinți).
 - `confidentialitate.html`: politica de confidențialitate. Se actualizează **înainte** să apară orice formular sau instrument de analiză.
+- `404.html`: pagina pentru adrese greșite (linkurile din ea sunt absolute).
+- `robots.txt`, `sitemap.xml`: pentru Google; sitemap-ul îl scrie `cursuri/clasa-5/cuprins.mjs`.
+- `img/og/`: imaginile arătate când se trimite linkul unei lecții; le face `node cursuri/clasa-5/og.mjs`. Descrierile lecțiilor stau în `cursuri/clasa-5/descrieri.mjs`.
 - `stil.css`: identitatea seriei (hârtie de matematică, Lexend, roșu, albastru, galben, gri).
 - `fise/`: PDF-urile publicate.
 - `curs/`: lecțiile online (pilot, clasa a V-a). Se generează, nu se editează de mână: `node cursuri/clasa-5/genereaza.mjs 14 --site` scrie `curs/clasa-5/14.html`, copiază `lectie.css`, `lectie.js` și video-ul (în `curs/clasa-5/video/`) și refă cuprinsurile: `curs/index.html` (Cursuri) și `curs/clasa-5/index.html` (lista lecțiilor). Adresele vechi `/curs/14` trimit spre cele noi prin `_redirects`. Generatorul refuză lecția fără `VERDICT: APROBAT` și `QA: TRECUT`. Sunt singurele pagini cu JavaScript: CSP-ul separat e în `_headers`, la `/curs/*`.

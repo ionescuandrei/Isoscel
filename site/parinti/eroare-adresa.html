@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adresa nu pare corectă · isoscel</title>
+<meta name="description" content="Adresa de e-mail nu pare corectă.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15171c">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/parinti/parinti.css">
+</head>
+<body>
+<header class="board">
+  <div class="wrap top">
+    <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="40" height="40">isoscel</a>
+    <nav aria-label="Secțiuni"><a href="/curs/">Cursuri</a><a href="/#fise">Fișe gratuite</a></nav>
+  </div>
+</header>
+<main class="paper">
+  <article class="doc">
+    <h1>Adresa nu pare corectă</h1>
+    <p>Verifică adresa de e-mail (de exemplu, să aibă @ și un punct după el) și încearcă din nou.</p>
+    <form class="abonare" method="post" action="/api/abonare">
+      <label for="email">Adresa ta de e-mail</label>
+      <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="nume@exemplu.ro">
+      <label class="acord"><input type="checkbox" name="acord" value="da" required> <span>Sunt părinte sau adult și vreau să primesc e-mailul săptămânal isoscel. Am citit <a href="/confidentialitate">politica de confidențialitate</a>.</span></label>
+      <div class="capcana" aria-hidden="true"><label for="site">Nu completa acest câmp</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="sursa" value="parinti">
+      <button class="btn btn-ink" type="submit">Mă abonez</button>
+      <p class="mic">După ce apeși, primești un e-mail de confirmare. Adresa intră în listă doar după ce apeși linkul din el.</p>
+    </form>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 isoscel</span>
+    <span><a href="/confidentialitate">Confidențialitate</a> · <a href="/">Acasă</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capcana săptămânii, pentru părinți · isoscel</title>
+<meta name="description" content="Un e-mail scurt pe săptămână pentru părinții copiilor din clasele 5–8: greșeala de matematică a săptămânii, întrebări de pus copilului și lecția gratuită potrivită.">
+<link rel="canonical" href="https://isoscel.com/parinti/">
+<meta name="theme-color" content="#15171c">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/parinti/parinti.css">
+</head>
+<body>
+<header class="board">
+  <div class="wrap top">
+    <a class="brand" href="/"><img src="/img/logo.webp" alt="" width="40" height="40">isoscel</a>
+    <nav aria-label="Secțiuni"><a href="/curs/">Cursuri</a><a href="/#fise">Fișe gratuite</a></nav>
+  </div>
+</header>
+<main class="paper">
+  <article class="doc">
+    <h1>Capcana săptămânii, pentru părinți</h1>
+    <p class="src">Un e-mail scurt, o dată pe săptămână. Gratuit.</p>
+    <p>Fiecare e-mail are trei lucruri:</p>
+    <ul>
+      <li><strong>Greșeala săptămânii:</strong> o capcană de matematică în care cad mulți copii din clasele 5–8, explicată pe înțeles.</li>
+      <li><strong>Trei întrebări</strong> pe care i le poți pune copilului, ca să vezi dacă a înțeles.</li>
+      <li><strong>Linkul spre lecția și fișa gratuită</strong> de pe isoscel.com, dacă vrea să exerseze.</li>
+    </ul>
+    <p>Fără reclame. Te dezabonezi cu un clic, din orice e-mail.</p>
+    <form class="abonare" method="post" action="/api/abonare">
+      <label for="email">Adresa ta de e-mail</label>
+      <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email" placeholder="nume@exemplu.ro">
+      <label class="acord"><input type="checkbox" name="acord" value="da" required> <span>Sunt părinte sau adult și vreau să primesc e-mailul săptămânal isoscel. Am citit <a href="/confidentialitate">politica de confidențialitate</a>.</span></label>
+      <div class="capcana" aria-hidden="true"><label for="site">Nu completa acest câmp</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="sursa" value="parinti">
+      <button class="btn btn-ink" type="submit">Mă abonez</button>
+      <p class="mic">După ce apeși, primești un e-mail de confirmare. Adresa intră în listă doar după ce apeși linkul din el.</p>
+    </form>
+    <p class="mic">Formularul e pentru adulți. Dacă ești elev, roagă un părinte să se aboneze. Nu cerem nimic despre copil.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 isoscel</span>
+    <span><a href="/confidentialitate">Confidențialitate</a> · <a href="/">Acasă</a></span>
+  </div>
+</footer>
+</body>
+</html>

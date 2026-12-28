@@ -44,7 +44,8 @@ const clasa = pagina('../../', 'Clasa a V-a · cursuri online', `Toată matemati
   `<section class="harta" id="harta" hidden></section><section><div class="wrap">${lectii.map((c, k) => `<h2 id="cap-${k + 1}">${c.t}</h2><ol class="cuprins">${c.l.map(x => pub.includes(x)
     ? `<li class="pub"><b>${x.nr}</b><span><a href="${x.nr}">${x.t}</a></span></li>`
     : `<li><b>${x.nr}</b><span>${x.t}<small>în pregătire</small></span></li>`).join('')}</ol>${test(k)}`).join('')}
-<p class="note">Vrei să lucrezi și pe hârtie? <a href="../../fise/caiet-clasa-5.pdf">Caietul în PDF</a> are toată materia, cu 296 de exerciții și răspunsuri.</p></div></section>
+<p class="note">Vrei să lucrezi și pe hârtie? <a href="../../fise/caiet-clasa-5.pdf">Caietul în PDF</a> are toată materia, cu 296 de exerciții și răspunsuri.</p>
+<p class="note"><b>Ești părinte?</b> O dată pe săptămână, un e-mail scurt cu greșeala de matematică a săptămânii și trei întrebări de pus copilului. <a href="../../parinti/">Abonează-te gratuit</a></p></div></section>
 ${CUM}
 <section class="paper" id="capcane" hidden></section><script src="progres.js"></script>`);
 
@@ -53,6 +54,6 @@ fs.writeFileSync(new URL('index.html', CURS), cursuri);
 fs.writeFileSync(new URL('index.html', CLASA), clasa);
 fs.copyFileSync(new URL('pagini/curs.css', AICI), new URL('curs.css', CURS));
 fs.copyFileSync(new URL('pagini/progres.js', AICI), new URL('progres.js', CLASA));
-const URLURI = ['', 'curs/', 'curs/clasa-5/', ...pub.map(x => `curs/clasa-5/${x.nr}`), ...Object.values(TESTE).filter(t => fs.existsSync(new URL(`${t.slug}.html`, CLASA))).map(t => `curs/clasa-5/${t.slug}`), ...(fs.existsSync(new URL('../capcane/index.html', CURS)) ? fs.readdirSync(new URL('../capcane/', CURS)).filter(f => f.endsWith('.html')).map(f => `capcane/${f === 'index.html' ? '' : f.slice(0, -5)}`).sort() : []), ...(fs.existsSync(new URL('../evaluare-nationala/subiectul-1.html', CURS)) ? ['evaluare-nationala/subiectul-1'] : []), ...(fs.existsSync(new URL('../test.html', CURS)) ? ['test'] : []), 'confidentialitate'];
+const URLURI = ['', 'curs/', 'curs/clasa-5/', ...pub.map(x => `curs/clasa-5/${x.nr}`), ...Object.values(TESTE).filter(t => fs.existsSync(new URL(`${t.slug}.html`, CLASA))).map(t => `curs/clasa-5/${t.slug}`), ...(fs.existsSync(new URL('../capcane/index.html', CURS)) ? fs.readdirSync(new URL('../capcane/', CURS)).filter(f => f.endsWith('.html')).map(f => `capcane/${f === 'index.html' ? '' : f.slice(0, -5)}`).sort() : []), ...(fs.existsSync(new URL('../evaluare-nationala/subiectul-1.html', CURS)) ? ['evaluare-nationala/subiectul-1'] : []), ...(fs.existsSync(new URL('../test.html', CURS)) ? ['test'] : []), ...(fs.existsSync(new URL('../parinti/index.html', CURS)) ? ['parinti/'] : []), 'confidentialitate'];
 fs.writeFileSync(new URL('../sitemap.xml', CURS), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${URLURI.map(u => `<url><loc>https://isoscel.com/${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`cuprins: ${pub.length} din ${n} lecții publicate (${pub.map(x => x.nr).join(', ')})`);

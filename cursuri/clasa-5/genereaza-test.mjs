@@ -37,7 +37,8 @@ ${SITE ? `${og(`${T.titlu} · clasa a V-a`, DESC, `curs/clasa-5/${T.slug}`, T.sl
 <section class="paper"><div class="ingust"><div class="cutie" id="parinte"><h2>Pentru părinte: verifică un cod</h2>
 <p>Copilul primește la final un cod. Scrie-l aici, pe telefonul tău, și vezi punctajul, încercarea și ziua. Un cod scris la întâmplare aproape sigur nu trece.</p>
 <form id="verif" class="rand-f"><input id="codv" autocomplete="off" aria-label="Codul" placeholder="de exemplu 1A2B3-4C"><button class="go">Verifică</button></form><p id="codr" aria-live="polite"></p>
-<p class="mic">Recompensa o stabiliți și o dați voi. Robux, V-Bucks și celelalte sunt mărcile proprietarilor lor; isoscel nu are nicio legătură cu ele și nu vinde nimic. Totul rămâne în acest browser: nu trimitem nicăieri nici recompensa, nici rezultatele.</p></div>
+<p class="mic">Recompensa o stabiliți și o dați voi. Robux, V-Bucks și celelalte sunt mărcile proprietarilor lor; isoscel nu are nicio legătură cu ele și nu vinde nimic. Totul rămâne în acest browser: nu trimitem nicăieri nici recompensa, nici rezultatele.</p>
+<p><b>Pentru tine, pe e-mail:</b> o dată pe săptămână, un e-mail scurt cu greșeala de matematică a săptămânii și trei întrebări de pus copilului. <a href="${BAZA}parinti/">Abonează-te gratuit</a></p></div>
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}Recapitulează înainte: lecțiile ${Array.from({ length: T.lectii[1] - T.lectii[0] + 1 }, (_, i) => T.lectii[0] + i).map(n => `<a href="${n}${SITE ? '' : '.html'}">${n}</a>`).join(', ')}.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Rezultatele rămân doar în acest browser.</span></div></footer>
 <script type="application/json" id="date">${JSON.stringify(date).replace(/</g, '\\u003c')}</script><script src="test.js"></script></body></html>`;

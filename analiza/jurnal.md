@@ -26,7 +26,7 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 005-procente-10 | Facebook | 2026-12-17 12:00 |  | 1 |  | 3% |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s; pe 21.12, 11:15: 545 vizualizări; pe 22.12, 09:33: 599 vizualizări (captură de profil); pe 23.12, 13:09: 613 vizualizări (captură de profil) |
 | 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1210 |  | 46.9% |  | 1 | 0 | 0 | publicat |
-| 006-minus-trei-patrat | Instagram | 2026-12-28 12:00 | | | | | | | | | programat |
+| 006-minus-trei-patrat | Instagram | 2026-12-28 12:01 | | | | | | | | | publicat |
 | 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 |  | 1 |  | 17% |  | 0 |  |  | publicat |
 | 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  | 240 |  | ~18,3% (calculat din 10,0 s) | 3,42% | 4 | 1 | 0 | publicat; citit pe 21.12, 11:31 (~5 zile): 10 aprecieri, +1 urmăritori, timp total 0h43m59s, timp mediu 10,0 s; ora postării afișată „11:18”, de confirmat (11:18 sau 23:18); pe 22.12, 09:33: 263 vizualizări (captură de profil); pe 23.12, 13:09: 272 vizualizări (captură de profil) |
 | 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | 45 − 3² · 4 : 6. Pe care o încercuiești? | 1360 |  | 40% |  | 7 | 3 | 3 | publicat |
@@ -65,9 +65,9 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 015-inmultire-puteri | Instagram | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 552 | 53% | 32.2% |  | 2 | 1 | 0 | publicat |
 | 015-inmultire-puteri | Facebook | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 192 |  | 17.9% |  | 0 |  |  | publicat |
 | 016-comparare-fractii | TikTok | | 1/4 > 1/3. De ce e greșit? | | | | | | | | de publicat |
-| 016-comparare-fractii | Shorts | 2026-12-28 18:00 | Ce e mai mare: 1/4 sau 1/3? | | | | | | | | programat |
-| 016-comparare-fractii | Instagram | 2026-12-28 18:00 | 1/4 > 1/3. De ce e greșit? | | | | | | | | programat |
-| 016-comparare-fractii | Facebook | 2026-12-28 18:00 | 1/4 > 1/3. De ce e greșit? | | | | | | | | programat |
+| 016-comparare-fractii | Shorts | 2026-12-28 18:00 | Ce e mai mare: 1/4 sau 1/3? | | | | | | | | publicat |
+| 016-comparare-fractii | Instagram | 2026-12-28 21:12 | 1/4 > 1/3. De ce e greșit? | | | | | | | | publicat |
+| 016-comparare-fractii | Facebook | 2026-12-28 18:00 | 1/4 > 1/3. De ce e greșit? | | | | | | | | publicat |
 | 017-impartire-inmultire | TikTok | | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | de publicat |
 | 017-impartire-inmultire | Shorts | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Instagram | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |

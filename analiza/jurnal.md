@@ -5,69 +5,69 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | Clip | Platformă | Publicat | Titlu folosit | Vizualizări | Rămași la 3 s | % vizionat | Complete | Comentarii | Salvări | Distribuiri | Stare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 001-isoscel-40 | TikTok | 2026-12-14 |  | 2900 |  | ~18,7% (calculat) |  |  |  |  | publicat; la 48 h: +4 urmăritori, timp total 8h12m54s; pe 21.12, 11:15: 3091 vizualizări |
-| 001-isoscel-40 | Shorts | 2026-12-21 12:00 | Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt? | 1255 |  | 40.8% |  | 0 | 7 | 0 | publicat |
-| 001-isoscel-40 | Instagram | 2026-12-21 12:00 |  | 149 | 44.4% | 17.8% |  | 0 | 1 | 0 | publicat |
-| 001-isoscel-40 | Facebook | 2026-12-21 12:00 |  | 338 |  | 10.9% |  | 0 |  |  | publicat |
+| 001-isoscel-40 | Shorts | 2026-12-21 12:00 | Un unghi de 40° într-un triunghi isoscel. Câte răspunsuri sunt? | 1260 |  | 41.3% |  | 0 | 7 | 0 | publicat |
+| 001-isoscel-40 | Instagram | 2026-12-21 12:00 |  | 150 | 44.1% | 17.7% |  | 0 | 1 | 0 | publicat |
+| 001-isoscel-40 | Facebook | 2026-12-21 12:00 |  | 343 |  | 12% |  | 0 |  |  | publicat |
 | 002-triunghi-3-4-8 | TikTok | 2026-12-14 |  | 5100 |  | ~38,6% (calculat din 16,2 s) | 16,43% |  |  |  | publicat; la 48 h: +3 urmăritori, timp total 25h06m49s, timp mediu 16,2 s; pe 21.12, 11:15: 5295 vizualizări |
-| 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | Desenează triunghiul cu laturile 3, 4 și 8 cm. Se poate? | 1387 |  | 71.2% |  | 5 | 0 | 0 | publicat |
-| 002-triunghi-3-4-8 | Instagram | 2026-12-25 12:00 |  | 2426 | 52.2% | 43.1% |  | 6 | 9 | 0 | publicat |
-| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 |  | 4 |  | 6.7% |  | 0 |  |  | publicat |
+| 002-triunghi-3-4-8 | Shorts | 2026-12-17 12:00 | Desenează triunghiul cu laturile 3, 4 și 8 cm. Se poate? | 1387 |  | 71.4% |  | 5 | 0 | 0 | publicat |
+| 002-triunghi-3-4-8 | Instagram | 2026-12-25 12:00 |  | 2497 | 52.2% | 43.2% |  | 12 | 9 | 0 | publicat |
+| 002-triunghi-3-4-8 | Facebook | 2026-12-20 12:00 |  | 4 |  | 5.7% |  | 0 |  |  | publicat |
 | 003-patrat-dreptunghi | TikTok | 2026-12-14 |  | 2300 | 48% | ~27,5% (calculat din 13,2 s) | 5,0% |  |  |  | publicat; la 48 h: +6 urmăritori, timp total 8h58m40s, timp mediu 13,2 s; pe 21.12, 11:15: 2627 vizualizări |
 | 003-patrat-dreptunghi | Shorts | 2026-12-17 12:00 | Pătratul e dreptunghi? Primul instinct te păcălește | 1687 |  | 69.7% |  | 5 | 0 | 0 | publicat |
-| 003-patrat-dreptunghi | Instagram | 2026-12-25 12:30 |  | 2087 | 63.5% | 37.4% |  | 0 | 8 | 16 | publicat |
+| 003-patrat-dreptunghi | Instagram | 2026-12-25 12:30 |  | 2109 | 63.5% | 37.5% |  | 0 | 8 | 16 | publicat |
 | 003-patrat-dreptunghi | Facebook | 2026-12-19 12:00 |  | 1 |  | 8.7% |  | 0 |  |  | publicat |
 | 004-ordinea-operatiilor | TikTok | 2026-12-14 |  | 45500 | 47% | ~23,9% (calculat din 10,7 s) | 5,21% | 290 | 66 | 29 | publicat; la 48 h: 292 aprecieri, +59 urmăritori, timp total 144h01m, timp mediu 10,7 s; pe 21.12, 11:15: 74633 vizualizări; pe 22.12, 09:33: 74765 vizualizări (captură de profil) |
 | 004-ordinea-operatiilor | Shorts | 2026-12-16 12:00 | Cât face 8 − 3 + 2? Mulți greșesc | 21 |  | 80.4% |  | 1 | 0 | 0 | publicat |
-| 004-ordinea-operatiilor | Instagram | 2026-12-26 18:30 |  | 2257 | 45.9% | 24.1% |  | 2 | 2 | 4 | publicat |
+| 004-ordinea-operatiilor | Instagram | 2026-12-26 18:30 |  | 2290 | 45.5% | 24.2% |  | 4 | 2 | 4 | publicat |
 | 004-ordinea-operatiilor | Facebook | 2026-12-18 12:00 |  | 3 |  | 1.6% |  | 0 |  |  | publicat |
 | 005-procente-10 | TikTok | 2026-12-15 09:00 |  | 879 | 44% | ~24,4% (calculat din 11,9 s) | 4,25% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 3h11m, timp mediu 11,9 s; pe 21.12, 11:15: 914 vizualizări; pe 22.12, 09:33: 922 vizualizări (captură de profil) |
 | 005-procente-10 | Shorts | 2026-12-16 18:00 | Scumpit cu 10%, apoi ieftinit cu 10%: costă la fel? | 1334 |  | 67.4% |  | 5 | 6 | 3 | publicat |
-| 005-procente-10 | Instagram | 2026-12-27 12:00 |  | 1026 | 48.1% | 27.3% |  | 1 | 5 | 0 | publicat |
+| 005-procente-10 | Instagram | 2026-12-27 12:00 |  | 1240 | 47.7% | 28.1% |  | 3 | 5 | 0 | publicat |
 | 005-procente-10 | Facebook | 2026-12-17 12:00 |  | 1 |  | 3% |  | 0 |  |  | publicat |
 | 006-minus-trei-patrat | TikTok | 2026-12-15 13:50 |  | 408 | 36% | ~19,3% (calculat din 8,6 s) | 3,24% |  |  |  | publicat; citit pe 16.12 (~1 zi): +0 urmăritori, timp total 1h02m07s, timp mediu 8,6 s; pe 21.12, 11:15: 545 vizualizări; pe 22.12, 09:33: 599 vizualizări (captură de profil); pe 23.12, 13:09: 613 vizualizări (captură de profil) |
 | 006-minus-trei-patrat | Shorts | 2026-12-15 18:00 | −3² și (−3)²: dau același rezultat? | 1210 |  | 46.9% |  | 1 | 0 | 0 | publicat |
-| 006-minus-trei-patrat | Instagram | 2026-12-28 12:01 | | | | | | | | | publicat |
+| 006-minus-trei-patrat | Instagram | 2026-12-28 12:01 |  | 364 | 48.4% | 23.4% |  | 0 | 0 | 0 | publicat |
 | 006-minus-trei-patrat | Facebook | 2026-12-16 12:00 |  | 1 |  | 17% |  | 0 |  |  | publicat |
 | 007-en-ordinea-operatiilor | TikTok | 2026-12-16 |  | 240 |  | ~18,3% (calculat din 10,0 s) | 3,42% | 4 | 1 | 0 | publicat; citit pe 21.12, 11:31 (~5 zile): 10 aprecieri, +1 urmăritori, timp total 0h43m59s, timp mediu 10,0 s; ora postării afișată „11:18”, de confirmat (11:18 sau 23:18); pe 22.12, 09:33: 263 vizualizări (captură de profil); pe 23.12, 13:09: 272 vizualizări (captură de profil) |
-| 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | 45 − 3² · 4 : 6. Pe care o încercuiești? | 1360 |  | 40% |  | 7 | 3 | 3 | publicat |
+| 007-en-ordinea-operatiilor | Shorts | 2026-12-22 12:00 | 45 − 3² · 4 : 6. Pe care o încercuiești? | 1359 |  | 41.4% |  | 10 | 5 | 4 | publicat |
 | 007-en-ordinea-operatiilor | Instagram | 2026-12-22 12:00 |  | 134 | 44.5% | 15.5% |  | 0 | 1 | 0 | publicat |
 | 007-en-ordinea-operatiilor | Facebook | 2026-12-22 12:00 |  | 2 |  | 6.9% |  | 0 |  |  | publicat |
 | 008-en-isoscel-perimetru | TikTok | 2026-12-17 |  | 140 |  | ~16,4% (calculat din 8,8 s) | 3,38% | 1 | 2 | 0 | publicat; citit pe 21.12, 11:30 (~4 zile): 4 aprecieri, +3 urmăritori, timp total 0h21m47s, timp mediu 8,8 s; ora postării afișată „2:43”, de confirmat (02:43 sau 14:43); pe 22.12, 09:33: 161 vizualizări (captură de profil); pe 23.12, 13:09: 166 vizualizări (captură de profil); pe 27.12, 12:02: 177 vizualizări (captură de profil) |
-| 008-en-isoscel-perimetru | Shorts | 2026-12-23 12:00 | Isoscel, baza 10, perimetrul 36. Cât e AB? | 346 |  | 34.1% |  | 0 | 0 | 1 | publicat |
-| 008-en-isoscel-perimetru | Instagram | 2026-12-23 12:00 |  | 127 | 28.2% | 13.4% |  | 0 | 0 | 0 | publicat |
+| 008-en-isoscel-perimetru | Shorts | 2026-12-23 12:00 | Isoscel, baza 10, perimetrul 36. Cât e AB? | 349 |  | 33.6% |  | 0 | 0 | 1 | publicat |
+| 008-en-isoscel-perimetru | Instagram | 2026-12-23 12:00 |  | 128 | 28.8% | 13.4% |  | 0 | 0 | 0 | publicat |
 | 008-en-isoscel-perimetru | Facebook | 2026-12-23 12:00 |  | 106 |  | 5.3% |  | 0 |  |  | publicat |
 | 009-en-proportionalitate | TikTok | 2026-12-18 |  | 1883 | 48% | ~21,3% (calculat din 9,7 s) | 1,66% | 4 | 8 | 3 | publicat; citit pe 21.12, 11:27 (~3 zile): 20 aprecieri, +3 urmăritori, timp total 5h20m45s, timp mediu 9,7 s; ora postării afișată „4:24”, de confirmat (04:24 sau 16:24); pe 22.12, 09:33: 2070 vizualizări (captură de profil); pe 23.12, 13:09: 2188 vizualizări (captură de profil); pe 27.12, 12:02: 2374 vizualizări (captură de profil) |
-| 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | 6 caiete costă 42 de lei. Cât costă 2? | 1279 |  | 50.2% |  | 3 | 2 | 0 | publicat |
+| 009-en-proportionalitate | Shorts | 2026-12-24 12:00 | 6 caiete costă 42 de lei. Cât costă 2? | 1298 |  | 50.4% |  | 6 | 2 | 0 | publicat |
 | 009-en-proportionalitate | Instagram | 2026-12-29 12:00 | | | | | | | | | programat |
 | 009-en-proportionalitate | Facebook | 2026-12-24 12:00 |  | 0 |  | 0% |  | 0 |  |  | publicat |
 | 010-impartire-la-jumatate | TikTok | 2026-12-21 10:37 |  | 4464 | 42% | ~26,1% (calculat din 11,1 s) | 4,66% | 6 | 15 | 2 | publicat; citit pe 22.12, 09:36 (~23 h, TikTok Studio): 45 aprecieri, +9 urmăritori, timp total 13h42m21s, timp mediu 11,1 s, durata 42,54 s; pe 21.12, 11:15: 176 vizualizări (captură); pe 22.12, 09:33: 4417 vizualizări (captură de profil); pe 23.12, 13:09: 6875 vizualizări (captură de profil, ~51 h); rămași la 3 s: 42% (dat de utilizator pe 23.12); pe 27.12, 12:02: 9529 vizualizări (captură de profil) |
-| 010-impartire-la-jumatate | Shorts | 2026-12-22 18:00 | Cât face 6 împărțit la o jumătate? | 1425 |  | 54.4% |  | 2 | 7 | 1 | publicat |
+| 010-impartire-la-jumatate | Shorts | 2026-12-22 18:00 | Cât face 6 împărțit la o jumătate? | 1429 |  | 57.8% |  | 4 | 9 | 4 | publicat |
 | 010-impartire-la-jumatate | Instagram | 2026-12-21 09:35 | | | | | | | | | publicat |
 | 010-impartire-la-jumatate | Facebook | 2026-12-21 09:33 | | | | | | | | | publicat |
 | 011-inmultire-zecimale | TikTok | 2026-12-21 12:30 | | 10147 | 54% | ~42,0% (calculat din 12,0 s, durata 28,6 s din QA) | 9,47% | 7 | 23 | 6 | publicat; test de început; citit pe 23.12, 13:13 (~48,7 h, TikTok Studio): 10,1K vizualizări, 122 aprecieri, +4 urmăritori, timp total 36h17m16s, timp mediu 12,0 s; rămași la 3 s: 54% (dat de utilizator, din graficul de retenție); vizualizările din coloană: captura de profil 23.12, 13:09; pe 22.12, 09:33: 8802 vizualizări (captură de profil), la ~21 h; pe 27.12, 12:02: 10864 vizualizări (captură de profil) |
-| 011-inmultire-zecimale | Shorts | 2026-12-23 18:00 | 0,3 · 0,2 = 0,6. De ce e greșit? | 1391 |  | 53.7% |  | 1 | 5 | 0 | publicat |
-| 011-inmultire-zecimale | Instagram | 2026-12-23 18:00 |  | 7019 | 61.4% | 47.6% |  | 4 | 14 | 78 | publicat |
-| 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 |  | 244 |  | 32.1% |  | 0 |  |  | publicat |
+| 011-inmultire-zecimale | Shorts | 2026-12-23 18:00 | 0,3 · 0,2 = 0,6. De ce e greșit? | 1403 |  | 54.7% |  | 2 | 5 | 0 | publicat |
+| 011-inmultire-zecimale | Instagram | 2026-12-23 18:00 |  | 7130 | 61.2% | 47.4% |  | 8 | 14 | 78 | publicat |
+| 011-inmultire-zecimale | Facebook | 2026-12-23 18:00 |  | 246 |  | 32% |  | 0 |  |  | publicat |
 | 012-adunare-fractii | TikTok | 2026-12-22 12:30 | 1/2 + 1/3 = 2/5. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 24.12, 12:30; pe 23.12, 13:09: 415 vizualizări (captură de profil, ~24,5 h); pe 27.12, 12:02: 458 vizualizări (captură de profil, ~119,5 h) |
-| 012-adunare-fractii | Shorts | 2026-12-24 18:00 | 1/2 + 1/3 = 2/5. De ce e greșit? | 1279 |  | 45.9% |  | 1 | 1 | 0 | publicat |
-| 012-adunare-fractii | Instagram | 2026-12-25 12:15 |  | 1585 | 55.2% | 36% |  | 1 | 0 | 8 | publicat |
-| 012-adunare-fractii | Facebook | 2026-12-24 18:00 |  | 0 |  | 0% |  | 0 |  |  | publicat |
+| 012-adunare-fractii | Shorts | 2026-12-24 18:00 | 1/2 + 1/3 = 2/5. De ce e greșit? | 1284 |  | 46.9% |  | 2 | 1 | 1 | publicat |
+| 012-adunare-fractii | Instagram | 2026-12-25 12:15 |  | 1586 | 55.3% | 36% |  | 2 | 0 | 8 | publicat |
+| 012-adunare-fractii | Facebook | 2026-12-24 18:00 |  | 2 |  | 3.2% |  | 0 |  |  | publicat |
 | 013-comparare-zecimale | TikTok | 2026-12-23 13:08 | Ce e mai mare: 0,5 sau 0,45? | 1216 | | ~37,1% (calculat din 10,2 s, durata 27,47 s) | 9,26% | 1 | 6 | 3 | publicat; citit pe 27.12, 12:08 (~95 h, TikTok Studio): 19 aprecieri, +2 urmăritori, timp total 3h41m23s, timp mediu 10,2 s; retenția la 3 s nu se vede; pe 27.12, 15:22: 1220 vizualizări (captură de profil) |
-| 013-comparare-zecimale | Shorts | 2026-12-25 18:00 | Ce e mai mare: 0,5 sau 0,45? | 1341 |  |  |  | 0 |  |  | publicat |
-| 013-comparare-zecimale | Instagram | 2026-12-25 18:00 |  | 1657 | 60.9% | 40.5% |  | 0 | 1 | 4 | publicat |
-| 013-comparare-zecimale | Facebook | 2026-12-25 18:00 |  | 243 |  | 17% |  | 0 |  |  | publicat |
+| 013-comparare-zecimale | Shorts | 2026-12-25 18:00 | Ce e mai mare: 0,5 sau 0,45? | 1386 |  | 61.5% |  | 0 | 4 | 0 | publicat |
+| 013-comparare-zecimale | Instagram | 2026-12-25 18:00 |  | 1662 | 60.9% | 40.5% |  | 0 | 1 | 4 | publicat |
+| 013-comparare-zecimale | Facebook | 2026-12-25 18:00 |  | 262 |  | 18.7% |  | 0 |  |  | publicat |
 | 014-doi-la-puterea-trei | TikTok | 2026-12-24 19:27 | 2³ = 6. De ce e greșit? | 10645 | 60% | ~36,3% (calculat din 11,3 s, durata 31,17 s) | 6,89% | 121 | | 9 | publicat; citit pe 27.12, 12:08 (~64,5 h, TikTok Studio): 10,6K vizualizări, 127 aprecieri, +6 urmăritori, timp total 36h40m40s, timp mediu 11,3 s; rămași la 3 s: 60% (dat de utilizator); salvările nu se văd în captură; pe 27.12, 12:02: 10645 vizualizări (captură de profil, ~64,5 h); pe 27.12, 15:22: 10673 vizualizări (captură de profil) |
-| 014-doi-la-puterea-trei | Shorts | 2026-12-26 18:00 | 2³ = 6. De ce e greșit? | 1663 |  |  |  | 15 |  |  | publicat |
-| 014-doi-la-puterea-trei | Instagram | 2026-12-26 18:00 |  | 1361 | 62.9% | 36.9% |  | 15 | 4 | 3 | publicat |
-| 014-doi-la-puterea-trei | Facebook | 2026-12-26 18:00 |  | 342 |  | 21.6% |  | 0 |  |  | publicat |
+| 014-doi-la-puterea-trei | Shorts | 2026-12-26 18:00 | 2³ = 6. De ce e greșit? | 1747 |  | 57.2% |  | 31 | 7 | 0 | publicat |
+| 014-doi-la-puterea-trei | Instagram | 2026-12-26 18:00 |  | 1376 | 62.6% | 36.9% |  | 33 | 4 | 3 | publicat |
+| 014-doi-la-puterea-trei | Facebook | 2026-12-26 18:00 |  | 361 |  | 21.8% |  | 0 |  |  | publicat |
 | 015-inmultire-puteri | TikTok | 2026-12-27 10:14 | 2² · 2³ = 2⁶. De ce e greșit? | | | | | | | | publicat; de citit la 48 h: 29.12, 10:14; pe 27.12, 12:02: 328 vizualizări (captură de profil); pe 27.12, 15:23 (~5 h, TikTok Studio): 2147 vizualizări, 29 aprecieri, 16 comentarii, 0 distribuiri, 5 salvări, +1 urmăritor, timp total 6h25m05s, timp mediu 10,2 s (~31,6% din 32,25 s, calculat), complete 7% |
-| 015-inmultire-puteri | Shorts | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 898 |  |  |  | 10 |  |  | publicat |
-| 015-inmultire-puteri | Instagram | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 552 | 53% | 32.2% |  | 2 | 1 | 0 | publicat |
-| 015-inmultire-puteri | Facebook | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 192 |  | 17.9% |  | 0 |  |  | publicat |
+| 015-inmultire-puteri | Shorts | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 1499 |  |  |  | 11 |  |  | publicat |
+| 015-inmultire-puteri | Instagram | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 1687 | 51.5% | 34.9% |  | 7 | 3 | 0 | publicat |
+| 015-inmultire-puteri | Facebook | 2026-12-27 18:00 | 2² · 2³ = 2⁶. De ce e greșit? | 226 |  | 18.9% |  | 0 |  |  | publicat |
 | 016-comparare-fractii | TikTok | | 1/4 > 1/3. De ce e greșit? | | | | | | | | de publicat |
-| 016-comparare-fractii | Shorts | 2026-12-28 18:00 | Ce e mai mare: 1/4 sau 1/3? | | | | | | | | publicat |
-| 016-comparare-fractii | Instagram | 2026-12-28 21:12 | 1/4 > 1/3. De ce e greșit? | | | | | | | | publicat |
-| 016-comparare-fractii | Facebook | 2026-12-28 18:00 | 1/4 > 1/3. De ce e greșit? | | | | | | | | publicat |
+| 016-comparare-fractii | Shorts | 2026-12-28 18:00 | Ce e mai mare: 1/4 sau 1/3? | 1295 |  |  |  | 1 |  |  | publicat |
+| 016-comparare-fractii | Instagram | 2026-12-28 21:12 | 1/4 > 1/3. De ce e greșit? | 528 | 65.8% | 41.4% |  | 1 | 2 | 0 | publicat |
+| 016-comparare-fractii | Facebook | 2026-12-28 18:00 | 1/4 > 1/3. De ce e greșit? | 202 |  | 24.8% |  | 0 |  |  | publicat |
 | 017-impartire-inmultire | TikTok | | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | de publicat |
 | 017-impartire-inmultire | Shorts | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
 | 017-impartire-inmultire | Instagram | 2026-12-29 18:00 | 6 : 2 · 3 = 1. De ce e greșit? | | | | | | | | programat |
@@ -88,6 +88,22 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 021-patratul-sumei | Shorts | 2026-12-31 18:00 | (2 + 3)² = 13. De ce e greșit? | | | | | | | | programat |
 | 021-patratul-sumei | Instagram | 2026-12-31 18:00 | (2 + 3)² = 13. De ce e greșit? | | | | | | | | programat |
 | 021-patratul-sumei | Facebook | 2026-12-31 18:00 | (2 + 3)² = 13. De ce e greșit? | | | | | | | | programat |
+| 022-patrat-zecimale | TikTok | | 0,2² = 0,4. De ce e greșit? | | | | | | | | de publicat |
+| 022-patrat-zecimale | Shorts | 2027-01-02 18:00 | 0,2² = 0,4. De ce e greșit? | | | | | | | | programat |
+| 022-patrat-zecimale | Instagram | 2027-01-02 18:00 | 0,2² = 0,4. De ce e greșit? | | | | | | | | programat |
+| 022-patrat-zecimale | Facebook | 2027-01-02 18:00 | 0,2² = 0,4. De ce e greșit? | | | | | | | | programat |
+| 023-ore-minute | TikTok | | 1 h 30 min = 1,3 h. De ce e greșit? | | | | | | | | de publicat |
+| 023-ore-minute | Shorts | 2027-01-03 18:00 | 1 h 30 min = 1,3 h. De ce e greșit? | | | | | | | | programat |
+| 023-ore-minute | Instagram | 2027-01-03 18:00 | 1 h 30 min = 1,3 h. De ce e greșit? | | | | | | | | programat |
+| 023-ore-minute | Facebook | 2027-01-03 18:00 | 1 h 30 min = 1,3 h. De ce e greșit? | | | | | | | | programat |
+| 024-adunare-puteri | TikTok | | 2³ + 2³ = 2⁶. De ce e greșit? | | | | | | | | de publicat |
+| 024-adunare-puteri | Shorts | 2027-01-04 18:00 | 2³ + 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
+| 024-adunare-puteri | Instagram | 2027-01-04 18:00 | 2³ + 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
+| 024-adunare-puteri | Facebook | 2027-01-04 18:00 | 2³ + 2³ = 2⁶. De ce e greșit? | | | | | | | | programat |
+| 025-radical-suma | TikTok | | √(9 + 16) = 7. De ce e greșit? | | | | | | | | de publicat |
+| 025-radical-suma | Shorts | 2027-01-05 18:00 | √(9 + 16) = 7. De ce e greșit? | | | | | | | | programat |
+| 025-radical-suma | Instagram | 2027-01-05 18:00 | √(9 + 16) = 7. De ce e greșit? | | | | | | | | programat |
+| 025-radical-suma | Facebook | 2027-01-05 18:00 | √(9 + 16) = 7. De ce e greșit? | | | | | | | | programat |
 
 ## Analiză 16.12.2026
 

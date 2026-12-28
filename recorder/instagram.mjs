@@ -73,6 +73,16 @@ const COPERTE = [
     + T(540, 1010, 170, '1 m²', p.cern) + T(235, 1220, 140, '=', p.cern) + T(605, 1220, 130, '100 cm²', p.cern) + L(330, 1245, 880, 1095, p.rosu, 18) },
   { id: '021', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
     + T(540, 1010, 160, '(2 + 3)²', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '13', p.cern) + L(520, 1250, 760, 1070, p.rosu, 20) },
+  { id: '022', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(520, 1010, 180, '0,2', p.cern) + T(690, 930, 105, '2', p.cern) + T(370, 1225, 170, '=', p.cern) + T(640, 1225, 190, '0,4', p.cern) + L(500, 1250, 780, 1070, p.rosu, 20) },
+  { id: '023', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1000, 140, '1 h 30 min', p.cern) + T(260, 1225, 170, '=', p.cern) + T(620, 1225, 170, '1,3 h', p.cern) + L(400, 1250, 840, 1075, p.rosu, 20) },
+  { id: '024', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(290, 1010, 180, '2', p.cern) + T(375, 930, 100, '3', p.cern) + T(520, 1010, 160, '+', p.cern) + T(675, 1010, 180, '2', p.cern) + T(760, 930, 100, '3', p.cern)
+    + T(400, 1225, 170, '=', p.cern) + T(610, 1225, 180, '2', p.cern) + T(695, 1145, 100, '6', p.cern) + L(500, 1215, 775, 1150, p.rosu, 20) },
+  { id: '025', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(600, 1010, 150, '9 + 16', p.cern) + L(235, 965, 265, 950, p.cern, 14) + L(265, 950, 300, 1025, p.cern, 14) + L(300, 1025, 345, 868, p.cern, 14) + L(345, 868, 860, 868, p.cern, 14)
+    + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '7', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

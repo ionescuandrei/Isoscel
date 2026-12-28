@@ -1,0 +1,20 @@
+De ce e greșit?
+Ai scos radicalul
+din fiecare: 3 plus 4.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Radicalul acoperă
+toată suma.
+Întâi aduni:
+9 plus 16 fac 25.
+Radical din 25 e 5.
+Deci 5, nu 7.
+Verifică:
+5 la pătrat fac 25,
+dar 7 la pătrat fac 49.
+Întâi calculezi
+tot ce e sub radical,
+apoi extragi radicalul.
+Dar asta, cât face?
+Scrie în comentarii.

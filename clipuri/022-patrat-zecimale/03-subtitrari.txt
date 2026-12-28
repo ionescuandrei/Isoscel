@@ -1,0 +1,18 @@
+De ce e greșit?
+Ai înmulțit 0,2 cu 2.
+Pare logic.
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+La pătrat înseamnă
+0,2 ori 0,2.
+2 ori 2 fac 4,
+iar zecimi ori zecimi
+dau sutimi.
+4 sutimi.
+Deci 0,04, nu 0,4.
+La înmulțire,
+numeri zecimalele
+de la ambii factori:
+una și una, două.
+Dar asta, cât face?
+Scrie în comentarii.

@@ -36,6 +36,8 @@ export default {
       r = await fetch('https://api.brevo.com/v3/contacts/doubleOptinConfirmation', {
         method: 'POST', headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(corp) });
     } catch { return du(url, '/parinti/eroare'); }
+    // Diagnostic: doar statusul și codul Brevo, fără adresă (se vede cu npx wrangler tail)
+    if (!r.ok) { const t = await r.clone().text().catch(() => ''); console.log('brevo', r.status, t.replace(/[^\s"@]+@[^\s"]+/g, '<adresa>').slice(0, 300)); }
     // 201 = e-mailul de confirmare a plecat. La o adresă deja abonată nu spunem nimic diferit, ca formularul să nu arate cine e în listă.
     if (r.ok || r.status === 400) {
       if (r.status === 400) { const e = await r.json().catch(() => ({})); if (e.code !== 'duplicate_parameter' && e.code !== 'duplicate_request') return du(url, '/parinti/eroare'); }

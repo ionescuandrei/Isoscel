@@ -1,19 +1,28 @@
 # Lista părinților (Brevo): stare și lansare
 
-## Ce e gata (local, nepublicat)
-- `worker/abonare.mjs`: primește formularul la `POST /api/abonare` și cere la Brevo o abonare cu dublă confirmare. Nu scrie jurnale și nu păstrează adresa. Respinge cererile din alte site-uri, adresele greșite și formularul fără acord. Câmpul ascuns `site` oprește roboții simpli.
+## Stare: lansat pe 28.12.2026
+- Publicat pe isoscel.com: Worker-ul, paginile /parinti și confidențialitatea nouă (contact salut@isoscel.com, cu Email Routing spre Gmail).
+- Proba reală trecută: formular → e-mail de confirmare → /parinti/confirmat → contactul apare în lista 3.
+- Lecție: Brevo refuză cu `400 invalid_parameter: An active DOI template does not exist` dacă șablonul nu e **activ**, iar un șablon fără design nu se poate activa.
+- Diagnostic: la un răspuns de eroare, Worker-ul scrie doar statusul și codul Brevo (adresa e înlocuită cu `<adresa>`). Se vede numai cu `npx wrangler tail isoscel`; Cloudflare nu îl păstrează.
+- Urmează: linkurile spre /parinti (teste, final de lecție, prima pagină, bio), apoi primul e-mail „Capcana săptămânii”, auditat de Agentul 3.
+
+## Ce s-a construit
+- `worker/abonare.mjs`: primește formularul la `POST /api/abonare` și cere la Brevo o abonare cu dublă confirmare. Nu păstrează adresa; la erori scrie doar codul Brevo. Respinge cererile din alte site-uri, adresele greșite și formularul fără acord. Câmpul ascuns `site` oprește roboții simpli.
 - `worker/pagini.mjs` scrie `site/parinti/`: pagina cu formularul, plus paginile „Verifică-ți e-mailul”, „Gata, ești în listă” și 3 pagini de eroare.
 - `site/_headers`: pe `/parinti/*`, `form-action 'self'`, fără JavaScript.
-- `site/.assetsignore` conține `parinti/`, ca paginile să nu se publice înainte de lansare. Îl scoți de acolo la lansare.
+- `site/.assetsignore`: `parinti/` scos la lansare.
 - Proba locală: `npx wrangler dev -c wrangler.parinti.jsonc`, cu `SIMULARE=1` în `.dev.vars`. Adresa nu pleacă nicăieri. Pentru proba locală scoți temporar `parinti/` din `.assetsignore`.
 
 ## Ce face utilizatorul în Brevo
 1. Cont pe brevo.com (planul gratuit).
-2. **Contacts → Lists:** lista „Părinți”. Notezi id-ul ei.
-3. **Templates:** șablonul de confirmare (Double opt-in), cu butonul spre `{{ params.DOIurl }}`. Notezi id-ul lui.
-4. **Senders, Domains:** domeniul `isoscel.com`, cu înregistrările DNS cerute de Brevo (DKIM, SPF, DMARC) puse în Cloudflare. Expeditorul: `salut@isoscel.com`.
+2. **Contacts → Lists:** lista „Părinți”. Notezi id-ul ei. **Făcut: id 3** (`BREVO_LISTA=3`).
+3. **Templates:** șablonul de confirmare (Double opt-in), cu butonul spre `{{ params.DOIurl }}`. Notezi id-ul lui. **Făcut: id 7** (`BREVO_SABLON=7`). Expeditorul e temporar adresa Gmail; după autentificarea domeniului trece pe `salut@isoscel.com`.
+4. **Făcut (28.12):** domeniul autentificat automat prin Cloudflare (brevo-code, DKIM brevo1/brevo2, DMARC p=none), expeditorul `salut@isoscel.com` adăugat. Email Routing pornit tot pe 28.12: `salut@isoscel.com` → Gmail. **Senders, Domains:** domeniul `isoscel.com`, cu înregistrările DNS cerute de Brevo (DKIM, SPF, DMARC) puse în Cloudflare. Expeditorul: `salut@isoscel.com`.
    - Ca să primești răspunsurile: Cloudflare Email Routing, de la `salut@isoscel.com` spre adresa ta personală.
 5. **SMTP & API → API keys:** o cheie nouă, numită de exemplu „isoscel-worker”. Nu o lipești în chat și nu o scrii în fișiere. O pui direct ca secret: `npx wrangler secret put BREVO_API_KEY`.
+   - Cheia e „Restricted”, doar cu **Contacts: All**. Dacă proba reală dă eroare, se adaugă „Transactional email: All” și se refac cheia și secretul.
+   - **Expiră după 1 an (decembrie 2027) și după 90 de zile în care nu e folosită.** Cheie nouă înainte de expirare; dacă formularul n-a avut abonări 90 de zile, verifici cheia înainte de orice campanie spre /parinti.
 6. Opțional: atributul de contact `SURSA` (text), ca să vedem din ce pagină a venit abonarea. După ce există: `BREVO_ATRIBUT_SURSA=1`.
 
 ## Lansarea (după acordul utilizatorului)

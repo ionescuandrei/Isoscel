@@ -1,10 +1,14 @@
-// Site-ul isoscel: fișiere statice din site/, fără cod pe server. Publicare: npx wrangler deploy
+// Site-ul isoscel: fișiere statice din site/, plus worker/abonare.mjs (doar formularul /parinti spre Brevo). Publicare: npx wrangler deploy
 {
   "name": "isoscel",
   "compatibility_date": "2026-12-07",
   // Fără jurnale de cereri: politica de confidențialitate promite că nu urmărim vizitatorii.
   "observability": { "enabled": false },
-  "assets": { "directory": "site" },
+  // Worker-ul răspunde doar la /api/abonare; restul cererilor merg direct la fișierele din site/
+  "main": "worker/abonare.mjs",
+  "assets": { "directory": "site", "binding": "ASSETS" },
+  // Lista „Părinți” (id 3) și șablonul de confirmare (id 7) din Brevo. Cheia e secret: npx wrangler secret put BREVO_API_KEY
+  "vars": { "BREVO_LISTA": "3", "BREVO_SABLON": "7" },
   // Adresa veche rămâne pornită: o au descrierile și bio-urile puse înainte de domeniu.
   "workers_dev": true,
   "preview_urls": false,

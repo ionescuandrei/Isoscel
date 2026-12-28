@@ -1,0 +1,9 @@
+.abonare{display:grid;gap:10px;max-width:520px;margin:26px 0;padding:22px;background:#fff;border:2px solid #15171c;border-radius:16px}
+.abonare label{font-weight:600}
+.abonare input[type=email]{font:inherit;font-size:18px;padding:12px 14px;border:2px solid #15171c;border-radius:12px;width:100%;box-sizing:border-box}
+.abonare input[type=email]:focus{outline:3px solid #ffd92e;outline-offset:1px}
+.abonare .acord{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.abonare .acord input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:#15171c}
+.abonare button{justify-self:start;font:inherit;cursor:pointer}
+.abonare .capcana{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.mic{font-size:15px;color:#5a606b}

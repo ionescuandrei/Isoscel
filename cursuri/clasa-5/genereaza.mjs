@@ -8,6 +8,7 @@ import cap3 from '../../fise/caiet-clasa-5/cap3.mjs';
 import cap4 from '../../fise/caiet-clasa-5/cap4.mjs';
 import CAPCANE from '../../capcane/clipuri.mjs';
 import { DESCRIERI, og } from './descrieri.mjs';
+import { invitatie, vecine } from './invitatie.mjs';
 const AICI = new URL('./', import.meta.url), nr = process.argv[2] || '14', SITE = process.argv.includes('--site');
 const CURS = new URL('../../site/curs/clasa-5/', AICI);
 const BAZA = SITE ? '../../' : '../../../site/'; // pe site, lecția stă în site/curs/clasa-5/
@@ -19,6 +20,11 @@ const L = (await import(new URL(`lectii/${nr}/lectie.mjs`, AICI))).default, CAPS
 // Testul de final al capitolului: [pagina, dosarul din teste/]
 const TEST = { 0: ['test-naturale', 'naturale'], 1: ['test-fractii', 'fractii'], 2: ['test-zecimale', 'zecimale'], 3: ['test-geometrie', 'geometrie'] };
 const START = CAPS.slice(0, L.cap).reduce((n, c) => n + c.l.length, 1);
+// Butoanele de la final: lecția dinainte și cea de după; după ultima lecție din capitol urmează testul lui (la fel ca butonul de după exerciții)
+const TOATE = CAPS.flatMap(c => c.l), EXT = SITE ? '' : '.html';
+const exista = (n, t) => fs.existsSync(SITE ? new URL(`${t ? t[0] : n}.html`, CURS) : new URL(t ? `teste/${t[1]}/test.mjs` : `lectii/${n}/lectie.mjs`, AICI));
+const lec = n => TOATE[n - 1] && exista(n) ? { href: n + EXT, sus: `Lecția ${n}`, t: TOATE[n - 1].t } : null;
+const urmT = L.idx === C.l.length - 1 && TEST[L.cap] && exista(0, TEST[L.cap]) ? { href: TEST[L.cap][0] + EXT, sus: 'Testul de final', t: C.t } : null;
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 // CSP-ul site-ului interzice stilurile inline: lățimea desenelor trece în atribut
 const curat = h => h.replace(/\(<span class="nb">/g, '<span class="nb">(').replace(/<svg([^>]*?) ?style="[^"]*"([^>]*)>/g, '<svg$1$2>').replace(/<svg([^>]*)viewBox="0 0 (\d+) (\d+)"/g, '<svg$1width="$2" height="$3" viewBox="0 0 $2 $3"').replace(/ style="[^"]*"/g, '');
@@ -65,10 +71,11 @@ ${pregatire}${areVideo ? `<div class="doua clip"><div><h2>Vezi clipul</h2><video
 <div class="doua egal"><div class="cutie say">${curat(zero('x'))}<div><h3>Capcana lui Zero</h3><p>${m(T.z)}</p></div></div><div class="cutie say">${curat(iso(''))}<div><h3>Iso repară</h3><p>${m(T.i)}</p></div></div></div>
 </div></section>
 ${rezolvate}<section class="lucru" id="exersez"><div class="ingust"><h2>Acum tu</h2><ol id="pasi" aria-hidden="true"></ol><div class="cutie" id="card"><noscript>Exercițiile au nevoie de JavaScript. Le găsești și în caietul PDF.</noscript></div></div></section>
-<section><div class="wrap"><h2>${C.t}</h2><ol class="cuprins">${C.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${START + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${START + i}.html`, CURS) : new URL(`lectii/${START + i}/lectie.mjs`, AICI)) ? `<a href="${START + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
+<section class="final"><div class="wrap">${vecine(lec(START + L.idx - 1), urmT || lec(START + L.idx + 1))}
+${invitatie(BAZA)}
+<h2>${C.t}</h2><ol class="cuprins">${C.l.map((x, i) => `<li${i === L.idx ? ' class="on" aria-current="page"' : ''}><b>${START + i}</b><span>${i === L.idx ? x.t : fs.existsSync(SITE ? new URL(`${START + i}.html`, CURS) : new URL(`lectii/${START + i}/lectie.mjs`, AICI)) ? `<a href="${START + i}${SITE ? '' : '.html'}">${x.t}</a>` : `${x.t}<small>în pregătire</small>`}</span></li>`).join('')}</ol>
 ${TEST[L.cap] && fs.existsSync(SITE ? new URL(`${TEST[L.cap][0]}.html`, CURS) : new URL(`teste/${TEST[L.cap][1]}/test.mjs`, AICI)) ? `<p><a class="btn btn-ink" href="${TEST[L.cap][0]}${SITE ? '' : '.html'}">Testul de final: ${C.t}</a></p>` : ''}${capc.length ? `\n<p>Capcane din clipuri: ${capc.map(c => `<a href="../../capcane/${c.slug}">${titluC(c)}</a>`).join(' · ')}</p>` : ''}
-<p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p>
-<p><b>Ești părinte?</b> O dată pe săptămână, un e-mail scurt cu greșeala de matematică a săptămânii și trei întrebări de pus copilului. <a href="${BAZA}parinti/">Abonează-te gratuit</a></p></div></section>
+<p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}<a href="${BAZA}fise/caiet-clasa-5.pdf">Caietul întreg în PDF</a> are încă opt exerciții pentru fiecare lecție, de lucrat pe hârtie.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Progresul rămâne doar în acest browser.</span></div></footer>
 <template id="iso">${curat(iso(''))}</template>
 <script type="application/json" id="date">${JSON.stringify(date).replace(/</g, '\\u003c')}</script><script src="lectie.js"></script></body></html>`;

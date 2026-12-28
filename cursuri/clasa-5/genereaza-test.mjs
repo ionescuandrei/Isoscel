@@ -3,6 +3,8 @@
 import fs from 'fs';
 import { mk } from '../../fise/caiet-clasa-5/motor.mjs';
 import { og } from './descrieri.mjs';
+import { invitatie, vecine } from './invitatie.mjs';
+const CAPS = await Promise.all([1, 2, 3, 4].map(async k => (await import(new URL(`../../fise/caiet-clasa-5/cap${k}.mjs`, import.meta.url))).default));
 const AICI = new URL('./', import.meta.url), nume = process.argv[2] || 'fractii', SITE = process.argv.includes('--site');
 const CURS = new URL('../../site/curs/clasa-5/', AICI), BAZA = SITE ? '../../' : '../../../site/';
 const T = (await import(new URL(`teste/${nume}/test.mjs`, AICI))).default;
@@ -20,6 +22,7 @@ T.itemi.forEach((it, i) => { if (it.v.length !== 3) fail(`itemul ${i + 1}: trebu
   (T.evita || []).forEach(re => { if (re.test(tot)) fail(`${u}: apare ${re} (întrebarea deschisă a unui clip)`); });
 }); });
 const date = { slug: T.slug, o, itemi: T.itemi.map(it => ({ p: it.p, v: it.v.map(({ ok, ...x }) => ({ ...x, q: m(x.q), s: x.s.map(p => p.map(m)), ...(x.parti ? { parti: x.parti.map(p => ({ ...p, q: m(p.q) })) } : {}) })) })) };
+const TOATE = CAPS.flatMap(c => c.l), lec = n => TOATE[n - 1] && fs.existsSync(SITE ? new URL(`${n}.html`, CURS) : new URL(`lectii/${n}/lectie.mjs`, AICI)) ? { href: n + (SITE ? '' : '.html'), sus: `Lecția ${n}`, t: TOATE[n - 1].t } : null;
 const DESC = `Test gratuit de matematică pentru clasa a V-a, ca la o evaluare: ${T.capitol}. Cu rezolvări și cu o recompensă stabilită de părinte.`;
 const out = `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,8 +40,9 @@ ${SITE ? `${og(`${T.titlu} · clasa a V-a`, DESC, `curs/clasa-5/${T.slug}`, T.sl
 <section class="paper"><div class="ingust"><div class="cutie" id="parinte"><h2>Pentru părinte: verifică un cod</h2>
 <p>Copilul primește la final un cod. Scrie-l aici, pe telefonul tău, și vezi punctajul, încercarea și ziua. Un cod scris la întâmplare aproape sigur nu trece.</p>
 <form id="verif" class="rand-f"><input id="codv" autocomplete="off" aria-label="Codul" placeholder="de exemplu 1A2B3-4C"><button class="go">Verifică</button></form><p id="codr" aria-live="polite"></p>
-<p class="mic">Recompensa o stabiliți și o dați voi. Robux, V-Bucks și celelalte sunt mărcile proprietarilor lor; isoscel nu are nicio legătură cu ele și nu vinde nimic. Totul rămâne în acest browser: nu trimitem nicăieri nici recompensa, nici rezultatele.</p>
-<p><b>Pentru tine, pe e-mail:</b> o dată pe săptămână, un e-mail scurt cu greșeala de matematică a săptămânii și trei întrebări de pus copilului. <a href="${BAZA}parinti/">Abonează-te gratuit</a></p></div>
+<p class="mic">Recompensa o stabiliți și o dați voi. Robux, V-Bucks și celelalte sunt mărcile proprietarilor lor; isoscel nu are nicio legătură cu ele și nu vinde nimic. Totul rămâne în acest browser: nu trimitem nicăieri nici recompensa, nici rezultatele.</p></div>
+${invitatie(BAZA)}
+${vecine(lec(T.lectii[1]), lec(T.lectii[1] + 1))}
 <p>${SITE ? '<a href="./">Toate lecțiile clasei a V-a</a>. ' : ''}Recapitulează înainte: lecțiile ${Array.from({ length: T.lectii[1] - T.lectii[0] + 1 }, (_, i) => T.lectii[0] + i).map(n => `<a href="${n}${SITE ? '' : '.html'}">${n}</a>`).join(', ')}.</p></div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Rezultatele rămân doar în acest browser.</span></div></footer>
 <script type="application/json" id="date">${JSON.stringify(date).replace(/</g, '\\u003c')}</script><script src="test.js"></script></body></html>`;

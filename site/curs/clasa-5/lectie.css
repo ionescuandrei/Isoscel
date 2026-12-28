@@ -72,3 +72,9 @@ sup.ns{font-size:.68em;font-weight:800;color:var(--blue);vertical-align:.9em;mar
 .joc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 14px;padding:14px 16px;background:#fff8d6;border:2px solid var(--ink);border-radius:12px}
 .joc .stele{font-size:34px}.joc p{margin:0;flex:1 1 16em}.joc .prinse{flex-basis:100%}
 #card .rand{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+/* Finalul paginii: lecția dinainte / de după și invitația pentru părinți */
+.vecine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.vecine a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;color:var(--ink);text-decoration:none}
+.vecine small{font-size:15px;color:var(--soft)}.vecine .urm{grid-column:2;text-align:right;background:#fff3b8}.vecine a:hover{background:var(--yel)}.vecine a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.invit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:0 0 34px;background:#edf3ff}.invit>div{flex:1 1 20em}.invit h2{margin:0 0 6px;font-size:24px}.invit p{margin:0}.ingust .invit{margin:22px 0}
+@media(max-width:560px){.vecine{grid-template-columns:minmax(0,1fr)}.vecine .urm{grid-column:1;order:-1}.invit .btn{width:100%;justify-content:center}}

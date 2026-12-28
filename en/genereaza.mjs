@@ -1,6 +1,7 @@
 // node en/genereaza.mjs → site/evaluare-nationala/subiectul-1.html (plus test-en.js, en.css). Doar cu VERDICT: APROBAT în en/subiectul-1/02-audit.md.
 import fs from 'fs';
 import { og } from '../cursuri/clasa-5/descrieri.mjs';
+import { invitatie } from '../cursuri/clasa-5/invitatie.mjs';
 import T from './subiectul-1/test.mjs';
 const AICI = new URL('./', import.meta.url), OUT = new URL('../site/evaluare-nationala/', AICI), slug = 'en-subiectul-1';
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
@@ -35,7 +36,8 @@ ${og('Test Evaluarea Națională la matematică: Subiectul I', DESC, 'evaluare-n
 <main><section class="lucru"><div class="ingust"><div class="cutie" id="start"><noscript>Testul are nevoie de JavaScript. Pentru lucru pe hârtie, ai fișa PDF de mai jos.</noscript></div>
 <div id="test" class="test" hidden></div><div id="rez" class="test" hidden></div></div></section>
 <section class="paper"><div class="ingust"><h2>Vrei să lucrezi pe hârtie?</h2><p>Fișa are alți 10 itemi de tipul celor din Subiectul I, cu rezolvări la final.</p><p class="cta"><a class="btn btn-ink" href="/fise/en-subiectul-1.pdf" download>Descarcă fișa PDF</a><a class="btn btn-alb" href="/capcane/">Capcane din clipuri</a></p>
-<p class="mic">Testul e făcut de isoscel, cu numere noi, după forma Subiectului I. Nu e un subiect oficial. După el, exersează și pe modelul publicat de minister.</p></div></section>
+<p class="mic">Testul e făcut de isoscel, cu numere noi, după forma Subiectului I. Nu e un subiect oficial. După el, exersează și pe modelul publicat de minister.</p>
+${invitatie('/')}</div></section>
 </main><footer><div class="wrap"><span>© 2026 isoscel</span><span>Punctajul rămâne doar în acest browser. <a href="/confidentialitate">Confidențialitate</a></span></div></footer>
 <script type="application/json" id="date">${JSON.stringify({ slug, itemi }).replace(/</g, '\\u003c')}</script><script src="test-en.js"></script></body></html>`;
 if (/ style="|undefined|NaN/.test(out)) fail('stil inline sau valoare lipsă în pagină');

@@ -1,0 +1,4 @@
+// Invitația spre e-mailul pentru părinți și butoanele „înapoi / înainte”, comune lecțiilor, testelor de capitol și testului EN. Stilurile sunt în pagini/lectie.css.
+export const invitatie = baza => `<aside class="cutie invit" aria-labelledby="invit-t"><div><h2 id="invit-t">Ești părinte?</h2><p>O dată pe săptămână îți trimitem pe e-mail o greșeală frecventă de matematică, explicată scurt, și trei întrebări de pus copilului.</p></div><a class="btn btn-ink" href="${baza}parinti/">Mă abonez gratuit</a></aside>`;
+// a, b: { href, sus, t } sau null
+export const vecine = (a, b) => a || b ? `<nav class="vecine" aria-label="Înapoi și înainte">${a ? `<a rel="prev" href="${a.href}"><small>← ${a.sus}</small><b>${a.t}</b></a>` : ''}${b ? `<a class="urm" rel="next" href="${b.href}"><small>${b.sus} →</small><b>${b.t}</b></a>` : ''}</nav>` : '';

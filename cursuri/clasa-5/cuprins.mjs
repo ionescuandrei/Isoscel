@@ -39,7 +39,8 @@ const clasa = pagina('../../', 'Clasa a V-a · cursuri online', 'Lecții online 
 <section><div class="wrap">${lectii.map((c, k) => `<h2>${c.t}</h2><ol class="cuprins">${c.l.map(x => pub.includes(x)
     ? `<li class="pub"><b>${x.nr}</b><span><a href="${x.nr}">${x.t}</a></span></li>`
     : `<li><b>${x.nr}</b><span>${x.t}<small>în pregătire</small></span></li>`).join('')}</ol>${test(k)}`).join('')}
-<p class="note">Până apar toate lecțiile online, <a href="../../fise/caiet-clasa-5.pdf">caietul în PDF</a> are toată materia, cu 296 de exerciții și răspunsuri.</p></div></section>
+<p class="note">Până apar toate lecțiile online, <a href="../../fise/caiet-clasa-5.pdf">caietul în PDF</a> are toată materia, cu 296 de exerciții și răspunsuri.</p>
+<p class="note"><b>Ești părinte?</b> O dată pe săptămână, un e-mail scurt cu greșeala de matematică a săptămânii și trei întrebări de pus copilului. <a href="../../parinti/">Abonează-te gratuit</a></p></div></section>
 <section class="paper" id="capcane" hidden></section><script src="progres.js"></script>`);
 
 fs.mkdirSync(CLASA, { recursive: true });

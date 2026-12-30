@@ -1,5 +1,5 @@
 // Test online de tip Evaluarea Națională, Subiectul I: 6 itemi grilă a câte 5 puncte, cu câte 3 variante de numere.
-// Forma: proba din 24.06.2026 (I.1 calcul, I.2 procente sau proporționalitate, I.3 numere întregi și raționale, I.4 perioadă, I.5 răspunsurile a patru elevi, I.6 diagramă cu a/b).
+// Forma: modelul oficial pentru 2027 (I.3 ecuație în numere întregi) și proba din 24.06.2026 (I.1 calcul, I.2 procente sau proporționalitate, I.4 perioadă, I.5 răspunsurile a patru elevi, I.6 diagramă cu a/b).
 // Numerele sunt noi, nu din model sau din examen. o: variantele, în ordinea de pe foaie; r: cea corectă; w: de unde vine fiecare greșeală; s: rezolvarea; ok: verificarea calculată.
 const eq = (x, y) => Math.abs(x - y) < 1e-9;
 const elevi = (cap, l) => ({ cap, l });
@@ -25,16 +25,16 @@ export default {
       { q: 'Un produs costa 150 de lei. După o scumpire cu 20%, produsul costă:', o: ['30 de lei', '120 de lei', '170 de lei', '180 de lei'], r: '180 de lei', link: ['/capcane/scumpit-apoi-ieftinit', 'Capcana cu scumpirea și ieftinirea'],
         w: { '30 de lei': 'Aceasta e doar scumpirea. Trebuie adunată la prețul vechi.', '120 de lei': 'Ai scăzut scumpirea în loc să o aduni.', '170 de lei': 'Ai adunat 20 de lei. Dar 20% din 150 înseamnă 30 de lei.' },
         s: [['20% din 150 = {20/100} · 150 = 30', 'Cu cât se scumpește.'], ['150 + 30 = 180 de lei', 'Prețul nou.']], ok: eq(150 * 0.2, 30) && 150 + 30 === 180 && 150 - 30 === 120 && 150 + 20 === 170 }] },
-    { n: 'Numere întregi și raționale', v: [
-      { q: 'Suma dintre numărul −8 și opusul numărului 5 este egală cu:', o: ['−13', '−3', '3', '13'], r: '−13',
-        w: { '−3': 'Ai adunat chiar 5. Opusul lui 5 este −5.', 3: 'Ai luat opusul lui −8 în loc de −8: 8 − 5 = 3.', 13: 'Ai adunat 8 și 5 fără să ții cont de semne. Suma a două numere negative e negativă.' },
-        s: [['Opusul lui 5 este −5', 'Opusul are semnul schimbat.'], ['−8 + (−5) = −13', 'Ambele sunt negative: adunăm 8 cu 5 și păstrăm minusul.']], ok: -8 + -5 === -13 && -8 + 5 === -3 && 8 - 5 === 3 && 8 + 5 === 13 },
-      { q: 'Suma dintre numărul {1/4} și inversul numărului {4/3} este egală cu:', o: ['{19/12}', '{1/2}', '1', '−{13/12}'], r: '1',
-        w: { '{19/12}': 'Ai adunat chiar {4/3}. Inversul lui {4/3} este {3/4}.', '{1/2}': 'Ai scăzut: {3/4} − {1/4}. Enunțul cere suma.', '−{13/12}': 'Ai folosit opusul, −{4/3}. Inversul se obține schimbând numărătorul cu numitorul.' },
-        s: [['Inversul lui {4/3} este {3/4}', 'Schimbăm numărătorul cu numitorul.'], ['{1/4} + {3/4} = {4/4} = 1', '']], ok: eq(1 / 4 + 3 / 4, 1) && eq(1 / 4 + 4 / 3, 19 / 12) && eq(3 / 4 - 1 / 4, 1 / 2) && eq(1 / 4 - 4 / 3, -13 / 12) },
-      { q: 'Rezultatul calculului |2 − 9| + (−3) este egal cu:', o: ['−10', '4', '−4', '10'], r: '4',
-        w: { '−10': 'Modulul lui −7 este 7, nu −7.', '−4': 'Ai lăsat modulul negativ și ai adunat 3: −7 + 3.', 10: 'Ai adunat 3 în loc de −3.' },
-        s: [['2 − 9 = −7', 'Întâi calculul din modul.'], ['|−7| = 7', 'Modulul este distanța până la 0, deci nu e negativ.'], ['7 + (−3) = 4', '']], ok: Math.abs(2 - 9) - 3 === 4 && -7 - 3 === -10 && -7 + 3 === -4 && 7 + 3 === 10 }] },
+    { n: 'Ecuații cu numere întregi', v: [
+      { q: 'Soluția ecuației 5 − x = 12 în mulțimea numerelor întregi este egală cu:', o: ['17', '7', '−7', '−17'], r: '−7',
+        w: { 17: 'Ai adunat 12 cu 5. Verificare: 5 − 17 = −12, nu 12.', 7: 'Ai ajuns la −x = 7 și ai uitat de minusul lui x. Verificare: 5 − 7 = −2, nu 12.', '−17': 'Ai scris −x = 12 + 5. Când 5 trece în partea cealaltă, devine −5.' },
+        s: [['−x = 12 − 5 = 7', 'Scădem 5 din ambii membri.'], ['x = −7', 'Schimbăm semnul în ambii membri.'], ['5 − (−7) = 5 + 7 = 12', 'Verificare în ecuația de la început.']], ok: 5 - -7 === 12 && 5 - 17 === -12 && 5 - 7 === -2 && 5 - -17 === 22 },
+      { q: 'Soluția ecuației x − 4 = −9 în mulțimea numerelor întregi este egală cu:', o: ['13', '5', '−5', '−13'], r: '−5',
+        w: { 13: 'Ai adunat 9 cu 4. În ecuație este −9, nu 9.', 5: 'Ai pierdut minusul. Verificare: 5 − 4 = 1, nu −9.', '−13': 'Ai scăzut încă 4. Când −4 trece în partea cealaltă, devine +4.' },
+        s: [['x = −9 + 4', 'Adunăm 4 în ambii membri.'], ['x = −5', 'Semne diferite: 9 − 4 = 5, cu semnul lui −9.'], ['−5 − 4 = −9', 'Verificare în ecuația de la început.']], ok: -5 - 4 === -9 && 13 - 4 === 9 && 5 - 4 === 1 && -9 - 4 === -13 },
+      { q: 'Soluția ecuației 2x + 9 = 3 în mulțimea numerelor întregi este egală cu:', o: ['−6', '−3', '3', '6'], r: '−3',
+        w: { '−6': '−6 este 2x, nu x. Mai trebuie împărțit la 2.', 3: 'Ai calculat 9 − 3 în loc de 3 − 9. Verificare: 2 · 3 + 9 = 15, nu 3.', 6: 'Ai adunat 9 cu 3. Când 9 trece în partea cealaltă, devine −9.' },
+        s: [['2x = 3 − 9 = −6', 'Scădem 9 din ambii membri.'], ['x = −6 : 2 = −3', 'Împărțim la 2.'], ['2 · (−3) + 9 = −6 + 9 = 3', 'Verificare în ecuația de la început.']], ok: 2 * -3 + 9 === 3 && (9 - 3) / 2 === 3 && (9 + 3) / 2 === 6 && 2 * 3 + 9 === 15 }] },
     { n: 'Fracții zecimale periodice', link: ['/curs/clasa-5/25', 'Lecția 25: Fracții zecimale periodice'], v: [
       { q: 'Transformând fracția zecimală 2,(3) în fracție ordinară, se obține:', o: ['{23/10}', '{23/9}', '{21/10}', '{7/3}'], r: '{7/3}',
         w: { '{23/10}': '{23/10} = 2,3. Aici 3 se repetă la nesfârșit.', '{23/9}': 'Ai uitat să scazi partea care nu se repetă: 23 − 2 = 21.', '{21/10}': 'Numărătorul e bun, dar pentru o cifră în perioadă numitorul este 9, nu 10.' },
@@ -49,9 +49,9 @@ export default {
       { q: 'Patru elevi, Ana, Matei, Sofia și David, calculează media geometrică a numerelor 4 și 9. Rezultatele lor sunt în tabel. Răspunsul corect a fost obținut de:', tab: elevi(['Ana', 'Matei', 'Sofia', 'David'], ['6,5', '6', '36', '13']), o: ['Ana', 'Matei', 'Sofia', 'David'], r: 'Matei',
         w: { Ana: '6,5 este media aritmetică: (4 + 9) : 2.', Sofia: '36 este produsul 4 · 9. Mai trebuie extras radicalul.', David: '13 este suma numerelor.' },
         s: [['Media geometrică = √(4 · 9)', 'Radical din produs.'], ['√36 = 6', 'Matei are dreptate.']], ok: Math.sqrt(4 * 9) === 6 && (4 + 9) / 2 === 6.5 },
-      { q: 'Patru elevi, Ioana, Vlad, Elena și Tudor, rezolvă ecuația 3x − 5 = 10. Soluțiile lor sunt în tabel. Răspunsul corect a fost obținut de:', tab: elevi(['Ioana', 'Vlad', 'Elena', 'Tudor'], ['{5/3}', '15', '45', '5']), o: ['Ioana', 'Vlad', 'Elena', 'Tudor'], r: 'Tudor',
-        w: { Ioana: 'A scăzut 5 din 10. Când −5 trece în partea cealaltă, devine +5.', Vlad: '15 este 3x, nu x. Mai trebuie împărțit la 3.', Elena: 'A înmulțit 15 cu 3 în loc să împartă.' },
-        s: [['3x = 10 + 5 = 15', 'Adunăm 5 în ambii membri.'], ['x = 15 : 3 = 5', 'Verificare: 3 · 5 − 5 = 10. Tudor are dreptate.']], ok: 3 * 5 - 5 === 10 && eq((10 - 5) / 3, 5 / 3) && 15 * 3 === 45 },
+      { q: 'Patru elevi, Ioana, Vlad, Elena și Tudor, calculează |2 − 9|⁠ + (−3). Rezultatele lor sunt în tabel. Răspunsul corect a fost obținut de:', tab: elevi(['Ioana', 'Vlad', 'Elena', 'Tudor'], ['−10', '−4', '10', '4']), o: ['Ioana', 'Vlad', 'Elena', 'Tudor'], r: 'Tudor',
+        w: { Ioana: 'Ioana a scris că modulul lui −7 este −7. De fapt, este 7.', Vlad: 'Vlad a lăsat modulul negativ și a adunat 3: −7 + 3.', Elena: 'Elena a adunat 3 în loc de −3.' },
+        s: [['2 − 9 = −7', 'Întâi calculul din modul.'], ['|−7| = 7', 'Modulul este distanța până la 0, deci nu e negativ.'], ['7 + (−3) = 4', 'Tudor are dreptate.']], ok: Math.abs(2 - 9) - 3 === 4 && -7 - 3 === -10 && -7 + 3 === -4 && 7 + 3 === 10 },
       { q: 'Patru elevi, Mara, Andrei, Ilinca și Radu, determină numărul x din proporția {x/6} = {10/4}. Rezultatele lor sunt în tabel. Răspunsul corect a fost obținut de:', tab: elevi(['Mara', 'Andrei', 'Ilinca', 'Radu'], ['15', '12', '2,4', '{20/3}']), o: ['Mara', 'Andrei', 'Ilinca', 'Radu'], r: 'Mara',
         w: { Andrei: 'A adunat: 10 e cu 6 mai mare decât 4, deci 6 + 6 = 12. Într-o proporție se înmulțește, nu se adună.', Ilinca: 'A calculat 6 · 4 : 10. Produsul mezilor este 6 · 10.', Radu: 'A calculat 10 · 4 : 6. Dar x se înmulțește cu 4, deci împarți la 4.' },
         s: [['4 · x = 6 · 10 = 60', 'Produsul extremilor este egal cu produsul mezilor.'], ['x = 60 : 4 = 15', 'Verificare: 15 : 6 = 2,5 și 10 : 4 = 2,5. Mara are dreptate.']], ok: 15 / 6 === 10 / 4 && eq(6 * 4 / 10, 2.4) && eq(10 * 4 / 6, 20 / 3) }] },

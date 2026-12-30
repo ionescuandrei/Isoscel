@@ -7,3 +7,5 @@ sup.put{font-size:.62em;line-height:0;vertical-align:.6em}
 .btn-alb{border-color:var(--ink);color:var(--ink);background:#fff}.lectie .btn{padding:10px 20px;line-height:1.3}
 @media(max-width:420px){.rasp th{font-size:15px}}
 #rez .diploma{margin-bottom:20px}
+/* Figurile de geometrie: litere mai mari decât în diagrame */
+.lectie .geo text{font:600 21px Lexend,sans-serif}.dia.geo{width:auto;max-width:100%}

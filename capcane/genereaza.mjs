@@ -5,15 +5,17 @@ import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 import { launch } from '../recorder/browser.mjs';
 import CLIPURI from './clipuri.mjs';
+import { invitatie } from '../cursuri/clasa-5/invitatie.mjs';
 const AICI = new URL('./', import.meta.url), RAD = new URL('../', AICI), SITE = new URL('site/', RAD), OUT = new URL('capcane/', SITE), cale = u => fileURLToPath(u);
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 const citeste = f => fs.readFileSync(new URL(f, RAD), 'utf8');
 if (!/^VERDICT: APROBAT/m.test(citeste('capcane/02-audit.md'))) fail('capcane/02-audit.md nu are VERDICT: APROBAT');
 // Întrebările de la finalul clipurilor, încă deschise în comentarii
-const DESCHISE = [/3, 4 și 7/, /romb/i, /12 : 3 · 2/, /[-−]2⁴/, /40 − 2³/, /5 pixuri/, /8 : (\{1\/4\}|0,25)/, /0,5 · 0,2|0,2 · 0,5/, /\{1\/2\} \+ \{1\/4\}|\{1\/4\} \+ \{1\/2\}/, /0,61/, /1⁵/, /3² · 3/, /\{2\/3\}.{0,25}\{3\/4\}/, /20 : 2 · 5/, /5 \+ 5 · 2/];
-const EXP = { '²': 2, '³': 3, '⁴': 4, '⁵': 5 }; // Lexend nu are toți exponenții ca semne, deci îi desenăm cu <sup>
-const m = s => s.replace(/\[(.+?)\]/g, '<span class="nb">$1</span>').replace(/[²³⁴⁵]/g, e => `<sup class="put">${EXP[e]}</sup>`).replace(/~(.+?)~/g, '<s class="gresit">$1</s>').replace(/\{(\d+)\/(\d+)\}/g, '<span class="fr"><b>$1</b><i>$2</i></span>')
-  .replace(/(\d|°|<\/span>|<\/sup>) ([·:=+−]) (?=\d|<)/g, '$1&nbsp;$2 ').replace(/([·:+−]) (?=\d|<span)/g, '$1&nbsp;').replace(/(\d) (?=(?:cm|kg|lei)\b)/g, '$1&nbsp;');
+const DESCHISE = [/3, 4 și 7/, /romb/i, /12 : 3 · 2/, /[-−]2⁴/, /40 − 2³/, /5 pixuri/, /8 : (\{1\/4\}|0,25)/, /0,5 · 0,2|0,2 · 0,5/, /\{1\/2\} \+ \{1\/4\}|\{1\/4\} \+ \{1\/2\}/, /0,61/, /1⁵/, /3² · 3/, /\{2\/3\}.{0,25}\{3\/4\}/, /20 : 2 · 5/, /5 \+ 5 · 2/,
+  /2⁰ \+ 3⁰/, /(?<!\d)3 m²/, /\(10 − 4\)²/, /0,3²/, /2 h 15 min/, /3² \+ 3² \+ 3²/, /√\(36 \+ 64\)/];
+const EXP = { '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁸': 8 }; // Lexend nu are toți exponenții ca semne, deci îi desenăm cu <sup>
+const m = s => s.replace(/\[(.+?)\]/g, '<span class="nb">$1</span>').replace(/[²³⁴⁵⁶⁸]/g, e => `<sup class="put">${EXP[e]}</sup>`).replace(/~(.+?)~/g, '<s class="gresit">$1</s>').replace(/\{(\d+)\/(\d+)\}/g, '<span class="fr"><b>$1</b><i>$2</i></span>')
+  .replace(/(\d|°|<\/span>|<\/sup>) ([·:=+−]) (?=\d|<)/g, '$1&nbsp;$2 ').replace(/([·:+−]) (?=\d|<span)/g, '$1&nbsp;').replace(/(\d) (?=(?:cm|kg|lei)\b)/g, '$1&nbsp;').replace(/(\d) (?=\d{3})/g, '$1&nbsp;');
 const expr = s => `<span class="nb">${m(s).replace(/ /g, '&nbsp;').replace(/&nbsp;class/g, ' class')}</span>`;
 const text = c => c.titlu.replace(/[[\]]/g, '').replace(/\{(.+?)\}/g, '$1');
 const GRUPURI = ['Calcule', 'Fracții și zecimale', 'Geometrie', 'Tip Evaluarea Națională'];
@@ -49,11 +51,12 @@ pub.forEach((c, i) => {
 <div class="rule"><p><strong>De ținut minte:</strong> ${m(c.regula)}</p></div></div></div></section>
 <section class="lucru"><div class="ingust"><h2>Acum tu</h2><p>Rezolvă pe hârtie, apoi deschide răspunsul.</p>${c.ex.map((x, k) => `<details class="cutie"><summary><span>${k + 1}. ${m(x.q)}</span><small>Vezi răspunsul</small></summary><p><strong>${m(x.r)}</strong></p><p>${m(x.z)}</p></details>`).join('')}</div></section>
 <section><div class="ingust"><h2>Vrei să exersezi mai mult?</h2><p>${c.lectie ? 'Lecția are un alt clip, teoria și exerciții care îți arată unde ai greșit.' : 'Fișa în PDF are alte exerciții cu aceeași capcană, cu rezolvări la final.'} Gratuit, fără cont.</p><p class="cta">${[c.lectie && [`/curs/clasa-5/${c.lectie[0]}`, `Lecția ${c.lectie[0]}: ${c.lectie[1]}`], c.test && [`/curs/clasa-5/${c.test[0]}`, `Test: ${c.test[1]}`], c.fisa && [`/fise/${c.fisa[0]}.pdf`, `Fișa PDF: ${c.fisa[1]}`]].filter(Boolean).map(([h, t], k) => `<a class="btn ${k ? 'btn-alb' : 'btn-ink'}" href="${h}"${h.endsWith('.pdf') ? ' download' : ''}>${t}</a>`).join('')}</p></div></section>
+<div class="ingust">${invitatie('/')}</div>
 ${alte.length ? `<section class="paper"><div class="wrap"><h2>Alte capcane</h2><ul class="capc">${alte.map(card).join('')}</ul><p><a href="/capcane/">Toate capcanele</a></p></div></section>` : ''}`));
 });
 fs.writeFileSync(new URL('index.html', OUT), pagina('Capcane de matematică', 'Greșelile de matematică din clipurile isoscel, explicate pe scurt: clipul, regula corectă și exerciții rezolvate. Gratuit, pentru gimnaziu.', 'capcane/', 'img/og.jpg', '<a href="/">Acasă</a> › Capcane',
   '<h1>Capcane de matematică</h1><p>Ai văzut clipul? Aici găsești explicația, regula și trei exerciții noi pentru fiecare capcană.</p>',
-  `<section class="paper"><div class="wrap">${GRUPURI.map(t => [t, pub.filter(c => c.grup === t)]).filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><ul class="capc">${l.map(card).join('')}</ul>`).join('')}</div></section>`));
+  `<section class="paper"><div class="wrap">${GRUPURI.map(t => [t, pub.filter(c => c.grup === t)]).filter(([, l]) => l.length).map(([t, l]) => `<h2>${t}</h2><ul class="capc">${l.map(card).join('')}</ul>`).join('')}${invitatie('/')}</div></section>`));
 fs.copyFileSync(new URL('capcane.css', AICI), new URL('capcane.css', OUT));
 // Miniaturile (din copertă) și imaginile pentru linkuri
 fs.mkdirSync(new URL('img/capcane/', SITE), { recursive: true });

@@ -1,4 +1,4 @@
-# Audit matematic: pagina „Capcane” (runda 2, 27.12.2026: clipurile 001–014)
+# Audit matematic: pagina „Capcane” (runda 3, 30.12.2026: clipurile 001–017)
 VERDICT: APROBAT
 
 Făcut în sesiunea principală, nu de subagent. Orice clip adăugat sau text schimbat cere o rundă nouă.
@@ -19,3 +19,10 @@ Făcut în sesiunea principală, nu de subagent. Orice clip adăugat sau text sc
 
 ## Întrebările deschise
 Pagina nu dă răspunsul la întrebările de la finalul clipurilor; le blochează lista DESCHISE din genereaza.mjs și câmpul `evita` (001).
+
+## Runda 3: adăugate 015, 016, 017 (verificate în sesiunea principală)
+- Cele 24 de egalități noi, extrase din text și recalculate cu node: nicio diferență.
+- 015: regula cere aceeași bază și înmulțire; exercițiul 3 (2² + 2³ = 12) arată că la adunare nu se aplică.
+- 016: regula cere același numărător nenul; exercițiul 3 (2/7 și 5/7) are același numitor, ca să nu fie aplicată mecanic.
+- 017: „de la stânga la dreapta” e spus doar pentru înmulțiri și împărțiri, fără paranteze.
+- Lista DESCHISE cuprinde acum și întrebările finale ale clipurilor 019–025.

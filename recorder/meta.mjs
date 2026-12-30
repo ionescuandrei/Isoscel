@@ -22,7 +22,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, appen
 import { createServer } from 'node:http';
 import { join, resolve, dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINIE_SITE, LINK_SITE } from './site.mjs';
+import { liniiSite, LINK_SITE } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = fileURLToPath(import.meta.url);
@@ -75,7 +75,7 @@ async function main() {
     if (st && !dinNou && !(dinProgramare && p === 'instagram' && st === 'programat')) throw new Error(`Pe ${p} clipul e deja ${st}${rez[p].url ? ': ' + rez[p].url : ''}. Pentru a doua publicare: --din-nou.`);
   }
 
-  const text = textReel(readFileSync(join(dir, '04-distributie.md'), 'utf8'), varianta);
+  const text = textReel(readFileSync(join(dir, '04-distributie.md'), 'utf8'), varianta, dir);
   const t = acum ? null : (la ? oraLocala(la) : maine18());
   if (t) {
     const min = platforme.includes('facebook') ? 11 : 2;
@@ -118,14 +118,14 @@ async function main() {
 }
 
 // Textul Reel-ului: titlu, descriere și hashtag-uri, fără cele care țin de TikTok.
-function textReel(md, cerut) {
+function textReel(md, cerut, dir) {
   const variante = [...md.matchAll(/^(\d)\.\s*Titlu:\s*(.+?)\s*\|\s*Descriere:\s*(.+)$/gm)].map(m => ({ n: +m[1], titlu: m[2].trim(), descriere: m[3].trim() }));
   const n = cerut || Number(md.match(/Recomandare:\s*varianta\s*(\d)/i)?.[1] || 1);
   const v = variante.find(x => x.n === n);
   if (!v) throw new Error(`Nu găsesc varianta ${n} de titlu în 04-distributie.md.`);
   const linie = md.match(/^Reels:\s*(.+)$/m)?.[1] || md.match(/^TikTok:\s*(.+)$/m)?.[1] || '';
   const hash = (linie.match(/#[\p{L}\p{N}_]+/gu) || []).filter(h => !/tiktok|fyp|foryou/i.test(h)).slice(0, 30);
-  const text = `${v.titlu}\n\n${v.descriere}\n\n${LINIE_SITE}${hash.length ? '\n\n' + hash.join(' ') : ''}`;
+  const text = `${v.titlu}\n\n${v.descriere}\n\n${liniiSite(dir)}${hash.length ? '\n\n' + hash.join(' ') : ''}`;
   if (text.length > 2200) throw new Error(`Textul are ${text.length} de caractere (Instagram acceptă maximum 2200).`);
   return text;
 }

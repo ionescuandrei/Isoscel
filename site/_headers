@@ -29,3 +29,8 @@
 # Video-urile de aici le descarcă doar Instagram, la publicare
 /video/*
   X-Robots-Tag: noindex
+
+# Verificarea răspunsului din clipuri: JavaScript doar din fișierele site-ului (verifica.js)
+/verifica/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'

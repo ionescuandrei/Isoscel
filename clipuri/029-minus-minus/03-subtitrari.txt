@@ -1,0 +1,17 @@
+De ce e greșit?
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+1 iese dacă scazi
+2 din 3.
+Pare logic.
+Dar aici scazi minus 2,
+nu 2.
+Pe axă, de la minus 2
+până la 3 sunt 5 pași.
+Deci rezultatul e 5,
+nu 1.
+Când scazi un număr,
+aduni opusul lui:
+3 plus 2.
+Dar asta, cât face?
+Scrie în comentarii.

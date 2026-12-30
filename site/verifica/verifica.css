@@ -1,0 +1,12 @@
+/* Paginile „Verifică răspunsul”; se încarcă după stil.css și lectie.css */
+.verif main{padding:28px 0 44px;min-height:70vh}
+.verif .sus{margin:0;color:var(--soft);font-weight:600}
+.verif h1{font-size:clamp(34px,9vw,54px);line-height:1.25;margin:4px 0 20px;font-weight:800;text-wrap:balance}
+.verif h2{font-size:22px;margin:0 0 10px}
+.verif form label,.verif #et{flex-basis:100%;font-weight:600}
+.verif input{width:150px;min-height:56px;font-size:26px}.verif .fin input{width:110px}
+.verif form button{min-height:56px;font-size:19px;padding:8px 24px}
+.verif .opt{font-weight:800;min-width:96px}.verif .opt[aria-pressed=true]{background:var(--ink);color:#fff}
+.verif .fb{font-size:18px}.verif [hidden]{display:none!important}
+#arata{margin:16px 0 0}#rez{display:grid;gap:16px;margin-top:20px}#rez p{margin:0 0 8px}.mare{font-weight:800;font-size:clamp(24px,6vw,34px);line-height:1.4}
+.verif .com{margin:4px 0 0}.mai{margin-top:36px}.mai .usa{margin:0 0 14px}

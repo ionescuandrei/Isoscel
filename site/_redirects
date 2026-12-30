@@ -5,3 +5,22 @@
 # isoscel.com/test e adresa scurtă din clipuri și din bio-ul TikTok (site/test.html); aici, doar scrierile cu majuscule
 /Test /test 302
 /TEST /test 302
+
+# verifica: început (scris de verifica/genereaza.mjs)
+/26 /verifica/26 302
+/026 /verifica/26 302
+/27 /verifica/27 302
+/027 /verifica/27 302
+/28 /verifica/28 302
+/028 /verifica/28 302
+/29 /verifica/29 302
+/029 /verifica/29 302
+/30 /verifica/30 302
+/030 /verifica/30 302
+/31 /verifica/31 302
+/031 /verifica/31 302
+/32 /verifica/32 302
+/032 /verifica/32 302
+/33 /verifica/33 302
+/033 /verifica/33 302
+# verifica: sfârșit

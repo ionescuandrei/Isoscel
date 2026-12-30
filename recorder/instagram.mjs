@@ -83,6 +83,23 @@ const COPERTE = [
   { id: '025', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
     + T(600, 1010, 150, '9 + 16', p.cern) + L(235, 965, 265, 950, p.cern, 14) + L(265, 950, 300, 1025, p.cern, 14) + L(300, 1025, 345, 868, p.cern, 14) + L(345, 868, 860, 868, p.cern, 14)
     + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '7', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
+  { id: '026', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(600, 1010, 160, '16', p.cern) + L(405, 965, 435, 950, p.cern, 14) + L(435, 950, 470, 1025, p.cern, 14) + L(470, 1025, 510, 862, p.cern, 14) + L(510, 862, 710, 862, p.cern, 14)
+    + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '8', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
+  { id: '027', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 180, '7 : 0', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '0', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
+  { id: '028', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 160, '0,5 · 10', p.cern) + T(250, 1225, 170, '=', p.cern) + T(640, 1225, 190, '0,50', p.cern) + L(430, 1250, 850, 1070, p.rosu, 20) },
+  { id: '029', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 160, '3 − (−2)', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '1', p.cern) + L(560, 1250, 720, 1070, p.rosu, 20) },
+  { id: '030', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 170, '2,5 + 1', p.cern) + T(400, 1225, 170, '=', p.cern) + T(640, 1225, 190, '2,6', p.cern) + L(500, 1250, 780, 1070, p.rosu, 20) },
+  { id: '031', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(260, 1130, 190, '−5', p.cern) + T(540, 1130, 210, '&gt;', p.cern) + T(820, 1130, 190, '−3', p.cern) + L(465, 1170, 615, 970, p.rosu, 18) },
+  { id: '032', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => { const fr = (x, n, m) => T(x, 1015, 150, n, p.cern) + L(x - 65, 1065, x + 65, 1065, p.cern, 13) + T(x, 1225, 150, m, p.cern);
+    return caseta(p, 830, 470) + T(190, 1125, 170, '2', p.cern) + T(300, 1110, 150, '·', p.cern) + fr(420, '1', '3') + T(615, 1120, 160, '=', p.cern) + fr(820, '2', '6') + L(725, 1215, 915, 915, p.rosu, 18); } },
+  { id: '033', serie: 'Capcane de aritmetică', titlu: ['De ce', 'e greșit?'], jos: 'Unde e problema?', fig: p => caseta(p, 830, 470)
+    + T(540, 1010, 190, 'x + x', p.cern) + T(400, 1225, 170, '=', p.cern) + T(620, 1225, 190, 'x', p.cern) + T(715, 1135, 105, '2', p.cern) + L(540, 1255, 770, 1070, p.rosu, 20) },
 ];
 
 // Triunghiul din logo, redesenat simplu: vârful sus, axa punctată, laturile egale marcate.

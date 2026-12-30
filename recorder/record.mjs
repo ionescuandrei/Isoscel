@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { resolve, basename, dirname, join } from 'node:path';
 import { launch, openClip } from './browser.mjs';
 import { planSubtitrari, scrieSrt } from './subtitrari.mjs';
-import { ETICHETA_CLIP } from './site.mjs';
+import { etichetaClip } from './site.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (name, def) => { const i = argv.indexOf('--' + name); return i >= 0 ? argv.splice(i, 2)[1] : def; };
@@ -89,7 +89,7 @@ try {
     const w = t.getComputedTextLength() + 64; r.setAttribute('x', 520 - w / 2); r.setAttribute('width', w);
     if (w > 800) throw new Error('Eticheta cu adresa e prea lată: ' + Math.round(w) + ' px');
     window.__adresa = o => g.setAttribute('opacity', o);
-  }, ETICHETA_CLIP);
+  }, etichetaClip(dirname(input)));
 
   const frames = Math.round(info.total * fps);
   // Cadru QA: cu 0,3 s înainte de finalul fiecărei scene (animațiile sunt complete).

@@ -1,0 +1,20 @@
+De ce e greșit?
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+8 iese dacă împarți
+16 la 2.
+Pare logic.
+Radicalul întreabă
+altceva:
+ce număr pozitiv,
+la pătrat, face 16?
+4 ori 4 fac 16.
+Deci 4, nu 8.
+Verifică:
+8 la pătrat fac 64,
+nu 16.
+Radicalul
+desface pătratul.
+Nu împarte la 2.
+Dar asta, cât face?
+Scrie în comentarii.

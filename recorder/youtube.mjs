@@ -12,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LINIE_SITE } from './site.mjs';
+import { liniiSite } from './site.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const TOKEN = join(ROOT, '.youtube-token.json');
@@ -45,7 +45,7 @@ async function main() {
   const rez = join(dir, 'export', 'youtube.json');
   if (existsSync(rez) && !dinNou) throw new Error(`Clipul e deja încărcat: ${JSON.parse(readFileSync(rez, 'utf8')).url}. Pentru o a doua încărcare: --din-nou.`);
 
-  const meta = metadate(readFileSync(join(dir, '04-distributie.md'), 'utf8'), varianta);
+  const meta = metadate(readFileSync(join(dir, '04-distributie.md'), 'utf8'), varianta, dir);
   let status;
   if (pub) status = { privacyStatus: 'public' };
   else if (privat) status = { privacyStatus: 'private' };
@@ -91,7 +91,7 @@ async function main() {
 }
 
 // Varianta recomandată din 04-distributie.md („Recomandare: varianta N”), sau cea cerută cu --varianta.
-function metadate(md, cerut) {
+function metadate(md, cerut, dir) {
   const variante = [...md.matchAll(/^(\d)\.\s*Titlu:\s*(.+?)\s*\|\s*Descriere:\s*(.+)$/gm)].map(m => ({ n: +m[1], titlu: m[2].trim(), descriere: m[3].trim() }));
   const n = cerut || Number(md.match(/Recomandare:\s*varianta\s*(\d)/i)?.[1] || 1);
   const v = variante.find(x => x.n === n);
@@ -100,7 +100,7 @@ function metadate(md, cerut) {
   const curat = s => s.replace(/[<>]/g, ''); // YouTube nu acceptă < și > în titlu și descriere
   const titlu = curat(v.titlu);
   if (titlu.length > 100) throw new Error(`Titlul are ${titlu.length} de caractere (maximum 100).`);
-  return { titlu, descriere: curat(v.descriere) + '\n\n' + LINIE_SITE + '\n\n' + hash.join(' '), taguri: hash.map(h => h.slice(1)).filter(t => t !== 'shorts') };
+  return { titlu, descriere: curat(v.descriere) + '\n\n' + liniiSite(dir) + '\n\n' + hash.join(' '), taguri: hash.map(h => h.slice(1)).filter(t => t !== 'shorts') };
 }
 
 function oraLocala(s) {

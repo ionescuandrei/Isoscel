@@ -1,0 +1,38 @@
+// Întrebarea de la finalul fiecărui clip, cu verificare: isoscel.com/<numărul clipului>. Pagina nu afișează răspunsul din prima; spune ce capcană ai atins.
+// {a/b} = fracție; [..] = nu se rupe pe două rânduri. tip: 'nr' (se scrie un număr), 'fr' (numărător și numitor), 'alege' (butoane).
+// ok = răspunsul corect; capcane = [răspuns greșit, ce s-a întâmplat]; proba = verificarea calculată, genereaza.mjs se oprește dacă pică.
+const N = ['/curs/clasa-5/test-naturale', 'Test: Numere naturale'], FR = ['/curs/clasa-5/test-fractii', 'Test: Fracții ordinare'], Z = ['/curs/clasa-5/test-zecimale', 'Test: Fracții zecimale'], T = ['/test', 'Alege un test gratuit'];
+export default [
+  { nr: 26, dosar: '026-radical-16', clasa: 'Clasa a VII-a', intreb: 'Cât face [√36]?', tip: 'nr', ok: '6',
+    capcane: [['18', '18 iese dacă împarți 36 la 2. E aceeași capcană ca în clip.'], ['-6', '(−6)² face 36, dar radicalul e, prin definiție, numărul pozitiv.']],
+    sfat: 'Caută numărul pozitiv care, înmulțit cu el însuși, face 36.', rezultat: '√36 = 6', explicatie: ['6 · 6 = 36, iar 6 este pozitiv.', 'Nu împarți la 2: 18 · 18 = 324, nu 36.'],
+    regula: 'Radicalul întreabă ce număr pozitiv, la pătrat, dă numărul de sub radical.', proba: 6 * 6 === 36 && 36 / 2 === 18 && 18 * 18 === 324, linkuri: [T] },
+  { nr: 27, dosar: '027-impartire-la-zero', clasa: 'Clasa a V-a', intreb: 'Cât face [0 : 5]?', tip: 'alege', optiuni: ['0', '5', 'Nu se poate'], ok: '0',
+    capcane: [['Nu se poate', 'Nu se poate împărți LA 0. Aici împarți 0 la 5, adică la un număr diferit de 0.'], ['5', 'Fă proba: 5 · 5 = 25, nu 0.']],
+    sfat: 'Fă proba prin înmulțire: ce număr ori 5 dă 0?', rezultat: '0 : 5 = 0', explicatie: ['Proba: 0 · 5 = 0.', 'Dacă ai 0 bomboane și le împarți la 5 copii, fiecare primește 0.'],
+    regula: '0 împărțit la un număr diferit de 0 face 0. La 0 nu se împarte.', proba: 0 / 5 === 0 && 0 * 5 === 0, linkuri: [['/curs/clasa-5/4', 'Lecția: Împărțirea exactă și cu rest'], N] },
+  { nr: 28, dosar: '028-zecimala-ori-10', clasa: 'Clasa a V-a', intreb: 'Cât face [0,25 · 10]?', tip: 'nr', ok: '2.5',
+    capcane: [['0.25', '0,250 e tot 0,25: zeroul pus la coadă nu schimbă nimic.'], ['25', '25 iese dacă muți virgula cu două locuri. La înmulțirea cu 10, muți virgula un singur loc.'], ['0.025', 'Ai mutat virgula la stânga, deci ai împărțit la 10.']],
+    sfat: 'La înmulțirea cu 10, muți virgula un loc la dreapta.', rezultat: '0,25 · 10 = 2,5', explicatie: ['Muți virgula un loc la dreapta: 0,25 devine 2,5.', 'În bani: de 10 ori câte 25 de bani fac 250 de bani, adică 2,5 lei.'],
+    regula: 'Când înmulțești cu 10, muți virgula un loc la dreapta.', proba: 0.25 * 10 === 2.5 && 25 * 10 === 250, linkuri: [['/curs/clasa-5/23', 'Lecția: Înmulțirea zecimalelor'], Z] },
+  { nr: 29, dosar: '029-minus-minus', clasa: 'Clasa a VI-a', intreb: 'Cât face [4 − (−3)]?', tip: 'nr', ok: '7',
+    capcane: [['1', '1 iese dacă scazi 3. Dar aici scazi minus 3.'], ['-7', 'Mărimea e bună, semnul nu. Pornești de la 4 și mergi la dreapta pe axă.'], ['-1', 'Aici scazi un număr negativ, deci rezultatul e mai mare decât 4.']],
+    sfat: 'Când scazi un număr, aduni opusul lui. Care e opusul lui −3?', rezultat: '4 − (−3) = 4 + 3 = 7', explicatie: ['Opusul lui −3 este 3, deci scăderea devine adunare: 4 + 3.', 'Pe axă, de la −3 până la 4 sunt 7 pași.'],
+    regula: 'Când scazi un număr, aduni opusul lui.', proba: 4 - (-3) === 7 && 4 - 3 === 1, linkuri: [T] },
+  { nr: 30, dosar: '030-zecimala-plus-1', clasa: 'Clasa a V-a', intreb: 'Cât face [1,3 + 2]?', tip: 'nr', ok: '3.3',
+    capcane: [['1.5', '1,5 iese dacă aduni 2 la ultima cifră. Dar 2 înseamnă 2 întregi, nu 2 zecimi.'], ['3.5', 'Ai adunat 2 și la întregi, și la zecimi. Zecimile rămân 3.'], ['15', 'Ai pierdut virgula. Gândește în bani: 1 leu și 30 de bani, plus 2 lei.']],
+    sfat: 'Gândește în bani: ai 1 leu și 30 de bani și mai primești 2 lei.', rezultat: '1,3 + 2 = 3,3', explicatie: ['Aduni întregii: 1 + 2 = 3. Zecimile rămân 3.', 'În bani: 1 leu și 30 de bani plus 2 lei fac 3 lei și 30 de bani.'],
+    regula: 'Aduni întregii cu întregii și zecimile cu zecimile.', proba: Math.abs(1.3 + 2 - 3.3) < 1e-9 && Math.abs(1.3 + 0.2 - 1.5) < 1e-9, linkuri: [['/curs/clasa-5/22', 'Lecția: Adunarea și scăderea zecimalelor'], Z] },
+  { nr: 31, dosar: '031-comparare-negative', clasa: 'Clasa a VI-a', intreb: 'Care e mai mare: −7 sau −2?', tip: 'alege', optiuni: ['−7', '−2'], ok: '−2',
+    capcane: [['−7', '7 e mai mare decât 2, dar cu minus ordinea se inversează. La −7 grade e mai frig decât la −2.']],
+    sfat: 'Unde e mai cald: la −7 grade sau la −2 grade?', rezultat: '−7 &lt; −2', explicatie: ['Pe axă, −2 e la dreapta lui −7, deci −2 e mai mare.', 'La −2 grade e mai cald decât la −7 grade.'],
+    regula: 'Pe axă, numărul mai mare e mereu mai la dreapta.', proba: -7 < -2, linkuri: [T] },
+  { nr: 32, dosar: '032-doi-ori-o-treime', clasa: 'Clasa a V-a', intreb: 'Cât face 3 · {1/4}?', tip: 'fr', ok: '3/4',
+    capcane: [['1/4', '{3/12} e tot {1/4}: ai înmulțit și sus, și jos, deci nu s-a schimbat nimic.'], ['1/12', 'Ai înmulțit doar numitorul, deci părțile s-au făcut mai mici.'], ['4/4', 'Ai adunat 3 la numărător. Aici înmulțești: 3 · 1.']],
+    sfat: 'Ia o pătrime de 3 ori. Câte pătrimi ai?', rezultat: '3 · {1/4} = {3/4}', explicatie: ['O pătrime, încă o pătrime și încă o pătrime fac 3 pătrimi.', 'Înmulțești doar numărătorul: 3 · 1 = 3. Numitorul rămâne 4.'],
+    regula: 'Când înmulțești o fracție cu un număr, înmulțești doar numărătorul.', proba: 3 * 1 / 4 === 3 / 4 && 3 / 12 === 1 / 4, linkuri: [['/curs/clasa-5/18', 'Lecția: Înmulțirea și împărțirea fracțiilor'], FR] },
+  { nr: 33, dosar: '033-x-plus-x', clasa: 'Clasa a VII-a', intreb: 'Cât face [a · a]?', tip: 'alege', optiuni: ['2a', 'a²', 'a + 2'], ok: 'a²',
+    capcane: [['2a', '2a înseamnă a + a. Aici e înmulțire. Încearcă pentru a = 3: 3 · 3 fac 9, dar 2 · 3 fac 6.'], ['a + 2', 'Încearcă pentru a = 3: 3 · 3 fac 9, dar 3 + 2 fac 5.']],
+    sfat: 'Pune 3 în loc de a și calculează.', rezultat: 'a · a = a²', explicatie: ['a apare de două ori ca factor, deci exponentul e 2.', 'Verificare pentru a = 3: 3 · 3 = 9 și 3² = 9.'],
+    regula: 'La adunare numeri de câte ori apare litera: a + a = 2a. La înmulțire numeri factorii: a · a = a².', proba: 3 * 3 === 3 ** 2 && 2 * 3 === 6 && 3 + 2 === 5, linkuri: [T] },
+];

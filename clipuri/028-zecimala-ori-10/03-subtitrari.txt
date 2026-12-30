@@ -1,0 +1,19 @@
+De ce e greșit?
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+Ai pus un 0 la coadă,
+ca la
+numerele naturale.
+Pare logic.
+Dar 0,50 e tot 0,5.
+Nu s-a schimbat nimic.
+0,5 înseamnă
+o jumătate.
+Ia 10 jumătăți.
+Împreună fac 5 întregi.
+Deci 5, nu 0,50.
+Când înmulțești cu 10,
+muți virgula
+un loc la dreapta.
+Dar asta, cât face?
+Scrie în comentarii.

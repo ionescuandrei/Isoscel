@@ -86,7 +86,8 @@ Clipul de referință, complet: `clipuri/001-isoscel-40/`.
 
 ## Identitatea vizuală a seriei
 Hârtie de matematică, fontul Lexend, cerneală neagră. Roșu = elementul căutat sau principal, albastru = elementele date sau egale, galben = marker pe concluzie, gri = necunoscute.
-Zona sigură pe scena 1080x1920: x 120–920, y 230–1280. Sub y 1290 rămân subtitrările și interfața platformei; la y 1464–1540, de la secunda 4, `record.mjs --voce` pune singur eticheta „Test gratuit: isoscel.com/test” (textul e în `recorder/site.mjs`).
+Zona sigură pe scena 1080x1920: x 120–920, y 230–1280. Sub y 1290 rămân subtitrările și interfața platformei; la y 1464–1540, de la secunda 4, `record.mjs --voce` pune singur eticheta: „Verifică: isoscel.com/<nr>” dacă există `site/verifica/<nr>.html`, altfel „Test gratuit: isoscel.com/test” (textul e în `recorder/site.mjs`).
+De la 026, întrebarea de la finalul clipului are o pagină care verifică răspunsul, dar nu îl afișează din prima: o adaugi în `verifica/intrebari.mjs` (și în `verifica/02-audit.md`), rulezi `node verifica/genereaza.mjs` ÎNAINTE de `record.mjs --voce` și publici site-ul înainte să apară clipul.
 
 ## Note tehnice
 - Animațiile expun `window.clip = { total, scenes:[{s,e,name,vo}], render(i) }` și folosesc doar animații CSS; recorder-ul controlează timpul prin `document.getAnimations()`.

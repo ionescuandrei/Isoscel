@@ -19,7 +19,7 @@ Recomandare: varianta N, pentru că ...
 TikTok: ... (5–8, amestec de largi și de nișă, în română)
 Shorts: ... (3–5; #shorts inclus)
 ## Text TikTok
-<gata de lipit: titlul și descrierea variantei recomandate, apoi pe rând separat „Test gratuit: isoscel.com/test”, apoi hashtag-urile TikTok>
+<gata de lipit: titlul și descrierea variantei recomandate, apoi pe rând separat „Verifică răspunsul de la final: isoscel.com/<nr>” (de la 026), pe următorul „Test gratuit: isoscel.com/test”, apoi hashtag-urile TikTok>
 ## Comentariu fixat
 <un comentariu de pus primul și fixat, care provoacă discuția fără să dea răspunsul>
 ## Răspunsuri pregătite

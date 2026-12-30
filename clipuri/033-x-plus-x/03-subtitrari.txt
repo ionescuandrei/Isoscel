@@ -1,0 +1,17 @@
+De ce e greșit?
+Tu cât zici că e corect?
+Scrie, apoi verifică.
+x apare de 2 ori,
+deci x la pătrat
+pare logic.
+Pune 3 în loc de x:
+3 plus 3 fac 6.
+Dar 3 la pătrat fac 9.
+Nu e la fel.
+Deci 2x,
+nu x la pătrat.
+La adunare, numeri
+de câte ori apare x:
+de 2 ori.
+Dar asta, cât face?
+Scrie în comentarii.

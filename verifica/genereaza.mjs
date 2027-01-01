@@ -1,21 +1,26 @@
 // node verifica/genereaza.mjs → site/verifica/<nr>.html pentru fiecare întrebare din intrebari.mjs, plus adresele scurte /<nr> și /0<nr> din site/_redirects.
+// Cu --proba <dosar>: copiază site-ul (fără video) în <dosar> și scrie acolo toate paginile, și pe cele cu `asteapta: true`; site/ rămâne neatins.
+// O pagină intră în site/ doar odată cu publicarea: altfel meta.mjs pune în descrieri o adresă care nu merge încă.
 // Se oprește dacă pică o probă, dacă lipsește un audit sau dacă întrebarea nu e cea din 01-script.md.
 import fs from 'node:fs';
-import Q from './intrebari.mjs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import TOATE from './intrebari.mjs';
 import CAPCANE from '../capcane/clipuri.mjs';
-const AICI = new URL('./', import.meta.url), RAD = new URL('../', AICI), SITE = new URL('site/', RAD), OUT = new URL('verifica/', SITE);
+const AICI = new URL('./', import.meta.url), RAD = new URL('../', AICI), SURSA = new URL('site/', RAD), iP = process.argv.indexOf('--proba'), SITE = iP > 0 ? pathToFileURL(resolve(process.argv[iP + 1]) + '/') : SURSA, Q = TOATE.filter(q => iP > 0 || !q.asteapta), OUT = new URL('verifica/', SITE);
 const fail = m => { console.error('EROARE: ' + m); process.exit(1); };
 const citeste = f => fs.readFileSync(new URL(f, RAD), 'utf8');
 if (!/^VERDICT: APROBAT/m.test(citeste('verifica/02-audit.md'))) fail('verifica/02-audit.md nu are VERDICT: APROBAT');
 const m = s => s.replace(/\[(.+?)\]/g, '<span class="nb">$1</span>').replace(/\{(\d+)\/(\d+)\}/g, '<span class="fr"><b>$1</b><i>$2</i></span>').replace(/ ([·:=+−]) (?=[\d(a√<])/g, '&nbsp;$1 ').replace(/([·:=+−]) (?=[\d(a<])/g, '$1&nbsp;');
 const simplu = s => s.replace(/[[\]]/g, '').replace(/\{(.+?)\}/g, '$1');
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+if (iP > 0) fs.cpSync(SURSA, SITE, { recursive: true, filter: f => !/[\\/]video$/.test(f) });
 for (const q of Q) {
   const u = `clipul ${q.nr}`;
   if (q.proba !== true) fail(`${u}: proba calculată a picat`);
   if (!/^VERDICT: APROBAT/m.test(citeste(`clipuri/${q.dosar}/02-audit.md`))) fail(`${u}: clipul nu are audit aprobat`);
   // Expresia trebuie să fie chiar cea de pe ecran
-  const expr = simplu(q.intreb).replace(/^(Cât face|Care e mai mare:) /, '').replace(/\?$/, '').split(' sau '), script = citeste(`clipuri/${q.dosar}/01-script.md`);
+  const expr = q.expr ?? simplu(q.intreb).replace(/^(Cât face|Care e mai mare:) /, '').replace(/\?$/, '').split(' sau '), script = citeste(`clipuri/${q.dosar}/01-script.md`);
   if (!expr.every(x => script.split('## Întrebarea de final')[1].includes(x))) fail(`${u}: „${expr}” nu e întrebarea din script`);
   if (q.tip === 'alege' && !(q.optiuni.includes(q.ok) && q.capcane.every(c => q.optiuni.includes(c[0])) && q.optiuni.length === q.capcane.length + 1)) fail(`${u}: opțiuni nepotrivite`);
   for (const [h] of q.linkuri) if (!fs.existsSync(new URL('.' + h + '.html', SITE))) fail(`${u}: lipsește ${h}`);
@@ -23,7 +28,7 @@ for (const q of Q) {
   const date = JSON.stringify({ tip: q.tip, ok: q.ok, sfat: m(q.sfat), cap: q.capcane.map(([v, t]) => [v, m(t)]) });
   const camp = q.tip === 'nr' ? '<label for="r">Răspunsul tău</label><input id="r" inputmode="decimal" autocomplete="off" maxlength="12"><button class="go">Verifică</button>'
     : q.tip === 'fr' ? '<span id="et">Răspunsul tău</span><span class="fin" role="group" aria-labelledby="et"><input id="r" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Numărătorul"><hr><input id="r2" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Numitorul"></span><button class="go">Verifică</button>'
-    : q.optiuni.map(o => `<button type="button" class="opt" data-v="${o}">${o}</button>`).join('');
+    : q.optiuni.map(o => `<button type="button" class="opt" data-v="${o}">${m(o.replace(/^(\d+)\/(\d+)$/, '{$1/$2}'))}</button>`).join('');
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(new URL(`${q.nr}.html`, OUT), `<!DOCTYPE html>
 <html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,7 +38,7 @@ for (const q of Q) {
 <header class="board"><div class="wrap top"><a class="brand" href="/"><img src="/img/logo.webp" alt="" width="40" height="40">isoscel</a><span>Clipul ${q.nr} · ${q.clasa}</span></div></header>
 <main class="paper"><div class="ingust">
 <p class="sus">Întrebarea de la finalul clipului</p>
-<h1>${m(q.intreb)}</h1>
+<h1${q.lung ? ' class="lung"' : ''}>${m(q.intreb)}</h1>
 <form id="f" data-q="${esc(date)}">${camp}</form>
 <noscript><p class="fb">Verificarea are nevoie de JavaScript. Pornește-l în browser și reîncarcă pagina.</p></noscript>
 <div id="fb" class="fb" role="status" hidden></div>
@@ -53,5 +58,5 @@ for (const f of ['verifica.css', 'verifica.js']) fs.copyFileSync(new URL(f, AICI
 const R = new URL('_redirects', SITE), A = '# verifica: început (scris de verifica/genereaza.mjs)', B = '# verifica: sfârșit';
 let r = fs.readFileSync(R, 'utf8').replace(/\r\n/g, '\n'); const i = r.indexOf(A), j = r.indexOf(B);
 if (i >= 0) r = r.slice(0, i) + r.slice(j + B.length + 1);
-fs.writeFileSync(R, r.trimEnd() + `\n\n${A}\n` + Q.map(q => `/${q.nr} /verifica/${q.nr} 302\n/0${q.nr} /verifica/${q.nr} 302`).join('\n') + `\n${B}\n`);
+fs.writeFileSync(R, r.trimEnd() + `\n\n${A}\n` + Q.map(q => `/${q.nr} /verifica/${q.nr} 302\n/${String(q.nr).padStart(3, '0')} /verifica/${q.nr} 302`).join('\n') + `\n${B}\n`);
 console.log(`${Q.length} pagini: ${Q.map(q => q.nr).join(', ')}`);

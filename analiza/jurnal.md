@@ -81,9 +81,9 @@ Completează după 48 de ore și după 7 zile (din TikTok Studio sau YouTube Stu
 | 019-puterea-zero | Instagram | 2026-12-30 12:00 | 5⁰ = 0. De ce e greșit? | 1234 | 60.7% | 38.1% |  | 9 | 6 | 7 | publicat |
 | 019-puterea-zero | Facebook | 2026-12-30 12:00 | 5⁰ = 0. De ce e greșit? | 548 |  | 15.4% |  | 1 |  |  | publicat |
 | 020-metru-patrat | TikTok | | 1 m² = 100 cm². De ce e greșit? | | | | | | | | de publicat |
-| 020-metru-patrat | Shorts | 2026-12-31 12:00 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | programat |
-| 020-metru-patrat | Instagram | 2026-12-31 12:00 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | programat |
-| 020-metru-patrat | Facebook | 2026-12-31 12:00 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | programat |
+| 020-metru-patrat | Shorts | 2026-12-31 12:00 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | publicat |
+| 020-metru-patrat | Instagram | 2026-12-31 14:11 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | publicat |
+| 020-metru-patrat | Facebook | 2026-12-31 12:00 | 1 m² = 100 cm². De ce e greșit? | | | | | | | | publicat |
 | 021-patratul-sumei | TikTok | | (2 + 3)² = 13. De ce e greșit? | | | | | | | | de publicat |
 | 021-patratul-sumei | Shorts | 2026-12-31 18:00 | (2 + 3)² = 13. De ce e greșit? | | | | | | | | programat |
 | 021-patratul-sumei | Instagram | 2026-12-31 18:00 | (2 + 3)² = 13. De ce e greșit? | | | | | | | | programat |

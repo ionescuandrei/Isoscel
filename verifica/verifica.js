@@ -7,6 +7,7 @@
   const citeste = () => {
     if (q.tip === 'nr') {
       const s = $('r').value.replace(/\s/g, '').replace(/[−–—]/g, '-').replace(',', '.').replace(/^=/, '');
+      if (Number(q.ok) >= 1000 && /^\d{1,3}(\.\d{3})+$/.test(s)) return s.replace(/\./g, ''); // 30.000 = 30 000
       return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? String(Number(s)) : null;
     }
     const a = $('r').value.trim(), b = $('r2').value.trim();

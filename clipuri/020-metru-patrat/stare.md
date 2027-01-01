@@ -9,5 +9,5 @@
 | Distribuție | 6 | gata | varianta 1 |
 | Voce | 8 | GATA | 29,5 s, 379 caractere; ascultată și aprobată de utilizator 27.12 |
 | Video și QA | 7 | TRECUT | runda 2 |
-| Publicare | 9, 10 | programat | YouTube, Instagram, Facebook: 31.12.2026, 12:00; în lista „Capcane de geometrie”; TikTok: îl postează utilizatorul |
+| Publicare | 9, 10 | publicat | YouTube, Facebook: 31.12.2026, 12:00; Instagram: 14:11 (sarcina a pornit târziu); în lista „Capcane de geometrie”; TikTok: îl postează utilizatorul |
 Drive: 020-metru-patrat.mp4 și 020-metru-patrat-tiktok.txt în folderul Isocel (27.12)

@@ -126,3 +126,6 @@ footer a{color:var(--chalk)}
 .usa-1{background:var(--yel)}.usa:hover b{text-decoration:underline}
 .intrare h2{font-size:22px;margin:22px 0 12px}.perechi{display:grid;grid-template-columns:1fr 1fr;gap:16px}.perechi .usa{margin:0;padding:14px 16px}.perechi b{font-size:18px}.perechi span{font-size:15px}
 @media(max-width:480px){.perechi{grid-template-columns:1fr;gap:14px}}
+/* Invitația pentru părinți pe paginile de intrare (tiktok, test); în lecții stilul e în lectie.css */
+.intrare .invit{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:34px 0 0;padding:20px 22px;border:2px solid var(--ink);border-radius:var(--r);background:#edf3ff;text-align:left}.intrare .invit>div{flex:1 1 20em}.intrare .invit h2{margin:0 0 6px;font-size:24px}.intrare .invit p{margin:0}
+@media(max-width:560px){.intrare .invit .btn{width:100%;justify-content:center}}
